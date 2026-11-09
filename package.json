@@ -17,6 +17,8 @@
     "build:landscape": "node scripts/build-landscape.mjs",
     "verify:landscape": "node scripts/build-landscape.mjs --check",
     "validate": "node scripts/validate.mjs",
+    "build:catalog": "node scripts/build-catalog.mjs",
+    "verify:catalog": "node scripts/build-catalog.mjs --check",
     "verify:rdap": "node scripts/verify-rdap.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs",
     "verify:provenance": "node scripts/check-provenance.mjs",
@@ -28,7 +30,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run verify:landscape && npm run validate && npm run verify:provenance && npm run verify:neutrality"
+    "check": "npm run typecheck && npm run lint && npm run verify:catalog && npm run verify:landscape && npm run validate && npm run verify:provenance && npm run verify:neutrality"
   },
   "dependencies": {
     "next": "14.2.15",

@@ -134,7 +134,7 @@ export default function ContributePage() {
       <p className="od-body" style={{ maxWidth: 640 }}>
         A field becomes <span className="od-icode">independently_tested</span> only when an automated probe confirms the
         documented behaviour against the live service. Contributors do not need to run these probes themselves —
-        maintainers do so on a daily cadence.
+        maintainers run them, and the scheduled ones run weekly in CI.
       </p>
 
       <H2A id="neutrality">Neutrality</H2A>

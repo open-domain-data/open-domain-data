@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DATASETS } from "@/lib/data";
+import { DATASETS, TOTAL_RECORDS } from "@/lib/data";
 import { DocShell, PageHead, dsSide } from "@/components/DocShell";
 import { DatasetTable } from "@/components/DatasetTable";
 import { InlineCode } from "@/components/Atoms";
@@ -25,8 +25,8 @@ export default function DatasetsPage() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, marginBottom: 24 }}>
         {(
           [
-            ["8", "datasets"],
-            ["~58,465", "total records"],
+            [String(DATASETS.length), "datasets"],
+            [TOTAL_RECORDS.toLocaleString("en-US"), "total records"],
             ["JSON · CSV", "formats"],
             ["CC BY 4.0", "license"],
           ] as const

@@ -5,6 +5,27 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## Unreleased
+
+### Catalog figures are read from the data files
+- Record counts, versions, last-checked dates, formats and the predominant
+  verification status shown on the site and in this README are now derived
+  from the files in [`/data`](./data). The previous hand-written figures
+  (2,841 registrars, 48,260 pricing rows, 612, 1,517 and 2,610 for other
+  datasets, "~58k records" in total) did not match the published files and
+  have been removed.
+- New `scripts/build-catalog.mjs` (`npm run build:catalog`, checked in CI by
+  `npm run verify:catalog`) regenerates the README dataset table and fails
+  when the table, the CSV list or the dataset index drift from `/data`.
+- CSV is listed only for the datasets that actually ship a CSV file
+  (`registrars`, `registrar_landscape`).
+- Removed changelog entries dated before this repository existed (2026-04-30
+  to 2026-06-01). They described releases and a pull request that never
+  happened.
+- The developer page and home page no longer document a hosted REST API at
+  `api.opendomaindata.org`. That host was never deployed; the files are served
+  statically from this site under `/api/`.
+
 ## 2026.08 — 2026-08-26
 
 ### Cross-site sync with the best-domain-registrars.com data feed
@@ -136,31 +157,9 @@ calendar versioning (`YYYY.MM`) for datasets.
   whether a registrar publishes an official Model Context Protocol server for
   domain operations. It is descriptive only — **no scoring or ranking.**
 
-## 2026.06 — 2026-06-01
+## Initial release - 2026-06-02
 
-### `tld_pricing@2026.06`
-- Added 412 TLDs across 38 registrars.
-- Normalized promotional pricing flags into a dedicated `promotional` field.
-
-## 2026.05 — 2026-05-31
-
-### `registrars@2026.05`
-- Re-checked 2,841 records against RDAP.
-- Corrected 14 RDAP base URLs flagged in community PR #208.
-
-### `agent_capability_signals@2026.05` — new
-- New dataset published describing programmatic-access signals.
-- **No scoring or ranking is included.** Signals are descriptive only.
-
-### `registrar_api_capabilities@2026.05`
-- Added `rate_limit` and `sandbox_url` fields to the schema.
-- Backfilled for 612 records.
-
-### `registrar_security_contacts@2026.05`
-- Added RFC 9116 `security.txt` presence detection across 2,610 records.
-
-## 2026.04 — 2026-04-30
-
-- Initial public release of `registrars`, `registrar_api_capabilities`,
-  `dns_capabilities`, `tld_pricing`, `rdap_metadata` and
-  `registrar_security_contacts`.
+- First public commit of the site, schemas and an illustrative sample:
+  three registrars in `registrars`, `registrar_api_capabilities`,
+  `dns_capabilities`, `rdap_metadata`, `registrar_security_contacts` and
+  `agent_capability_signals`, and five rows in `tld_pricing`.

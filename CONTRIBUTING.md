@@ -67,7 +67,7 @@ npm run validate
 
 A field becomes `independently_tested` only when an automated probe confirms
 the documented behaviour against the live service. You don't need to run these
-probes yourself; maintainers do so on a daily cadence.
+probes yourself; maintainers run them, and the scheduled ones run weekly in CI.
 
 ## Reviewing PRs
 

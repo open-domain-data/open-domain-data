@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { REGISTRARS } from "@/lib/data";
+import { REGISTRARS, DATASETS } from "@/lib/data";
 import { DocShell, PageHead } from "@/components/DocShell";
 import { StatusBadge } from "@/components/Atoms";
 
@@ -71,8 +71,8 @@ export default function RegistrarsIndexPage() {
         </table>
       </div>
       <p className="od-micro" style={{ marginTop: 14 }}>
-        Sample dataset. The full <Link href="/datasets/registrars" className="od-link">registrars dataset</Link> contains
-        2,841 records.
+        The <Link href="/datasets/registrars" className="od-link">registrars dataset</Link> currently contains{" "}
+        {DATASETS.find((d) => d.name === "registrars")?.records} records.
       </p>
     </DocShell>
   );

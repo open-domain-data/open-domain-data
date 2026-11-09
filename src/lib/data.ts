@@ -1,6 +1,13 @@
 import tldPricingJson from "../../data/tld_pricing.json";
 import registrarOwnershipJson from "../../data/registrar_ownership.json";
 import tldRegistryJson from "../../data/tld_registry.json";
+import registrarsJson from "../../data/registrars.json";
+import apiCapabilitiesJson from "../../data/registrar_api_capabilities.json";
+import dnsCapabilitiesJson from "../../data/dns_capabilities.json";
+import rdapMetadataJson from "../../data/rdap_metadata.json";
+import securityContactsJson from "../../data/registrar_security_contacts.json";
+import agentSignalsJson from "../../data/agent_capability_signals.json";
+import landscapeJson from "../../data/registrar_landscape.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -16,137 +23,145 @@ export type Dataset = {
   name: string;
   slug: string;
   desc: string;
+  /** Record count, formatted for display. Read from the data file. */
   records: string;
   recordsCount: number;
   fmts: string[];
   ver: string;
+  /** The verification status most records in the file carry. */
   status: VerificationStatus;
   updated: string;
   license: string;
 };
 
-export const DATASETS: Dataset[] = [
+type DataFile = {
+  version: string;
+  last_checked: string;
+  records: { verification_status?: string }[];
+};
+
+/**
+ * Datasets that also ship as CSV. Every other dataset is published as JSON
+ * only; scripts/build-catalog.mjs fails if this list and the files in /data
+ * disagree.
+ */
+export const CSV_DATASETS = ["registrars", "registrar_landscape"] as const;
+
+/**
+ * Count, version, date and status come from the data file itself, never from
+ * prose. A catalog that states a figure its own files do not contain is the
+ * one error a dataset site cannot afford, because anyone who downloads the
+ * file can check it.
+ */
+function facts(name: string, file: DataFile, fallbackStatus: VerificationStatus) {
+  const tally = new Map<string, number>();
+  for (const r of file.records) {
+    if (r.verification_status) tally.set(r.verification_status, (tally.get(r.verification_status) ?? 0) + 1);
+  }
+  const mode = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+  return {
+    records: file.records.length.toLocaleString("en-US"),
+    recordsCount: file.records.length,
+    fmts: (CSV_DATASETS as readonly string[]).includes(name) ? ["json", "csv"] : ["json"],
+    ver: file.version,
+    status: (mode ?? fallbackStatus) as VerificationStatus,
+    updated: file.last_checked.slice(0, 10),
+  };
+}
+
+const FILES: Record<string, DataFile> = {
+  registrars: registrarsJson as unknown as DataFile,
+  registrar_api_capabilities: apiCapabilitiesJson as unknown as DataFile,
+  dns_capabilities: dnsCapabilitiesJson as unknown as DataFile,
+  tld_pricing: tldPricingJson as unknown as DataFile,
+  rdap_metadata: rdapMetadataJson as unknown as DataFile,
+  registrar_security_contacts: securityContactsJson as unknown as DataFile,
+  agent_capability_signals: agentSignalsJson as unknown as DataFile,
+  registrar_ownership: registrarOwnershipJson as unknown as DataFile,
+  tld_registry: tldRegistryJson as unknown as DataFile,
+  registrar_landscape: landscapeJson as unknown as DataFile,
+};
+
+const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: VerificationStatus; license: string }[] = [
   {
     name: "registrars",
     slug: "registrars",
     desc: "Canonical registrar entities — IANA ID, name, RDAP base, status, jurisdiction, with per-field provenance.",
-    records: "2,841",
-    recordsCount: 2841,
-    fmts: ["json", "csv"],
-    ver: "2026.06",
-    status: "independently_tested",
-    updated: "2026-06-22",
+    fallbackStatus: "independently_tested",
     license: "CC-BY-4.0",
   },
   {
     name: "registrar_api_capabilities",
     slug: "registrar-api-capabilities",
     desc: "Documented API surface per registrar — auth model, scoped tokens, sandbox, rate limits, with per-field provenance.",
-    records: "612",
-    recordsCount: 612,
-    fmts: ["json", "csv"],
-    ver: "2026.06",
-    status: "public_sources",
-    updated: "2026-06-28",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
     name: "dns_capabilities",
     slug: "dns-capabilities",
     desc: "DNS feature support per registrar — DNSSEC, ALIAS/ANAME, CAA, API record management.",
-    records: "612",
-    recordsCount: 612,
-    fmts: ["json", "csv"],
-    ver: "2026.06",
-    status: "independently_tested",
-    updated: "2026-06-25",
+    fallbackStatus: "independently_tested",
     license: "CC-BY-4.0",
   },
   {
     name: "tld_pricing",
     slug: "tld-pricing",
     desc: "Register, renew and transfer prices by registrar and TLD, normalized to USD.",
-    records: "48,260",
-    recordsCount: 48260,
-    fmts: ["json", "csv"],
-    ver: "2026.08",
-    status: "public_sources",
-    updated: "2026-08-19",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
     name: "rdap_metadata",
     slug: "rdap-metadata",
     desc: "IANA bootstrap, RDAP service URLs and response conformance per TLD and registrar.",
-    records: "1,517",
-    recordsCount: 1517,
-    fmts: ["json", "csv"],
-    ver: "2026.05",
-    status: "independently_tested",
-    updated: "2026-05-29",
+    fallbackStatus: "independently_tested",
     license: "CC-BY-4.0",
   },
   {
     name: "registrar_security_contacts",
     slug: "registrar-security-contacts",
     desc: "Abuse and security contact records, plus RFC 9116 security.txt presence detection.",
-    records: "2,610",
-    recordsCount: 2610,
-    fmts: ["json", "csv"],
-    ver: "2026.05",
-    status: "public_sources",
-    updated: "2026-05-25",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
     name: "agent_capability_signals",
     slug: "agent-capability-signals",
     desc: "Machine-readable signals about programmatic access — API presence, OAuth, rate limits.",
-    records: "612",
-    recordsCount: 612,
-    fmts: ["json", "csv"],
-    ver: "2026.05",
-    status: "registrar_submitted",
-    updated: "2026-05-30",
+    fallbackStatus: "registrar_submitted",
     license: "CC-BY-4.0",
   },
   {
     name: "registrar_ownership",
     slug: "registrar-ownership",
     desc: "Corporate ownership of retail registrar brands — brand, owning group, relationship, with a primary source per claim.",
-    records: "20",
-    recordsCount: 20,
-    fmts: ["json"],
-    ver: "2026.08",
-    status: "public_sources",
-    updated: "2026-08-24",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
     name: "tld_registry",
     slug: "tld-registry",
     desc: "IANA Root Zone Database facts per TLD — classification, registry operator, ccTLD territory and IDN flags.",
-    records: "562",
-    recordsCount: 562,
-    fmts: ["json"],
-    ver: "2026.08",
-    status: "public_sources",
-    updated: "2026-08-25",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
-    records: "13",
-    recordsCount: 13,
-    fmts: ["json", "csv"],
-    ver: "2026-Q3",
-    status: "public_sources",
-    updated: "2026-07-04",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
 ];
+
+export const DATASETS: Dataset[] = DESCRIBED.map(({ fallbackStatus, ...d }) => ({
+  ...d,
+  ...facts(d.name, FILES[d.name], fallbackStatus),
+}));
+
+/** Total records across every published dataset, read from the files. */
+export const TOTAL_RECORDS = DATASETS.reduce((n, d) => n + d.recordsCount, 0);
 
 export const VERIF_STATUSES: { k: VerificationStatus; desc: string }[] = [
   { k: "unknown", desc: "No verification has been attempted for this record." },
@@ -176,11 +191,6 @@ export const CHANGELOG = [
   { date: "2026-06-25", ds: "dns_capabilities", ver: "2026.06", body: "Expanded the dns_capabilities sample from 3 to 7 registrars so it covers the same set as the rest of the catalog (added GoDaddy, Dynadot, Spaceship and Squarespace Domains). Added a field_provenance object to the schema and every record: DNSSEC, CAA, API record management and record-type values now each carry their own source_url, verification_status, last_checked and note. Recorded the precise nuances rather than rounding them off — Dynadot's DNSSEC is partial because its own nameservers are not DNSSEC-configured, and Squarespace Domains has no public DNS-management API. Added a cross-dataset coverage check to scripts/validate.mjs so the sample registrar sets can no longer drift apart silently." },
   { date: "2026-06-23", ds: "agent_capability_signals", ver: "2026.05", body: "Published the first JSON Schema for this dataset (agent-capability-signals.schema.json) and wired it into CI validation — the signals are now schema-checked on every PR. Added per-field provenance (field_provenance) to all seven sample records: each signal carries its own source_url, verification_status, last_checked and a note on how it was checked. No signal values changed. Re-verified the standout signals against primary sources: Cloudflare scoped API tokens (permission groups + resource scopes) and account-level audit logs, Cloudflare's published OpenAPI schema, and GoDaddy's official read-only Domains MCP server (search + availability)." },
   { date: "2026-06-22", ds: "registrars", ver: "2026.06", body: "Added per-field provenance (field_provenance) to the registrar schema and sample records: each field carries its own source_url, verification_status, last_checked and a note on how it was checked. IANA-registry fields (iana_id, name, status) are public_sources; rdap_base is resolved from IANA and independently_tested via a live RDAP probe. Corrected rdap_base for every sample registrar against the IANA registry, filled in Spaceship's rdap_base (rdap.spaceship.com), and added scripts/verify-rdap.mjs to make the RDAP verification reproducible and to fail on drift from IANA." },
-  { date: "2026-06-01", ds: "tld_pricing", ver: "2026.06", body: "Added 412 TLDs across 38 registrars; normalized promotional pricing flags into a dedicated field." },
-  { date: "2026-05-31", ds: "registrars", ver: "2026.05", body: "Re-checked 2,841 records against RDAP. Corrected 14 RDAP base URLs flagged in community PR #208." },
-  { date: "2026-05-30", ds: "agent_capability_signals", ver: "2026.05", body: "New dataset published describing programmatic-access signals. No scoring or ranking is included." },
-  { date: "2026-05-28", ds: "registrar_api_capabilities", ver: "2026.05", body: "Added rate_limit and sandbox_url fields to the schema. Backfilled for 612 records." },
-  { date: "2026-05-25", ds: "registrar_security_contacts", ver: "2026.05", body: "Added RFC 9116 security.txt presence detection across 2,610 records." },
 ];
 
 export const REGISTRARS_SCHEMA = [

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { DATASETS, VERIF_STATUSES, METHODS, CHANGELOG, SITE } from "@/lib/data";
+import { DATASETS, TOTAL_RECORDS, VERIF_STATUSES, METHODS, CHANGELOG, SITE } from "@/lib/data";
 import { DatasetTable } from "@/components/DatasetTable";
 import { StatusBadge, MetaBlock, Pill, InlineCode } from "@/components/Atoms";
 import { CodeBlock, K, S, N, Pu } from "@/components/CodeBlock";
@@ -95,11 +95,10 @@ function Hero() {
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 26, flexWrap: "wrap" }}>
           {[
-            ["7", "datasets"],
-            ["~58k", "records"],
+            [String(DATASETS.length), "datasets"],
+            [TOTAL_RECORDS.toLocaleString("en-US"), "records"],
             ["JSON · CSV", "formats"],
             ["CC BY 4.0", "license"],
-            ["daily", "verification"],
           ].map(([n, l]) => (
             <div key={l} style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
               <span className="mono" style={{ fontSize: 13, fontWeight: 600, color: "var(--od-ink)" }}>
@@ -135,7 +134,7 @@ function Hero() {
           <span style={{ color: "var(--od-ink-4)" }}>$</span>
           <span>
             <span style={{ color: "var(--od-ok)" }}>curl</span>{" "}
-            https://api.opendomaindata.org/v1/datasets
+            https://opendomaindata.org/api/index.json
           </span>
           <IcCopy s={13} style={{ marginLeft: "auto", color: "var(--od-ink-4)" }} />
         </div>

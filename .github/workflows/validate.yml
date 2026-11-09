@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - name: Validate datasets against schemas
         run: npm run validate
+      - name: Check catalog figures against the data files
+        run: npm run verify:catalog
       - name: Type-check
         run: npm run typecheck
       - name: Lint

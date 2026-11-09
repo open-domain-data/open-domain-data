@@ -53,18 +53,23 @@ If you find a product violating these rules, please open an issue.
 
 ## Datasets
 
-| Dataset                       | Records | Version | Status                |
-|-------------------------------|---------|---------|------------------------|
-| `registrars`                  | 2,841   | 2026.06 | `independently_tested` |
-| `registrar_api_capabilities`  | 612     | 2026.06 | `public_sources`       |
-| `dns_capabilities`            | 612     | 2026.05 | `independently_tested` |
-| `tld_pricing`                 | 48,260  | 2026.06 | `public_sources`       |
-| `rdap_metadata`               | 1,517   | 2026.06 | `independently_tested` |
-| `registrar_security_contacts` | 2,610   | 2026.06 | `public_sources`       |
-| `agent_capability_signals`    | 612     | 2026.05 | `registrar_submitted`  |
-| `registrar_landscape`         | 13      | 2026-Q3 | `public_sources`       |
-| `registrar_ownership`         | 20      | 2026.08 | `public_sources`       |
-| `tld_registry`                | 562     | 2026.08 | `public_sources`       |
+<!-- catalog:start -->
+| Dataset                       | Records | Version | Last checked | Formats   | Most records are       |
+|-------------------------------|---------|---------|--------------|-----------|------------------------|
+| `registrars`                  | 7       | 2026.06 | 2026-06-22   | JSON, CSV | `independently_tested` |
+| `registrar_api_capabilities`  | 7       | 2026.06 | 2026-06-28   | JSON      | `public_sources`       |
+| `dns_capabilities`            | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
+| `tld_pricing`                 | 605     | 2026.06 | 2026-08-19   | JSON      | `public_sources`       |
+| `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
+| `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
+| `agent_capability_signals`    | 7       | 2026.05 | 2026-06-23   | JSON      | `public_sources`       |
+| `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
+| `tld_registry`                | 562     | 2026.08 | 2026-08-25   | JSON      | `public_sources`       |
+| `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
+
+10 datasets, 1,242 records in total. Generated from `/data` by
+`npm run build:catalog`; CI fails if this table drifts from the files.
+<!-- catalog:end -->
 
 Browse at [`/datasets`](https://opendomaindata.org/datasets).
 
@@ -90,8 +95,9 @@ URL — see [`/landscape`](https://opendomaindata.org/landscape) and the
 
 - **JSON** — `/api/<dataset>.json`. Each file has `dataset`, `version`,
   `license`, `last_checked`, `schema`, `count` and a `records` array.
-- **CSV** — `/api/<dataset>.csv`. UTF-8, comma-separated, RFC 4180 quoting.
-  Array-valued fields use the `|` separator inside the cell.
+- **CSV** - `/api/<dataset>.csv`, for `registrars` and `registrar_landscape`
+  only. UTF-8, comma-separated, RFC 4180 quoting. Array-valued fields use the
+  `|` separator inside the cell.
 - **JSON Schema (Draft 2020-12)** — `/schemas/<name>.schema.json`.
 
 Stable, machine-readable URLs:
@@ -100,6 +106,7 @@ Stable, machine-readable URLs:
 |--------------------------------------------------|------------------------------------------|
 | `/api/index.json`                                | Index of every dataset (versions, formats, schemas) |
 | `/api/registrars.json`                           | Canonical registrar records              |
+| `/api/registrars.csv`                            | Same, as CSV                             |
 | `/api/registrar_api_capabilities.json`           | Registrar API surface                    |
 | `/api/dns_capabilities.json`                     | DNS feature support                      |
 | `/api/tld_pricing.json`                          | Per-registrar TLD pricing (USD)          |
@@ -226,7 +233,7 @@ listed in `scripts/validate.mjs`. CI runs the same script on every PR.
 To run the full pre-PR check:
 
 ```sh
-npm run check        # typecheck + lint + validate
+npm run check        # typecheck + lint + catalog + landscape + validate + provenance + neutrality
 ```
 
 ## Contributing
