@@ -2,10 +2,16 @@
   "$id": "https://opendomaindata.org/schemas/tld-registry.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TldRegistry",
-  "description": "Registry facts for a single top-level domain, as published by the IANA Root Zone Database.",
-  "version": "2026.08",
+  "description": "Registry facts for a single delegated top-level domain, as published by IANA: the Root Zone Database, the list of delegated TLDs and the RDAP bootstrap registry.",
+  "version": "2026.11",
   "type": "object",
-  "required": ["tld", "type", "sources", "verification_status", "last_checked"],
+  "required": [
+    "tld",
+    "type",
+    "sources",
+    "verification_status",
+    "last_checked"
+  ],
   "properties": {
     "tld": {
       "type": "string",
@@ -14,13 +20,57 @@
     },
     "type": {
       "type": "string",
-      "enum": ["generic", "country_code", "sponsored", "infrastructure", "generic_restricted", "test"],
-      "description": "IANA Root Zone Database TLD classification."
+      "enum": [
+        "generic",
+        "country_code",
+        "special_use",
+        "sponsored",
+        "infrastructure",
+        "generic_restricted",
+        "test"
+      ],
+      "description": "IANA Root Zone Database category. IANA currently publishes generic, country_code and special_use; the other values are kept for records built under its earlier classification."
     },
-    "operator": { "type": ["string", "null"], "description": "Registry operator (sponsoring organisation) as listed by IANA." },
-    "country": { "type": ["string", "null"], "description": "Territory name for country-code TLDs; null for generic TLDs." },
-    "is_idn": { "type": "boolean", "description": "The TLD is an internationalised (non-ASCII) label." },
-    "unicode_tld": { "type": ["string", "null"], "description": "Unicode form of the TLD when is_idn is true." },
+    "operator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Registry operator (sponsoring organisation) as listed by IANA."
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Territory name for country-code TLDs; null for generic TLDs."
+    },
+    "is_idn": {
+      "type": "boolean",
+      "description": "The TLD is an internationalised (non-ASCII) label."
+    },
+    "unicode_tld": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unicode form of the TLD when is_idn is true."
+    },
+    "script": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 15924 script code of the TLD label as listed by IANA (e.g. Latn, Arab, Hani)."
+    },
+    "rdap_base": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "description": "RDAP base URL for the TLD from the IANA RDAP bootstrap registry (RFC 9224); null when the registry has not registered one."
+    },
     "iana_url": {
       "type": "string",
       "format": "uri",
@@ -29,13 +79,32 @@
     "sources": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "enum": ["iana", "rdap", "registrar_docs", "submission", "cross_site_feed"] }
+      "items": {
+        "type": "string",
+        "enum": [
+          "iana",
+          "rdap",
+          "registrar_docs",
+          "submission",
+          "cross_site_feed"
+        ]
+      }
     },
     "verification_status": {
       "type": "string",
-      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+      "enum": [
+        "unknown",
+        "public_sources",
+        "independently_tested",
+        "registrar_submitted",
+        "registrar_verified",
+        "deprecated"
+      ]
     },
-    "last_checked": { "type": "string", "format": "date-time" }
+    "last_checked": {
+      "type": "string",
+      "format": "date-time"
+    }
   },
   "additionalProperties": false
 }

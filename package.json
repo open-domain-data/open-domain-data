@@ -13,6 +13,8 @@
   "scripts": {
     "sync": "node scripts/sync-data.mjs",
     "import:bdr": "node scripts/import-bdr.mjs",
+    "build:tld-registry": "node scripts/build-tld-registry.mjs",
+    "verify:tld-registry": "node scripts/build-tld-registry.mjs --check",
     "verify:neutrality": "node scripts/check-neutrality.mjs",
     "build:landscape": "node scripts/build-landscape.mjs",
     "verify:landscape": "node scripts/build-landscape.mjs --check",

@@ -58,8 +58,6 @@ const IMPORTS = [
   "registrars.json", // identity facts only, used to resolve brand names
   "pricing.csv",
   "registrar-ownership.json",
-  "tld-registry-facts.json",
-  "cctlds.json",
   "domain-registrar-mcp.json",
 ];
 
@@ -391,84 +389,8 @@ async function main() {
     report.datasets["registrar_ownership"] = stats;
   }
 
-  // --- 3. TLD registry: tld-registry-facts.json + cctlds.json -> tld_registry.json
-  {
-    const stats = { records: 0, skipped_unknown_type: 0 };
-    const facts = JSON.parse(await fetchPeer("tld-registry-facts.json"));
-    const cc = JSON.parse(await fetchPeer("cctlds.json"));
-    const factsOk = gate("tld-registry-facts.json", facts._meta);
-    const ccOk = gate("cctlds.json", cc._meta);
-    if (factsOk || ccOk) {
-      const TYPE_MAP = {
-        generic: "generic",
-        "country-code": "country_code",
-        country_code: "country_code",
-        sponsored: "sponsored",
-        infrastructure: "infrastructure",
-        "generic-restricted": "generic_restricted",
-        generic_restricted: "generic_restricted",
-        test: "test",
-      };
-      const byTld = new Map();
-      if (factsOk) {
-        const checked = toDateTime(lastUpdatedByFile("tld-registry-facts.json", facts._meta));
-        for (const f of Object.values(facts.facts ?? {})) {
-          const type = TYPE_MAP[f.type];
-          if (!type) { stats.skipped_unknown_type++; continue; }
-          byTld.set(f.iana_label ?? f.slug, {
-            tld: f.iana_label ?? f.slug,
-            type,
-            operator: f.operator ?? null,
-            country: null,
-            is_idn: false,
-            unicode_tld: null,
-            iana_url: f.iana_root_url,
-            sources: ["iana", "cross_site_feed"],
-            verification_status: "public_sources",
-            last_checked: checked,
-          });
-        }
-      }
-      if (ccOk) {
-        const checked = toDateTime(lastUpdatedByFile("cctlds.json", cc._meta));
-        for (const c of cc.cctlds ?? []) {
-          byTld.set(c.punycode, {
-            tld: c.punycode,
-            type: "country_code",
-            operator: c.operator || null,
-            country: c.country || null,
-            is_idn: Boolean(c.is_idn),
-            unicode_tld: c.is_idn ? (c.unicode ?? "").replace(/^\./, "") || null : null,
-            iana_url: c.iana_url,
-            sources: ["iana", "cross_site_feed"],
-            verification_status: "public_sources",
-            last_checked: checked,
-          });
-        }
-      }
-      const records = [...byTld.values()].sort((a, b) => a.tld.localeCompare(b.tld));
-      stats.records = records.length;
-      const lastChecked = records.reduce((m, r) => (r.last_checked > m ? r.last_checked : m), "1970-01-01T00:00:00Z");
-      await guardShrink("tld_registry.json", records.length);
-      if (!(await sameRecords("tld_registry.json", records)))
-        await writeDataset("tld_registry.json", {
-        dataset: "tld_registry",
-        version: "2026.08",
-        license: "CC-BY-4.0",
-        last_checked: lastChecked,
-        schema: "https://opendomaindata.org/schemas/tld-registry.schema.json",
-        upstream: {
-          peer: PEER,
-          feed: [PEER_BASE + "tld-registry-facts.json", PEER_BASE + "cctlds.json"],
-          primary_source: "https://www.iana.org/domains/root/db",
-          imported: report.generated,
-        },
-        count: records.length,
-        records,
-      });
-    }
-    report.datasets["tld_registry"] = stats;
-  }
+  // --- 3. TLD registry: no longer imported. data/tld_registry.json is built
+  // from IANA's own publications by scripts/build-tld-registry.mjs.
 
   // --- 4. MCP signals: domain-registrar-mcp.json -> agent_capability_signals.json
   {

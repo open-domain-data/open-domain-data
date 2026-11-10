@@ -104,11 +104,12 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         schemaSlug: "tld-registry.schema.json",
         jsonHref: "/api/tld_registry.json",
         sources: [
-          ["iana", "IANA Root Zone Database", "iana.org/domains/root/db"],
-          ["cross_site_feed", "Machine-readable compilation of the IANA records", "various"],
+          ["iana", "IANA list of delegated TLDs and Root Zone Database", "data.iana.org/TLD/tlds-alpha-by-domain.txt, iana.org/domains/root/db"],
+          ["rdap", "IANA RDAP bootstrap registry (RFC 9224)", "data.iana.org/rdap/dns.json"],
+          ["cross_site_feed", "Territory names for country-code TLDs, from the earlier feed import", "best-domain-registrars.com"],
         ],
         records: TLD_REGISTRY.slice(0, 24),
-        recordTableHeader: ["tld", "type", "operator", "country", "verification_status"],
+        recordTableHeader: ["tld", "type", "operator", "rdap_base", "verification_status"],
         rowRenderer: "tld_registry",
       };
     case "rdap-metadata":
