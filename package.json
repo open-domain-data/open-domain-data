@@ -16,6 +16,8 @@
     "build:tld-registry": "node scripts/build-tld-registry.mjs",
     "verify:tld-registry": "node scripts/build-tld-registry.mjs --check",
     "verify:neutrality": "node scripts/check-neutrality.mjs",
+    "build:registrar-ids": "node scripts/build-iana-registrar-ids.mjs",
+    "verify:registrar-ids": "node scripts/build-iana-registrar-ids.mjs --check",
     "build:landscape": "node scripts/build-landscape.mjs",
     "verify:landscape": "node scripts/build-landscape.mjs --check",
     "validate": "node scripts/validate.mjs",

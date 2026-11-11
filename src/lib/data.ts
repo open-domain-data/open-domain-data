@@ -1,6 +1,7 @@
 import tldPricingJson from "../../data/tld_pricing.json";
 import registrarOwnershipJson from "../../data/registrar_ownership.json";
 import tldRegistryJson from "../../data/tld_registry.json";
+import ianaRegistrarIdsJson from "../../data/iana_registrar_ids.json";
 import registrarsJson from "../../data/registrars.json";
 import apiCapabilitiesJson from "../../data/registrar_api_capabilities.json";
 import dnsCapabilitiesJson from "../../data/dns_capabilities.json";
@@ -45,7 +46,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -79,6 +80,7 @@ const FILES: Record<string, DataFile> = {
   agent_capability_signals: agentSignalsJson as unknown as DataFile,
   registrar_ownership: registrarOwnershipJson as unknown as DataFile,
   tld_registry: tldRegistryJson as unknown as DataFile,
+  iana_registrar_ids: ianaRegistrarIdsJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -133,6 +135,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "iana_registrar_ids",
+    slug: "iana-registrar-ids",
+    desc: "Every ID in IANA's Registrar IDs registry — name, status (accredited, terminated, reserved) and RDAP base URL, exactly as IANA lists them.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_ownership",
     slug: "registrar-ownership",
     desc: "Corporate ownership of retail registrar brands — brand, owning group, relationship, with a primary source per claim.",
@@ -181,6 +190,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-11", ds: "iana_registrar_ids", ver: "2026.11", body: "New dataset. iana_registrar_ids mirrors IANA's Registrar IDs registry in full: 4,508 IDs (3,323 accredited, 1,170 terminated, 15 reserved), each with the name and status IANA lists and the RDAP base URL where one is registered (3,331 IDs). Built by scripts/build-iana-registrar-ids.mjs from the registry's CSV (registry updated 2026-11-03) and re-checkable with npm run verify:registrar-ids. The same run checks the tracked registrars in the registrars dataset against the registry. Schema: iana-registrar-ids.schema.json. Published as JSON and CSV." },
   { date: "2026-11-10", ds: "tld_registry", ver: "2026.11", body: "tld_registry now covers every TLD delegated in the root zone: 1,436 records (was 562), built by scripts/build-tld-registry.mjs from IANA's list of delegated TLDs (version 2026110900), the Root Zone Database and the RDAP bootstrap registry (publication 2026-10-28). Two new fields: script (ISO 15924) and rdap_base (1,203 TLDs have one). type follows IANA's current categories: generic, country_code and special_use (.arpa); .biz, .name and .pro, previously generic_restricted, are generic as IANA lists them today. Seven records that were not delegated TLDs were removed: .an and .tp (retired) and .bl, .bq, .eh, .mf and .um (eligible, never delegated). Twelve operator names were corrected: eleven carried HTML entities, line breaks or doubled spaces from the earlier import, and .ne's manager is now Niger Télécoms SA (NIGERTELECOMS) as IANA lists it. The weekly cross-site import no longer writes this dataset." },
   { date: "2026-08-26", ds: "registrar_ownership", ver: "2026.08", body: "New dataset. registrar_ownership records the corporate ownership of retail registrar brands: brand name, relationship (subsidiary or independent), owning group and whether that group is publicly listed or privately held. Twenty brands ship in the first release, each carrying a primary source URL to corporate reporting and verification_status public_sources. The dataset states who owns what and nothing else — it carries no judgement about consolidation, and the verify:neutrality CI check applies to it like any other dataset. Schema: registrar-ownership.schema.json, proposed and discussed in issue #19." },
   { date: "2026-08-26", ds: "tld_registry", ver: "2026.08", body: "New dataset. tld_registry publishes IANA Root Zone Database facts per TLD: classification (generic, country_code, sponsored, infrastructure), registry operator, territory for ccTLDs, IDN flags and the canonical IANA URL. 562 TLDs ship in the first release with verification_status public_sources; the primary source is the IANA Root Zone Database. Schema: tld-registry.schema.json, proposed and discussed in issue #18." },
@@ -315,6 +325,16 @@ export const TLD_REGISTRY_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const IANA_REGISTRAR_IDS_SCHEMA = [
+  { f: "iana_id", t: "integer", r: true, d: "The registrar ID. IDs are assigned once and never reused." },
+  { f: "name", t: "string", r: true, d: "Registrar name exactly as IANA lists it." },
+  { f: "status", t: "enum", r: true, d: "accredited | terminated | reserved." },
+  { f: "rdap_base", t: "string · uri | null", r: true, d: "RDAP base URL listed for the ID; null when the registry lists none." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const LANDSCAPE_SCHEMA = [
   { f: "id", t: "string", r: true, d: "Stable slug for the stat; last path segment of its canonical URL." },
   { f: "edition", t: "string", r: true, d: "Quarterly edition the stat belongs to (e.g. 2026-Q3)." },
@@ -341,6 +361,7 @@ export const SCHEMAS = [
   { name: "security-contacts", slug: "security-contacts.schema.json", fields: SECURITY_CONTACTS_SCHEMA.length, ver: "2026.06", used: "registrar_security_contacts" },
   { name: "agent-capability-signals", slug: "agent-capability-signals.schema.json", fields: AGENT_SIGNALS_SCHEMA.length, ver: "2026.05", used: "agent_capability_signals" },
   { name: "registrar-landscape", slug: "registrar-landscape.schema.json", fields: LANDSCAPE_SCHEMA.length, ver: "2026-Q3", used: "registrar_landscape" },
+  { name: "iana-registrar-ids", slug: "iana-registrar-ids.schema.json", fields: IANA_REGISTRAR_IDS_SCHEMA.length, ver: "2026.11", used: "iana_registrar_ids" },
   { name: "registrar-ownership", slug: "registrar-ownership.schema.json", fields: OWNERSHIP_SCHEMA.length, ver: "2026.08", used: "registrar_ownership" },
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.11", used: "tld_registry" },
 ];
@@ -1067,6 +1088,18 @@ export type OwnershipRecord = {
 };
 
 export const REGISTRAR_OWNERSHIP: OwnershipRecord[] = registrarOwnershipJson.records as OwnershipRecord[];
+
+export type IanaRegistrarId = {
+  iana_id: number;
+  name: string;
+  status: "accredited" | "terminated" | "reserved";
+  rdap_base: string | null;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
+export const IANA_REGISTRAR_ID_RECORDS: IanaRegistrarId[] = ianaRegistrarIdsJson.records as IanaRegistrarId[];
 
 export type TldRegistryRecord = {
   tld: string;

@@ -26,6 +26,7 @@ const SCHEMA_BY_DATASET = {
   "agent_capability_signals.json": "agent-capability-signals.schema.json",
   "registrar_landscape.json": "registrar-landscape.schema.json",
   "registrar_ownership.json": "registrar-ownership.schema.json",
+  "iana_registrar_ids.json": "iana-registrar-ids.schema.json",
   "tld_registry.json": "tld-registry.schema.json",
 };
 

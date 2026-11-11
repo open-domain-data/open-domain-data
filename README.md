@@ -63,11 +63,12 @@ If you find a product violating these rules, please open an issue.
 | `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
 | `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
 | `agent_capability_signals`    | 7       | 2026.05 | 2026-06-23   | JSON      | `public_sources`       |
+| `iana_registrar_ids`          | 4,508   | 2026.11 | 2026-11-11   | JSON, CSV | `public_sources`       |
 | `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
-| `tld_registry`                | 562     | 2026.08 | 2026-08-25   | JSON      | `public_sources`       |
+| `tld_registry`                | 1,436   | 2026.11 | 2026-11-10   | JSON      | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-10 datasets, 1,242 records in total. Generated from `/data` by
+11 datasets, 6,624 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
@@ -116,6 +117,8 @@ Stable, machine-readable URLs:
 | `/api/registrar_landscape.json`                  | Quarterly aggregate registrar statistics |
 | `/api/registrar_landscape.csv`                   | Same, as CSV                             |
 | `/api/registrar_ownership.json`                  | Corporate ownership of registrar brands  |
+| `/api/iana_registrar_ids.json`                   | Every IANA registrar ID: name, status, RDAP base |
+| `/api/iana_registrar_ids.csv`                    | Same, as CSV                             |
 | `/api/tld_registry.json`                         | IANA registry facts per TLD              |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |

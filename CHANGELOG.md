@@ -5,6 +5,24 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 — 2026-11-11
+
+### `iana_registrar_ids@2026.11` · new dataset · schema `iana-registrar-ids@2026.11`
+- Every ID in IANA's [Registrar IDs registry](https://www.iana.org/assignments/registrar-ids):
+  4,508 records (3,323 accredited, 1,170 terminated, 15 reserved), each with
+  the name and status IANA lists and the RDAP base URL where one is
+  registered (3,331 IDs). Registry `updated` date at build time: 2026-11-03.
+- Terminated and reserved IDs are included: an ID is never reassigned, so
+  older RDAP and WHOIS records keep pointing at them.
+- Built by `scripts/build-iana-registrar-ids.mjs` (`npm run build:registrar-ids`)
+  straight from the registry's CSV; `npm run verify:registrar-ids` fails when
+  the file no longer matches IANA. The same run checks every record in
+  `registrars` against the registry (ID listed, accredited, same RDAP base).
+- Published as JSON and CSV.
+
+### Website
+- Dataset pages print the dataset's last-updated date as `last_checked`
+  instead of that date with a fixed `T04:12:00Z` time appended.
 ## Unreleased
 
 ### Catalog figures are read from the data files

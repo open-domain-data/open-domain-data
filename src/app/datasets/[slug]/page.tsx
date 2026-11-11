@@ -120,7 +120,7 @@ export default function DatasetDetailPage({ params }: { params: { slug: string }
             ["schema", detail.schemaSlug],
             ["sources", detail.sources.map((s) => s[0]).join(", ")],
             ["license", meta.license],
-            ["last_checked", meta.updated + "T04:12:00Z"],
+            ["last_checked", meta.updated],
             ["verification", <StatusBadge key="v" v={meta.status} />],
           ]}
         />

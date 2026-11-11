@@ -14,6 +14,7 @@ import {
   AGENT_SIGNALS_SCHEMA,
   LANDSCAPE_SCHEMA,
   OWNERSHIP_SCHEMA,
+  IANA_REGISTRAR_IDS_SCHEMA,
   TLD_REGISTRY_SCHEMA,
 } from "@/lib/data";
 import { DocShell, PageHead, H2A, FieldTable } from "@/components/DocShell";
@@ -31,6 +32,7 @@ const FIELDS_BY_SLUG: Record<string, { f: string; t: string; r: boolean; d: stri
   "agent-capability-signals.schema.json": AGENT_SIGNALS_SCHEMA,
   "registrar-landscape.schema.json": LANDSCAPE_SCHEMA,
   "registrar-ownership.schema.json": OWNERSHIP_SCHEMA,
+  "iana-registrar-ids.schema.json": IANA_REGISTRAR_IDS_SCHEMA,
   "tld-registry.schema.json": TLD_REGISTRY_SCHEMA,
 };
 

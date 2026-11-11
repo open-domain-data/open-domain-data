@@ -13,6 +13,8 @@ import {
   AGENT_SIGNALS,
   LANDSCAPE_SCHEMA,
   OWNERSHIP_SCHEMA,
+  IANA_REGISTRAR_IDS_SCHEMA,
+  IANA_REGISTRAR_ID_RECORDS,
   TLD_REGISTRY_SCHEMA,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
@@ -28,7 +30,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -97,6 +99,19 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: REGISTRAR_OWNERSHIP,
         recordTableHeader: ["brand_name", "relationship", "parent_group_name", "parent_type", "verification_status"],
         rowRenderer: "ownership",
+      };
+    case "iana-registrar-ids":
+      return {
+        fields: IANA_REGISTRAR_IDS_SCHEMA,
+        schemaSlug: "iana-registrar-ids.schema.json",
+        jsonHref: "/api/iana_registrar_ids.json",
+        csvHref: "/api/iana_registrar_ids.csv",
+        sources: [
+          ["iana", "IANA Registrar IDs registry", "https://www.iana.org/assignments/registrar-ids"],
+        ],
+        records: IANA_REGISTRAR_ID_RECORDS.filter((r) => r.status === "accredited").slice(0, 24),
+        recordTableHeader: ["iana_id", "name", "status", "rdap_base", "verification_status"],
+        rowRenderer: "iana_registrar_ids",
       };
     case "tld-registry":
       return {

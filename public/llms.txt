@@ -29,6 +29,7 @@ verification status, a source list and a timestamp.
 - agent_capability_signals: /api/agent_capability_signals.json
 - registrar_landscape: /api/registrar_landscape.json
 - registrar_ownership: /api/registrar_ownership.json
+- iana_registrar_ids: /api/iana_registrar_ids.json (CSV: /api/iana_registrar_ids.csv)
 - tld_registry: /api/tld_registry.json
 
 Machine-readable index of every dataset file (version, record count, sha256):
@@ -55,6 +56,7 @@ Edition index: /landscape · Dataset: /datasets/registrar-landscape
 - /schemas/pricing.schema.json
 - /schemas/registrar-landscape.schema.json
 - /schemas/registrar-ownership.schema.json
+- /schemas/iana-registrar-ids.schema.json
 - /schemas/tld-registry.schema.json
 
 ## Docs
