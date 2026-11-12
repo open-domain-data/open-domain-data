@@ -28,6 +28,7 @@ const SCHEMA_BY_DATASET = {
   "registrar_ownership.json": "registrar-ownership.schema.json",
   "iana_registrar_ids.json": "iana-registrar-ids.schema.json",
   "tld_registry.json": "tld-registry.schema.json",
+  "tld_dnssec.json": "tld-dnssec.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });

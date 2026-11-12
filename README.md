@@ -66,9 +66,10 @@ If you find a product violating these rules, please open an issue.
 | `iana_registrar_ids`          | 4,508   | 2026.11 | 2026-11-11   | JSON, CSV | `public_sources`       |
 | `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
 | `tld_registry`                | 1,436   | 2026.11 | 2026-11-10   | JSON      | `public_sources`       |
+| `tld_dnssec`                  | 1,436   | 2026.11 | 2026-11-12   | JSON, CSV | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-11 datasets, 6,624 records in total. Generated from `/data` by
+12 datasets, 8,060 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
@@ -120,6 +121,8 @@ Stable, machine-readable URLs:
 | `/api/iana_registrar_ids.json`                   | Every IANA registrar ID: name, status, RDAP base |
 | `/api/iana_registrar_ids.csv`                    | Same, as CSV                             |
 | `/api/tld_registry.json`                         | IANA registry facts per TLD              |
+| `/api/tld_dnssec.json`                           | DS records per TLD from the DNS root zone |
+| `/api/tld_dnssec.csv`                            | Same, one row per TLD, as CSV            |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |
 | `/schemas/api-capabilities.schema.json`          | JSON Schema for API capabilities         |

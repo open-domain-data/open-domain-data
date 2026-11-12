@@ -5,6 +5,28 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 — 2026-11-12
+
+### `tld_dnssec@2026.11` · new dataset · schema `tld-dnssec@2026.11`
+- DNSSEC delegation state of every TLD in the DNS root zone, read from the
+  [root zone file](https://www.internic.net/domain/root.zone) at serial
+  2026111200: 1,436 delegated TLDs, 1,350 with DS records in the root and 86
+  without.
+- Each record carries the DS records as the root holds them (key tag,
+  algorithm, digest type, digest). Algorithm mnemonics and digest type names
+  come from IANA's
+  [DNSSEC algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers)
+  and [DS digest types](https://www.iana.org/assignments/ds-rr-types)
+  registries.
+- TLDs per DS algorithm at that serial: RSASHA256 1,042, ECDSAP256SHA256 273,
+  RSASHA512 28, ED25519 3, RSASHA1-NSEC3-SHA1 3, ECDSAP384SHA384 1.
+- Built by `scripts/build-tld-dnssec.mjs` (`npm run build:tld-dnssec`).
+  `npm run verify:tld-dnssec` compares the file with the root zone of the day
+  and lists the TLDs whose DS records changed; it is not part of
+  `npm run check`, because key rollovers change the root zone between
+  releases.
+- Published as JSON and CSV.
+
 ## 2026.11 — 2026-11-11
 
 ### `iana_registrar_ids@2026.11` · new dataset · schema `iana-registrar-ids@2026.11`

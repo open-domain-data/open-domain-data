@@ -16,6 +16,8 @@ import {
   IANA_REGISTRAR_IDS_SCHEMA,
   IANA_REGISTRAR_ID_RECORDS,
   TLD_REGISTRY_SCHEMA,
+  TLD_DNSSEC_SCHEMA,
+  TLD_DNSSEC,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
   type Dataset,
@@ -30,7 +32,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -126,6 +128,25 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: TLD_REGISTRY.slice(0, 24),
         recordTableHeader: ["tld", "type", "operator", "rdap_base", "verification_status"],
         rowRenderer: "tld_registry",
+      };
+    case "tld-dnssec":
+      return {
+        fields: TLD_DNSSEC_SCHEMA,
+        schemaSlug: "tld-dnssec.schema.json",
+        jsonHref: "/api/tld_dnssec.json",
+        csvHref: "/api/tld_dnssec.csv",
+        sources: [
+          ["iana", "DNS root zone file; algorithm and digest type names from IANA's DNSSEC registries", "https://www.internic.net/domain/root.zone"],
+        ],
+        records: TLD_DNSSEC.slice(0, 24).map((r) => ({
+          tld: r.tld,
+          signed: r.signed,
+          ds_count: r.ds_records.length,
+          algorithms: [...new Set(r.ds_records.map((d) => d.algorithm_mnemonic))].join(", "),
+          verification_status: r.verification_status,
+        })),
+        recordTableHeader: ["tld", "signed", "ds_count", "algorithms", "verification_status"],
+        rowRenderer: "tld_dnssec",
       };
     case "rdap-metadata":
       return {

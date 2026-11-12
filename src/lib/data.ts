@@ -1,6 +1,7 @@
 import tldPricingJson from "../../data/tld_pricing.json";
 import registrarOwnershipJson from "../../data/registrar_ownership.json";
 import tldRegistryJson from "../../data/tld_registry.json";
+import tldDnssecJson from "../../data/tld_dnssec.json";
 import ianaRegistrarIdsJson from "../../data/iana_registrar_ids.json";
 import registrarsJson from "../../data/registrars.json";
 import apiCapabilitiesJson from "../../data/registrar_api_capabilities.json";
@@ -46,7 +47,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -81,6 +82,7 @@ const FILES: Record<string, DataFile> = {
   registrar_ownership: registrarOwnershipJson as unknown as DataFile,
   tld_registry: tldRegistryJson as unknown as DataFile,
   iana_registrar_ids: ianaRegistrarIdsJson as unknown as DataFile,
+  tld_dnssec: tldDnssecJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -156,6 +158,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "tld_dnssec",
+    slug: "tld-dnssec",
+    desc: "DNSSEC delegation state of every TLD in the DNS root zone: whether the root holds DS records for it, and each DS record's key tag, algorithm and digest type.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -190,6 +199,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-12", ds: "tld_dnssec", ver: "2026.11", body: "New dataset. tld_dnssec records, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111200), whether the root holds DS records for it and what those records are: key tag, algorithm, digest type and digest. 1,350 TLDs have DS records and 86 have none. Built by scripts/build-tld-dnssec.mjs from the root zone file IANA publishes; algorithm and digest type names come from IANA's registries. A DS record in the root shows the parent side of the chain of trust; it does not show that a registrar accepts DS records from registrants." },
   { date: "2026-11-11", ds: "iana_registrar_ids", ver: "2026.11", body: "New dataset. iana_registrar_ids mirrors IANA's Registrar IDs registry in full: 4,508 IDs (3,323 accredited, 1,170 terminated, 15 reserved), each with the name and status IANA lists and the RDAP base URL where one is registered (3,331 IDs). Built by scripts/build-iana-registrar-ids.mjs from the registry's CSV (registry updated 2026-11-03) and re-checkable with npm run verify:registrar-ids. The same run checks the tracked registrars in the registrars dataset against the registry. Schema: iana-registrar-ids.schema.json. Published as JSON and CSV." },
   { date: "2026-11-10", ds: "tld_registry", ver: "2026.11", body: "tld_registry now covers every TLD delegated in the root zone: 1,436 records (was 562), built by scripts/build-tld-registry.mjs from IANA's list of delegated TLDs (version 2026110900), the Root Zone Database and the RDAP bootstrap registry (publication 2026-10-28). Two new fields: script (ISO 15924) and rdap_base (1,203 TLDs have one). type follows IANA's current categories: generic, country_code and special_use (.arpa); .biz, .name and .pro, previously generic_restricted, are generic as IANA lists them today. Seven records that were not delegated TLDs were removed: .an and .tp (retired) and .bl, .bq, .eh, .mf and .um (eligible, never delegated). Twelve operator names were corrected: eleven carried HTML entities, line breaks or doubled spaces from the earlier import, and .ne's manager is now Niger Télécoms SA (NIGERTELECOMS) as IANA lists it. The weekly cross-site import no longer writes this dataset." },
   { date: "2026-08-26", ds: "registrar_ownership", ver: "2026.08", body: "New dataset. registrar_ownership records the corporate ownership of retail registrar brands: brand name, relationship (subsidiary or independent), owning group and whether that group is publicly listed or privately held. Twenty brands ship in the first release, each carrying a primary source URL to corporate reporting and verification_status public_sources. The dataset states who owns what and nothing else — it carries no judgement about consolidation, and the verify:neutrality CI check applies to it like any other dataset. Schema: registrar-ownership.schema.json, proposed and discussed in issue #19." },
@@ -325,6 +335,17 @@ export const TLD_REGISTRY_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const TLD_DNSSEC_SCHEMA = [
+  { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (A-label for IDN TLDs)." },
+  { f: "signed", t: "boolean", r: true, d: "The root zone holds at least one DS record for the TLD." },
+  { f: "ds_records", t: "array · object", r: true, d: "DS records as the root zone holds them: key_tag, algorithm, algorithm_mnemonic, digest_type, digest_type_name, digest." },
+  { f: "algorithms", t: "array · integer", r: true, d: "Distinct DNSSEC algorithm numbers across the DS records." },
+  { f: "digest_types", t: "array · integer", r: true, d: "Distinct DS digest type numbers across the DS records." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const IANA_REGISTRAR_IDS_SCHEMA = [
   { f: "iana_id", t: "integer", r: true, d: "The registrar ID. IDs are assigned once and never reused." },
   { f: "name", t: "string", r: true, d: "Registrar name exactly as IANA lists it." },
@@ -363,6 +384,8 @@ export const SCHEMAS = [
   { name: "registrar-landscape", slug: "registrar-landscape.schema.json", fields: LANDSCAPE_SCHEMA.length, ver: "2026-Q3", used: "registrar_landscape" },
   { name: "iana-registrar-ids", slug: "iana-registrar-ids.schema.json", fields: IANA_REGISTRAR_IDS_SCHEMA.length, ver: "2026.11", used: "iana_registrar_ids" },
   { name: "registrar-ownership", slug: "registrar-ownership.schema.json", fields: OWNERSHIP_SCHEMA.length, ver: "2026.08", used: "registrar_ownership" },
+  { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.08", used: "tld_registry" },
+  { name: "tld-dnssec", slug: "tld-dnssec.schema.json", fields: TLD_DNSSEC_SCHEMA.length, ver: "2026.11", used: "tld_dnssec" },
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.11", used: "tld_registry" },
 ];
 
@@ -1117,6 +1140,26 @@ export type TldRegistryRecord = {
 };
 
 export const TLD_REGISTRY: TldRegistryRecord[] = tldRegistryJson.records as TldRegistryRecord[];
+
+export type TldDnssecRecord = {
+  tld: string;
+  signed: boolean;
+  ds_records: {
+    key_tag: number;
+    algorithm: number;
+    algorithm_mnemonic: string;
+    digest_type: number;
+    digest_type_name: string;
+    digest: string;
+  }[];
+  algorithms: number[];
+  digest_types: number[];
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
+export const TLD_DNSSEC: TldDnssecRecord[] = tldDnssecJson.records as TldDnssecRecord[];
 
 export const RDAP_METADATA = [
   { registrar_id: "cloudflare-registrar", base_url: "https://rdap.cloudflare.com/rdap/v1/", conformance: "rfc7483", iana_bootstrapped: true, last_checked: "2026-06-25T00:00:00Z", verification_status: "independently_tested" as VerificationStatus },
