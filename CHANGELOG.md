@@ -66,6 +66,30 @@ calendar versioning (`YYYY.MM`) for datasets.
   `api.opendomaindata.org`. That host was never deployed; the files are served
   statically from this site under `/api/`.
 
+## 2026.11 — 2026-11-16
+
+### `tld_nameservers@2026.11` · new dataset · schema `tld-nameservers@2026.11`
+- The name servers each TLD is delegated to, read from the
+  [root zone file](https://www.internic.net/domain/root.zone) at serial
+  2026111600: 1,436 delegated TLDs and 5,894 distinct name server hosts, each
+  with the A and AAAA records the root zone holds for it.
+- At that serial every name server of 1,198 TLDs has an IPv6 address, 1,418
+  TLDs have at least one, and 18 have none (cd, ck, dj, et, fk, ge, gf, hm,
+  kp, mh, mm, mp, mq, sl and four IDN ccTLDs). Two name server hosts have
+  IPv6 addresses only.
+- TLDs per name server count: 2 servers 14, 3 servers 80, 4 servers 499,
+  5 servers 105, 6 servers 576, 7 or more 162. 945 TLDs use only host names
+  under the TLD itself; 376 use none.
+- This is the parent side of each delegation. A TLD's own zone can list a
+  different set, and an address in the root does not show that the server
+  answers on it.
+- Built by `scripts/build-tld-nameservers.mjs`
+  (`npm run build:tld-nameservers`). `npm run verify:tld-nameservers`
+  compares the file with the root zone of the day and lists the TLDs whose
+  delegation changed; it is not part of `npm run check`, because the root
+  zone changes between releases.
+- Published as JSON and CSV.
+
 ## 2026.08 — 2026-08-26
 
 ### Cross-site sync with the best-domain-registrars.com data feed

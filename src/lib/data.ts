@@ -10,6 +10,7 @@ import rdapMetadataJson from "../../data/rdap_metadata.json";
 import securityContactsJson from "../../data/registrar_security_contacts.json";
 import agentSignalsJson from "../../data/agent_capability_signals.json";
 import landscapeJson from "../../data/registrar_landscape.json";
+import tldNameserversJson from "../../data/tld_nameservers.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -47,7 +48,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -83,6 +84,7 @@ const FILES: Record<string, DataFile> = {
   tld_registry: tldRegistryJson as unknown as DataFile,
   iana_registrar_ids: ianaRegistrarIdsJson as unknown as DataFile,
   tld_dnssec: tldDnssecJson as unknown as DataFile,
+  tld_nameservers: tldNameserversJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -165,6 +167,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "tld_nameservers",
+    slug: "tld-nameservers",
+    desc: "Name servers every TLD is delegated to in the DNS root zone, with the IPv4 and IPv6 addresses the root holds for each.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -202,6 +211,7 @@ export const CHANGELOG = [
   { date: "2026-11-12", ds: "tld_dnssec", ver: "2026.11", body: "New dataset. tld_dnssec records, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111200), whether the root holds DS records for it and what those records are: key tag, algorithm, digest type and digest. 1,350 TLDs have DS records and 86 have none. Built by scripts/build-tld-dnssec.mjs from the root zone file IANA publishes; algorithm and digest type names come from IANA's registries. A DS record in the root shows the parent side of the chain of trust; it does not show that a registrar accepts DS records from registrants." },
   { date: "2026-11-11", ds: "iana_registrar_ids", ver: "2026.11", body: "New dataset. iana_registrar_ids mirrors IANA's Registrar IDs registry in full: 4,508 IDs (3,323 accredited, 1,170 terminated, 15 reserved), each with the name and status IANA lists and the RDAP base URL where one is registered (3,331 IDs). Built by scripts/build-iana-registrar-ids.mjs from the registry's CSV (registry updated 2026-11-03) and re-checkable with npm run verify:registrar-ids. The same run checks the tracked registrars in the registrars dataset against the registry. Schema: iana-registrar-ids.schema.json. Published as JSON and CSV." },
   { date: "2026-11-10", ds: "tld_registry", ver: "2026.11", body: "tld_registry now covers every TLD delegated in the root zone: 1,436 records (was 562), built by scripts/build-tld-registry.mjs from IANA's list of delegated TLDs (version 2026110900), the Root Zone Database and the RDAP bootstrap registry (publication 2026-10-28). Two new fields: script (ISO 15924) and rdap_base (1,203 TLDs have one). type follows IANA's current categories: generic, country_code and special_use (.arpa); .biz, .name and .pro, previously generic_restricted, are generic as IANA lists them today. Seven records that were not delegated TLDs were removed: .an and .tp (retired) and .bl, .bq, .eh, .mf and .um (eligible, never delegated). Twelve operator names were corrected: eleven carried HTML entities, line breaks or doubled spaces from the earlier import, and .ne's manager is now Niger Télécoms SA (NIGERTELECOMS) as IANA lists it. The weekly cross-site import no longer writes this dataset." },
+  { date: "2026-11-16", ds: "tld_nameservers", ver: "2026.11", body: "New dataset. tld_nameservers lists, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111600), the name servers the root delegates it to and the IPv4 and IPv6 addresses the root holds for each: 5,894 distinct name server hosts. At that serial every name server of 1,198 TLDs has an IPv6 address, 1,418 TLDs have at least one, and 18 have none. Built by scripts/build-tld-nameservers.mjs from the root zone file IANA publishes. This is the parent side of each delegation; a TLD's own zone can list a different set." },
   { date: "2026-08-26", ds: "registrar_ownership", ver: "2026.08", body: "New dataset. registrar_ownership records the corporate ownership of retail registrar brands: brand name, relationship (subsidiary or independent), owning group and whether that group is publicly listed or privately held. Twenty brands ship in the first release, each carrying a primary source URL to corporate reporting and verification_status public_sources. The dataset states who owns what and nothing else — it carries no judgement about consolidation, and the verify:neutrality CI check applies to it like any other dataset. Schema: registrar-ownership.schema.json, proposed and discussed in issue #19." },
   { date: "2026-08-26", ds: "tld_registry", ver: "2026.08", body: "New dataset. tld_registry publishes IANA Root Zone Database facts per TLD: classification (generic, country_code, sponsored, infrastructure), registry operator, territory for ccTLDs, IDN flags and the canonical IANA URL. 562 TLDs ship in the first release with verification_status public_sources; the primary source is the IANA Root Zone Database. Schema: tld-registry.schema.json, proposed and discussed in issue #18." },
   { date: "2026-08-26", ds: "tld_pricing", ver: "2026.08", body: "Expanded from 5 to 605 records across the seven tracked registrars, imported from a peer site's machine-readable feed under the cross-citation convention (sources gains the cross_site_feed value). Each imported row carries the registrar's own pricing page as source_url and enters as public_sources. Field-level conflict rules protected existing higher-verification values: both registrar_verified Porkbun rows were kept unchanged. The pricing schema now admits multi-label TLDs (for example co.uk) and an optional per-row source_url." },
@@ -356,6 +366,18 @@ export const IANA_REGISTRAR_IDS_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const TLD_NAMESERVERS_SCHEMA = [
+  { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (A-label for IDN TLDs)." },
+  { f: "nameserver_count", t: "integer", r: true, d: "Number of NS records for the TLD in the root zone." },
+  { f: "nameservers_with_ipv4", t: "integer", r: true, d: "Name servers with at least one A record in the root zone." },
+  { f: "nameservers_with_ipv6", t: "integer", r: true, d: "Name servers with at least one AAAA record in the root zone." },
+  { f: "in_zone_nameservers", t: "integer", r: true, d: "Name servers whose host name is under the TLD itself." },
+  { f: "nameservers", t: "array · object", r: true, d: "host, ipv4 and ipv6 for each name server, as the root zone holds them." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const LANDSCAPE_SCHEMA = [
   { f: "id", t: "string", r: true, d: "Stable slug for the stat; last path segment of its canonical URL." },
   { f: "edition", t: "string", r: true, d: "Quarterly edition the stat belongs to (e.g. 2026-Q3)." },
@@ -387,6 +409,7 @@ export const SCHEMAS = [
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.08", used: "tld_registry" },
   { name: "tld-dnssec", slug: "tld-dnssec.schema.json", fields: TLD_DNSSEC_SCHEMA.length, ver: "2026.11", used: "tld_dnssec" },
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.11", used: "tld_registry" },
+  { name: "tld-nameservers", slug: "tld-nameservers.schema.json", fields: TLD_NAMESERVERS_SCHEMA.length, ver: "2026.11", used: "tld_nameservers" },
 ];
 
 export type FieldProvenance = {
@@ -1159,7 +1182,20 @@ export type TldDnssecRecord = {
   last_checked: string;
 };
 
+export type TldNameserversRecord = {
+  tld: string;
+  nameserver_count: number;
+  nameservers_with_ipv4: number;
+  nameservers_with_ipv6: number;
+  in_zone_nameservers: number;
+  nameservers: { host: string; ipv4: string[]; ipv6: string[] }[];
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
 export const TLD_DNSSEC: TldDnssecRecord[] = tldDnssecJson.records as TldDnssecRecord[];
+export const TLD_NAMESERVERS: TldNameserversRecord[] = tldNameserversJson.records as TldNameserversRecord[];
 
 export const RDAP_METADATA = [
   { registrar_id: "cloudflare-registrar", base_url: "https://rdap.cloudflare.com/rdap/v1/", conformance: "rfc7483", iana_bootstrapped: true, last_checked: "2026-06-25T00:00:00Z", verification_status: "independently_tested" as VerificationStatus },

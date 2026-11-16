@@ -18,6 +18,8 @@ import {
   TLD_REGISTRY_SCHEMA,
   TLD_DNSSEC_SCHEMA,
   TLD_DNSSEC,
+  TLD_NAMESERVERS_SCHEMA,
+  TLD_NAMESERVERS,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
   type Dataset,
@@ -32,7 +34,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -147,6 +149,25 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         })),
         recordTableHeader: ["tld", "signed", "ds_count", "algorithms", "verification_status"],
         rowRenderer: "tld_dnssec",
+      };
+    case "tld-nameservers":
+      return {
+        fields: TLD_NAMESERVERS_SCHEMA,
+        schemaSlug: "tld-nameservers.schema.json",
+        jsonHref: "/api/tld_nameservers.json",
+        csvHref: "/api/tld_nameservers.csv",
+        sources: [
+          ["iana", "DNS root zone file: NS records and the A and AAAA records of each name server", "https://www.internic.net/domain/root.zone"],
+        ],
+        records: TLD_NAMESERVERS.slice(0, 24).map((r) => ({
+          tld: r.tld,
+          nameserver_count: r.nameserver_count,
+          nameservers_with_ipv4: r.nameservers_with_ipv4,
+          nameservers_with_ipv6: r.nameservers_with_ipv6,
+          verification_status: r.verification_status,
+        })),
+        recordTableHeader: ["tld", "nameserver_count", "nameservers_with_ipv4", "nameservers_with_ipv6", "verification_status"],
+        rowRenderer: "tld_nameservers",
       };
     case "rdap-metadata":
       return {

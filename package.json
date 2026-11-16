@@ -20,6 +20,8 @@
     "verify:tld-dnssec": "node scripts/build-tld-dnssec.mjs --check",
     "build:registrar-ids": "node scripts/build-iana-registrar-ids.mjs",
     "verify:registrar-ids": "node scripts/build-iana-registrar-ids.mjs --check",
+    "build:tld-nameservers": "node scripts/build-tld-nameservers.mjs",
+    "verify:tld-nameservers": "node scripts/build-tld-nameservers.mjs --check",
     "build:landscape": "node scripts/build-landscape.mjs",
     "verify:landscape": "node scripts/build-landscape.mjs --check",
     "validate": "node scripts/validate.mjs",
