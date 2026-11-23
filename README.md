@@ -63,29 +63,16 @@ If you find a product violating these rules, please open an issue.
 | `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
 | `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
 | `agent_capability_signals`    | 7       | 2026.05 | 2026-06-23   | JSON      | `public_sources`       |
-| `iana_registrar_ids`          | 4,508   | 2026.11 | 2026-11-11   | JSON, CSV | `public_sources`       |
+| `iana_registrar_ids`          | 4,509   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
 | `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
-| `tld_registry`                | 1,436   | 2026.11 | 2026-11-10   | JSON      | `public_sources`       |
-| `tld_dnssec`                  | 1,436   | 2026.11 | 2026-11-12   | JSON, CSV | `public_sources`       |
-| `tld_nameservers`             | 1,436   | 2026.11 | 2026-11-16   | JSON, CSV | `public_sources`       |
+| `tld_registry`                | 1,435   | 2026.11 | 2026-11-23   | JSON      | `public_sources`       |
+| `tld_dnssec`                  | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
+| `tld_nameservers`             | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-13 datasets, 9,496 records in total. Generated from `/data` by
+13 datasets, 9,494 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
-| Dataset                       | Records | Version | Status                |
-|-------------------------------|---------|---------|------------------------|
-| `registrars`                  | 2,841   | 2026.06 | `independently_tested` |
-| `registrar_api_capabilities`  | 612     | 2026.06 | `public_sources`       |
-| `dns_capabilities`            | 612     | 2026.05 | `independently_tested` |
-| `tld_pricing`                 | 48,260  | 2026.06 | `public_sources`       |
-| `rdap_metadata`               | 1,517   | 2026.06 | `independently_tested` |
-| `registrar_security_contacts` | 2,610   | 2026.06 | `public_sources`       |
-| `agent_capability_signals`    | 612     | 2026.05 | `registrar_submitted`  |
-| `registrar_landscape`         | 13      | 2026-Q3 | `public_sources`       |
-| `registrar_ownership`         | 20      | 2026.08 | `public_sources`       |
-| `tld_registry`                | 562     | 2026.08 | `public_sources`       |
-| `tld_nameservers`             | 1,436   | 2026.11 | `public_sources`       |
 
 Browse at [`/datasets`](https://opendomaindata.org/datasets).
 
@@ -111,8 +98,8 @@ URL — see [`/landscape`](https://opendomaindata.org/landscape) and the
 
 - **JSON** — `/api/<dataset>.json`. Each file has `dataset`, `version`,
   `license`, `last_checked`, `schema`, `count` and a `records` array.
-- **CSV** - `/api/<dataset>.csv`, for `registrars` and `registrar_landscape`
-  only. UTF-8, comma-separated, RFC 4180 quoting. Array-valued fields use the
+- **CSV** - `/api/<dataset>.csv`, for the datasets the table above lists
+  with CSV. UTF-8, comma-separated, RFC 4180 quoting. Array-valued fields use the
   `|` separator inside the cell.
 - **JSON Schema (Draft 2020-12)** — `/schemas/<name>.schema.json`.
 

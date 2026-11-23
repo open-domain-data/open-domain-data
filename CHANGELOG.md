@@ -5,47 +5,30 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
-## 2026.11 — 2026-11-12
+## 2026.11 - 2026-11-24
 
-### `tld_dnssec@2026.11` · new dataset · schema `tld-dnssec@2026.11`
-- DNSSEC delegation state of every TLD in the DNS root zone, read from the
-  [root zone file](https://www.internic.net/domain/root.zone) at serial
-  2026111200: 1,436 delegated TLDs, 1,350 with DS records in the root and 86
-  without.
-- Each record carries the DS records as the root holds them (key tag,
-  algorithm, digest type, digest). Algorithm mnemonics and digest type names
-  come from IANA's
-  [DNSSEC algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers)
-  and [DS digest types](https://www.iana.org/assignments/ds-rr-types)
-  registries.
-- TLDs per DS algorithm at that serial: RSASHA256 1,042, ECDSAP256SHA256 273,
-  RSASHA512 28, ED25519 3, RSASHA1-NSEC3-SHA1 3, ECDSAP384SHA384 1.
-- Built by `scripts/build-tld-dnssec.mjs` (`npm run build:tld-dnssec`).
-  `npm run verify:tld-dnssec` compares the file with the root zone of the day
-  and lists the TLDs whose DS records changed; it is not part of
-  `npm run check`, because key rollovers change the root zone between
-  releases.
-- Published as JSON and CSV.
+### Root zone and IANA datasets refreshed (serial 2026112302)
+- `tld_registry`, `tld_dnssec` and `tld_nameservers` rebuilt from IANA's
+  delegated list (version 2026112201) and the root zone file (serial
+  2026112302): 1,435 TLDs, one fewer than at the earlier reads. `.xihuan`
+  left the root zone between 2026-11-16 and 2026-11-23; IANA's Root Zone
+  Database lists it as retired.
+- `tld_dnssec`: 1,349 TLDs with DS records, 86 without. 3 TLDs (.gd, .la,
+  .xn--q7ce6a) sign with algorithm 7, RSASHA1-NSEC3-SHA1.
+- `tld_nameservers`: 5,894 distinct name server hosts; every name server of
+  1,198 TLDs has an IPv6 address, 1,417 have at least one, 18 have none.
+- `iana_registrar_ids` rebuilt from the registry updated 2026-11-20: 4,509 IDs
+  (3,324 accredited, 1,170 terminated, 15 reserved). New: 4899 SEAIONL INC
+  (CERTPING). IANA renamed 3866 to Active.Domains LLC, and the RDAP base of
+  4314 (Namefort.com) moved from rdap.ignorre.com to rdap.namefort.com.
 
-## 2026.11 — 2026-11-11
-
-### `iana_registrar_ids@2026.11` · new dataset · schema `iana-registrar-ids@2026.11`
-- Every ID in IANA's [Registrar IDs registry](https://www.iana.org/assignments/registrar-ids):
-  4,508 records (3,323 accredited, 1,170 terminated, 15 reserved), each with
-  the name and status IANA lists and the RDAP base URL where one is
-  registered (3,331 IDs). Registry `updated` date at build time: 2026-11-03.
-- Terminated and reserved IDs are included: an ID is never reassigned, so
-  older RDAP and WHOIS records keep pointing at them.
-- Built by `scripts/build-iana-registrar-ids.mjs` (`npm run build:registrar-ids`)
-  straight from the registry's CSV; `npm run verify:registrar-ids` fails when
-  the file no longer matches IANA. The same run checks every record in
-  `registrars` against the registry (ID listed, accredited, same RDAP base).
-- Published as JSON and CSV.
-
-### Website
-- Dataset pages print the dataset's last-updated date as `last_checked`
-  instead of that date with a fixed `T04:12:00Z` time appended.
-## Unreleased
+### `tld_registry@2026.11` · schema `tld-registry@2026.11`
+- Built by `scripts/build-tld-registry.mjs` (`npm run build:tld-registry`)
+  straight from IANA: the delegated list, the Root Zone Database and the RDAP
+  bootstrap registry. One record per delegated TLD (562 before, imported
+  from a peer feed). New fields `script` (ISO 15924) and `rdap_base` (1,203
+  TLDs have one). `type` follows IANA's categories: `generic`, `country_code`,
+  `special_use`.
 
 ### Catalog figures are read from the data files
 - Record counts, versions, last-checked dates, formats and the predominant
@@ -57,8 +40,7 @@ calendar versioning (`YYYY.MM`) for datasets.
 - New `scripts/build-catalog.mjs` (`npm run build:catalog`, checked in CI by
   `npm run verify:catalog`) regenerates the README dataset table and fails
   when the table, the CSV list or the dataset index drift from `/data`.
-- CSV is listed only for the datasets that actually ship a CSV file
-  (`registrars`, `registrar_landscape`).
+- CSV is listed only for the datasets that actually ship a CSV file.
 - Removed changelog entries dated before this repository existed (2026-04-30
   to 2026-06-01). They described releases and a pull request that never
   happened.
@@ -66,7 +48,7 @@ calendar versioning (`YYYY.MM`) for datasets.
   `api.opendomaindata.org`. That host was never deployed; the files are served
   statically from this site under `/api/`.
 
-## 2026.11 — 2026-11-16
+## 2026.11 - 2026-11-16
 
 ### `tld_nameservers@2026.11` · new dataset · schema `tld-nameservers@2026.11`
 - The name servers each TLD is delegated to, read from the
@@ -90,6 +72,46 @@ calendar versioning (`YYYY.MM`) for datasets.
   zone changes between releases.
 - Published as JSON and CSV.
 
+## 2026.11 - 2026-11-12
+
+### `tld_dnssec@2026.11` · new dataset · schema `tld-dnssec@2026.11`
+- DNSSEC delegation state of every TLD in the DNS root zone, read from the
+  [root zone file](https://www.internic.net/domain/root.zone) at serial
+  2026111200: 1,436 delegated TLDs, 1,350 with DS records in the root and 86
+  without.
+- Each record carries the DS records as the root holds them (key tag,
+  algorithm, digest type, digest). Algorithm mnemonics and digest type names
+  come from IANA's
+  [DNSSEC algorithm numbers](https://www.iana.org/assignments/dns-sec-alg-numbers)
+  and [DS digest types](https://www.iana.org/assignments/ds-rr-types)
+  registries.
+- TLDs per DS algorithm at that serial: RSASHA256 1,042, ECDSAP256SHA256 273,
+  RSASHA512 28, ED25519 3, RSASHA1-NSEC3-SHA1 3, ECDSAP384SHA384 1.
+- Built by `scripts/build-tld-dnssec.mjs` (`npm run build:tld-dnssec`).
+  `npm run verify:tld-dnssec` compares the file with the root zone of the day
+  and lists the TLDs whose DS records changed; it is not part of
+  `npm run check`, because key rollovers change the root zone between
+  releases.
+- Published as JSON and CSV.
+
+## 2026.11 - 2026-11-11
+
+### `iana_registrar_ids@2026.11` · new dataset · schema `iana-registrar-ids@2026.11`
+- Every ID in IANA's [Registrar IDs registry](https://www.iana.org/assignments/registrar-ids):
+  4,508 records (3,323 accredited, 1,170 terminated, 15 reserved), each with
+  the name and status IANA lists and the RDAP base URL where one is
+  registered (3,331 IDs). Registry `updated` date at build time: 2026-11-03.
+- Terminated and reserved IDs are included: an ID is never reassigned, so
+  older RDAP and WHOIS records keep pointing at them.
+- Built by `scripts/build-iana-registrar-ids.mjs` (`npm run build:registrar-ids`)
+  straight from the registry's CSV; `npm run verify:registrar-ids` fails when
+  the file no longer matches IANA. The same run checks every record in
+  `registrars` against the registry (ID listed, accredited, same RDAP base).
+- Published as JSON and CSV.
+
+### Website
+- Dataset pages print the dataset's last-updated date as `last_checked`
+  instead of that date with a fixed `T04:12:00Z` time appended.
 ## 2026.08 — 2026-08-26
 
 ### Cross-site sync with the best-domain-registrars.com data feed
