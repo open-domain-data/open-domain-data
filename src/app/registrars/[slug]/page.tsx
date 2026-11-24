@@ -368,7 +368,7 @@ export default function RegistrarRecordPage({ params }: { params: { slug: string
                 ["caa", String(dnsCap.caa)],
                 ["api_record_management", String(dnsCap.api_record_management)],
                 ["record_types", dnsCap.record_types.join(", ")],
-                ["ttl_min_seconds", String(dnsCap.ttl_min_seconds)],
+                ["ttl_min_seconds", dnsCap.ttl_min_seconds === undefined ? "unknown" : String(dnsCap.ttl_min_seconds)],
               ]}
             />
           </>

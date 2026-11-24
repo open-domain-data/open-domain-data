@@ -306,7 +306,7 @@
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "api_record_management"
         }
       ],
@@ -340,7 +340,7 @@
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "dnssec"
         }
       ],
@@ -434,33 +434,33 @@
       "edition": "2026-Q3",
       "headline": false,
       "metric": "Minimum DNS TTL (median)",
-      "statement": "The median minimum DNS TTL across the 7 registrars tracked by Open Domain Data is 300 seconds (range 60–600).",
-      "value": "300 s (median)",
-      "numerator": 300,
+      "statement": "The median minimum DNS TTL across the 3 of the 7 registrars tracked by Open Domain Data whose documentation states one is 600 seconds (range 60–600; 4 do not state a minimum).",
+      "value": "600 s (median)",
+      "numerator": 600,
       "denominator": null,
       "percent": null,
       "unit": "seconds",
-      "methodology": "Median of ttl_min_seconds across the tracked registrar set in dns_capabilities.",
+      "methodology": "Median of ttl_min_seconds over the registrars in dns_capabilities that record one; registrars with no stated minimum are listed under not_stated and left out of the median.",
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "ttl_min_seconds"
         }
       ],
       "breakdown": {
         "60": [
-          "cloudflare-registrar",
-          "namecheap",
-          "spaceship"
-        ],
-        "300": [
-          "dynadot",
-          "squarespace-domains"
+          "cloudflare-registrar"
         ],
         "600": [
           "porkbun",
           "godaddy"
+        ],
+        "not_stated": [
+          "namecheap",
+          "dynadot",
+          "spaceship",
+          "squarespace-domains"
         ]
       },
       "canonical_url": "https://opendomaindata.org/landscape/2026-q3/min-dns-ttl-median"

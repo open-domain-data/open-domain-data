@@ -58,7 +58,7 @@ If you find a product violating these rules, please open an issue.
 |-------------------------------|---------|---------|--------------|-----------|------------------------|
 | `registrars`                  | 7       | 2026.06 | 2026-06-22   | JSON, CSV | `independently_tested` |
 | `registrar_api_capabilities`  | 7       | 2026.06 | 2026-06-28   | JSON      | `public_sources`       |
-| `dns_capabilities`            | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
+| `dns_capabilities`            | 7       | 2026.11 | 2026-11-24   | JSON      | `public_sources`       |
 | `tld_pricing`                 | 605     | 2026.06 | 2026-08-19   | JSON      | `public_sources`       |
 | `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
 | `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |

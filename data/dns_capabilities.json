@@ -1,8 +1,8 @@
 {
   "dataset": "dns_capabilities",
-  "version": "2026.06",
+  "version": "2026.11",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-06-25T00:00:00Z",
+  "last_checked": "2026-11-24T00:00:00Z",
   "schema": "https://opendomaindata.org/schemas/dns-capabilities.schema.json",
   "count": 7,
   "records": [
@@ -12,29 +12,69 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "CAA",
+        "CERT",
+        "CNAME",
+        "DNSKEY",
+        "DS",
+        "HTTPS",
+        "MX",
+        "NAPTR",
+        "NS",
+        "PTR",
+        "SMIMEA",
+        "SRV",
+        "SSHFP",
+        "SVCB",
+        "TLSA",
+        "TXT",
+        "URI"
+      ],
       "ttl_min_seconds": 60,
-      "sources": ["registrar_docs", "rdap"],
-      "verification_status": "independently_tested",
-      "last_checked": "2026-05-27T04:12:00Z",
+      "sources": [
+        "registrar_docs"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
         "dnssec": {
           "source_url": "https://developers.cloudflare.com/dns/dnssec/",
-          "verification_status": "independently_tested",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "One-click DNSSEC on Cloudflare-hosted zones; DS records exposed for the registrar to publish."
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Cloudflare signs the zone, publishes the signing keys and generates the DS record when DNSSEC is enabled."
         },
-        "api_record_management": {
-          "source_url": "https://developers.cloudflare.com/api/resources/dns/",
-          "verification_status": "independently_tested",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "Full DNS records API (list/create/update/delete) confirmed against a live zone."
+        "alias_aname": {
+          "source_url": "https://developers.cloudflare.com/dns/cname-flattening/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CNAME flattening allows a CNAME record at the zone apex."
         },
         "caa": {
           "source_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/",
-          "verification_status": "independently_tested",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "CAA listed among supported record types and creatable via the dashboard and API."
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA is listed among the supported record types."
+        },
+        "api_record_management": {
+          "source_url": "https://developers.cloudflare.com/api/resources/dns/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNS records API: create, update (PUT, PATCH), delete and batch."
+        },
+        "record_types": {
+          "source_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Record types listed on the reference page. SOA is shown there but is managed by Cloudflare, so it is not listed here."
+        },
+        "ttl_min_seconds": {
+          "source_url": "https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Minimum TTL is 60 seconds, or 30 seconds on Enterprise plans."
         }
       }
     },
@@ -44,23 +84,54 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
-      "ttl_min_seconds": 60,
-      "sources": ["registrar_docs"],
-      "verification_status": "independently_tested",
-      "last_checked": "2026-05-27T04:12:00Z",
+      "record_types": [
+        "A",
+        "AAAA",
+        "ALIAS",
+        "CAA",
+        "CNAME",
+        "MX",
+        "MXE",
+        "NS",
+        "SRV",
+        "TXT",
+        "URL Redirect"
+      ],
+      "sources": [
+        "registrar_docs"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
         "dnssec": {
-          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9722/2232/managing-dnssec-for-domains-pointed-to-custom-dns/",
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9723/2232/managing-dnssec-for-domains-pointed-to-premium-or-basicdns/",
           "verification_status": "public_sources",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "DNSSEC supported; DS records managed from the domain dashboard."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNSSEC can be enabled for domains on BasicDNS or PremiumDNS, and DS records can be added for custom nameservers. Not offered for some TLDs (the list includes .de, .eu, .nl, .com.au and .sg) or on shared and reseller hosting nameservers: https://www.namecheap.com/support/knowledgebase/article.aspx/9718/2232/nameservers-and-tlds-supportedunsupported-by-dnssec"
+        },
+        "alias_aname": {
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/10128/2237/how-to-create-an-alias-record",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "ALIAS records on BasicDNS, FreeDNS and PremiumDNS."
+        },
+        "caa": {
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9991/2237/how-to-add-a-caa-record-for-a-domain/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA records are added under Advanced DNS."
         },
         "api_record_management": {
-          "source_url": "https://www.namecheap.com/support/api/methods/domains-dns/",
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9739/63/api-faq/",
           "verification_status": "public_sources",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "domains.dns.setHosts / getHosts API methods manage records."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNS records are managed through the API (domains.dns methods). API access requires at least 20 domains in the account, a $50 account balance, or $50 spent in the last two years."
+        },
+        "record_types": {
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/579/2237/which-record-type-option-should-i-choose-for-the-information-im-about-to-enter",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Record types offered in Advanced DNS. A minimum TTL is not stated on a Namecheap page and is not recorded."
         }
       }
     },
@@ -70,23 +141,66 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS", "TLSA"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "ALIAS",
+        "CAA",
+        "CNAME",
+        "DS",
+        "HTTPS",
+        "MX",
+        "NS",
+        "OPENPGPKEY",
+        "SMIMEA",
+        "SRV",
+        "SSHFP",
+        "SVCB",
+        "TLSA",
+        "TXT"
+      ],
       "ttl_min_seconds": 600,
-      "sources": ["registrar_docs", "submission"],
-      "verification_status": "registrar_verified",
-      "last_checked": "2026-05-27T04:12:00Z",
+      "sources": [
+        "registrar_docs"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
+        "dnssec": {
+          "source_url": "https://kb.porkbun.com/article/216-how-to-enable-porkbuns-cloudflare-dnssec",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNSSEC can be enabled on domains using Porkbun's nameservers; DS records are also managed through the API."
+        },
+        "alias_aname": {
+          "source_url": "https://porkbun.com/products/dns_management",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "ALIAS (CNAME flattening) record."
+        },
+        "caa": {
+          "source_url": "https://porkbun.com/products/dns_management",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA listed among the supported record types."
+        },
         "api_record_management": {
           "source_url": "https://porkbun.com/api/json/v3/documentation",
-          "verification_status": "registrar_verified",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "DNS create/edit/retrieve/delete endpoints documented and confirmed."
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNS create, edit, retrieve and delete endpoints."
         },
         "record_types": {
-          "source_url": "https://porkbun.com/api/json/v3/documentation",
-          "verification_status": "registrar_verified",
-          "last_checked": "2026-05-27T04:12:00Z",
-          "note": "Record types accepted by the DNS API, including TLSA."
+          "source_url": "https://porkbun.com/products/dns_management",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Record types listed on the DNS management page."
+        },
+        "ttl_min_seconds": {
+          "source_url": "https://porkbun.com/llms/dns",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Minimum TTL is set per account, typically 600 seconds."
         }
       }
     },
@@ -96,35 +210,59 @@
       "alias_aname": false,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "CAA",
+        "CNAME",
+        "MX",
+        "NS",
+        "SOA",
+        "SRV",
+        "TXT"
+      ],
       "ttl_min_seconds": 600,
-      "sources": ["registrar_docs"],
+      "sources": [
+        "registrar_docs"
+      ],
       "verification_status": "public_sources",
-      "last_checked": "2026-06-25T00:00:00Z",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
         "dnssec": {
           "source_url": "https://www.godaddy.com/help/turn-dnssec-on-or-off-6420",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "DNSSEC managed for domains on GoDaddy nameservers; Premium DNS offers fully managed signing."
-        },
-        "api_record_management": {
-          "source_url": "https://developer.godaddy.com/doc/endpoint/domains",
-          "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "Domains API exposes DNS record GET/PUT/PATCH; API access available from a single domain."
-        },
-        "caa": {
-          "source_url": "https://www.godaddy.com/help/add-a-caa-record-19248",
-          "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "CAA records supported in GoDaddy DNS management."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNSSEC on GoDaddy nameservers with five free credits per account; more domains need Premium DNS."
         },
         "alias_aname": {
-          "source_url": "https://www.godaddy.com/help/add-an-a-record-19238",
+          "source_url": "https://developer.godaddy.com/en/docs/api-users/troubleshoot/dns",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "GoDaddy DNS does not document a native ALIAS/ANAME flattened-apex record type; recorded false pending an independently tested source."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "A CNAME cannot be added at the zone apex, and ALIAS is not among the record types of the v3 API. No page states an apex-flattening record."
+        },
+        "caa": {
+          "source_url": "https://www.godaddy.com/help/add-a-caa-record-27288",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA records in GoDaddy DNS management."
+        },
+        "api_record_management": {
+          "source_url": "https://developer.godaddy.com/en/docs/api-users",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "v3 DNS endpoints (GET, POST, PUT, DELETE on /v3/domains/zones/{zone}/dns-records) with a Personal Access Token. Paid operations need a billing method on file."
+        },
+        "record_types": {
+          "source_url": "https://developer.godaddy.com/openapi/domains-v3.json",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNSRecordType enum of the v3 API."
+        },
+        "ttl_min_seconds": {
+          "source_url": "https://developer.godaddy.com/en/docs/api-users/troubleshoot/dns",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Minimum TTL is 600 seconds."
         }
       }
     },
@@ -134,35 +272,52 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "ANAME"],
-      "ttl_min_seconds": 300,
-      "sources": ["registrar_docs"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "ANAME",
+        "CAA",
+        "CNAME",
+        "MX",
+        "NS",
+        "SRV",
+        "TXT"
+      ],
+      "sources": [
+        "registrar_docs"
+      ],
       "verification_status": "public_sources",
-      "last_checked": "2026-06-25T00:00:00Z",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
         "dnssec": {
           "source_url": "https://www.dynadot.com/help/question/set-DNSSEC",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "DNSSEC can be set, but Dynadot's own nameservers are not configured for DNSSEC; it requires assigning third-party nameservers. Recorded as partial."
-        },
-        "api_record_management": {
-          "source_url": "https://www.dynadot.com/domain/api-commands",
-          "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "Domain API includes set-DNS and Set Dnssec commands (XML/JSON)."
-        },
-        "caa": {
-          "source_url": "https://www.dynadot.com/help/question/1153",
-          "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "CAA records supported via the Dynadot DNS Manager (help article 1153)."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Dynadot's own nameservers (forwarding, parking, custom DNS, email) are not configured for DNSSEC; DNSSEC needs third-party nameservers. Recorded as partial."
         },
         "alias_aname": {
           "source_url": "https://www.dynadot.com/help/question/enter-aname-record-for-domain",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "ANAME records supported in Dynadot DNS."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "ANAME records at the domain root only, not on subdomains."
+        },
+        "caa": {
+          "source_url": "https://www.dynadot.com/help/question/1153",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA is a record type in the DNS settings."
+        },
+        "api_record_management": {
+          "source_url": "https://www.dynadot.com/domain/api-commands",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "DNS commands in the API, available to all accounts. Dynadot marks this API as legacy and points to its RESTful API at https://www.dynadot.com/domain/api-document"
+        },
+        "record_types": {
+          "source_url": "https://www.dynadot.com/help/question/set-up-DNS",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Domain records: A, AAAA, CNAME, MX, TXT, CAA, ANAME; subdomain records add SRV and NS. Forwarding entries are not DNS record types and are not listed. A minimum TTL is not stated and is not recorded."
         }
       }
     },
@@ -172,9 +327,20 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": true,
-      "record_types": ["A", "AAAA", "ALIAS", "CNAME", "MX", "NS", "TXT", "SRV", "CAA"],
-      "ttl_min_seconds": 60,
-      "sources": ["registrar_docs"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "ALIAS",
+        "CNAME",
+        "MX",
+        "NS",
+        "TXT",
+        "SRV",
+        "CAA"
+      ],
+      "sources": [
+        "registrar_docs"
+      ],
       "verification_status": "public_sources",
       "last_checked": "2026-06-25T00:00:00Z",
       "field_provenance": {
@@ -187,8 +353,8 @@
         "api_record_management": {
           "source_url": "https://docs.spaceship.dev/",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "Public REST API plus a Terraform provider expose DNS record management."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Endpoints to list, save and delete resource records; 300 requests per user per domain in 300 seconds."
         },
         "record_types": {
           "source_url": "https://www.spaceship.com/domain-management/",
@@ -204,17 +370,47 @@
       "alias_aname": true,
       "caa": true,
       "api_record_management": false,
-      "record_types": ["A", "AAAA", "ALIAS", "CNAME", "MX", "TXT", "SRV", "CAA", "NS", "TLSA"],
-      "ttl_min_seconds": 300,
-      "sources": ["registrar_docs"],
+      "record_types": [
+        "A",
+        "AAAA",
+        "ALIAS",
+        "CAA",
+        "CNAME",
+        "DNSKEY",
+        "DS",
+        "HTTPS",
+        "MX",
+        "NS",
+        "PTR",
+        "SRV",
+        "SSHFP",
+        "SVCB",
+        "TLSA",
+        "TXT"
+      ],
+      "sources": [
+        "registrar_docs"
+      ],
       "verification_status": "public_sources",
-      "last_checked": "2026-06-25T00:00:00Z",
+      "last_checked": "2026-11-24T00:00:00Z",
       "field_provenance": {
         "dnssec": {
           "source_url": "https://support.squarespace.com/hc/en-us/articles/31094668921229-DNSSEC-for-Squarespace-domains",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "DNSSEC automatically enabled on Squarespace Domains for any TLD that supports it (ECDSA P-256)."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Enabled automatically for Squarespace-managed domains on TLDs that support it; not available for .us and .au, and turned off when custom nameservers are used."
+        },
+        "alias_aname": {
+          "source_url": "https://support.squarespace.com/hc/en-us/articles/360002101888-Adding-DNS-records-to-your-domain",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "ALIAS is among the custom record types."
+        },
+        "caa": {
+          "source_url": "https://support.squarespace.com/hc/en-us/articles/31109217782541-DNS-records-for-security",
+          "verification_status": "public_sources",
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "CAA among the security records."
         },
         "api_record_management": {
           "source_url": "https://support.squarespace.com/hc/en-us/articles/360002101888-Adding-DNS-records-to-your-domain",
@@ -225,8 +421,8 @@
         "record_types": {
           "source_url": "https://support.squarespace.com/hc/en-us/articles/31109217782541-DNS-records-for-security",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-25T00:00:00Z",
-          "note": "Supported types include CAA, TLSA, ALIAS, and standard records per the DNS help articles."
+          "last_checked": "2026-11-24T00:00:00Z",
+          "note": "Record types from the security and email record articles together with https://support.squarespace.com/hc/en-us/articles/360002101888-Adding-DNS-records-to-your-domain. A minimum TTL is not stated (custom records default to 4 hours) and is not recorded."
         }
       }
     }

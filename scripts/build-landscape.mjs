@@ -227,14 +227,16 @@ async function build() {
     const median = values.length % 2 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
     const byValue = {};
     for (const [rid, v] of pairs) (byValue[String(v)] ??= []).push(rid);
+    const notStated = ids.filter((rid) => typeof dns.byId[rid]?.ttl_min_seconds !== "number");
+    if (notStated.length) byValue.not_stated = notStated;
     records.push({
       id: "min-dns-ttl-median", edition: EDITION, headline: false,
       metric: "Minimum DNS TTL (median)",
-      statement: `The median minimum DNS TTL across the ${N} registrars tracked by Open Domain Data is ${median} seconds (range ${values[0]}–${values[values.length - 1]}).`,
+      statement: `The median minimum DNS TTL across the ${values.length} of the ${N} registrars tracked by Open Domain Data whose documentation states one is ${median} seconds (range ${values[0]}–${values[values.length - 1]}; ${notStated.length} do not state a minimum).`,
       value: `${median} s (median)`,
       numerator: median, denominator: null, percent: null,
       unit: "seconds",
-      methodology: "Median of ttl_min_seconds across the tracked registrar set in dns_capabilities.",
+      methodology: "Median of ttl_min_seconds over the registrars in dns_capabilities that record one; registrars with no stated minimum are listed under not_stated and left out of the median.",
       computed_from: [{ dataset: "dns_capabilities", version: dns.version, field: "ttl_min_seconds" }],
       breakdown: byValue,
       canonical_url: `${CANONICAL_PREFIX}/min-dns-ttl-median`,

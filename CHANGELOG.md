@@ -7,6 +7,31 @@ calendar versioning (`YYYY.MM`) for datasets.
 
 ## 2026.11 - 2026-11-24
 
+### `dns_capabilities@2026.11`
+- Every record read again on the registrar's own documentation on
+  2026-11-24. Each field carries its own `field_provenance` entry with the
+  page it was read from. No DNSSEC value changed.
+- `record_types` completed from the registrars' pages: Cloudflare (19 types),
+  Namecheap (adds ALIAS, MXE, URL Redirect), Porkbun (16 types), GoDaddy (the
+  v3 API enum, adds SOA), Dynadot (adds NS; SRV and NS are subdomain-only),
+  Squarespace Domains (adds DS, DNSKEY, HTTPS, PTR, SSHFP, SVCB).
+- `ttl_min_seconds` removed for Namecheap, Dynadot, Squarespace Domains and
+  Spaceship: no registrar page states a minimum. The field is optional in the
+  schema; the site shows `unknown`.
+- Spaceship's DNS pages refused the read. Its DNSSEC, ALIAS and CAA values
+  keep their 2026-06-25 date; only `api_record_management` is re-dated.
+- Notes record the limits each page states: Namecheap has no DNSSEC for some
+  TLDs and gates API access (20 domains, a $50 balance or $50 spent in two
+  years); GoDaddy gives five free DNSSEC credits per account; Squarespace
+  Domains has no DNSSEC on .us and .au and turns it off with custom
+  nameservers; Dynadot marks its older API as legacy.
+- Fields earlier marked `independently_tested` were re-read from
+  documentation only and are now `public_sources`, dated 2026-11-24.
+- Replaced moved sources: GoDaddy CAA (help article 27288) and GoDaddy API
+  (developer.godaddy.com/en/docs/api-users and the v3 OpenAPI file).
+- The site reads `DNS_CAPABILITIES` from `data/dns_capabilities.json` instead
+  of a hand-kept copy in `src/lib/data.ts`.
+
 ### Root zone and IANA datasets refreshed (serial 2026112302)
 - `tld_registry`, `tld_dnssec` and `tld_nameservers` rebuilt from IANA's
   delegated list (version 2026112201) and the root zone file (serial

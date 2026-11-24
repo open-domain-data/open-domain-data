@@ -107,7 +107,7 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     name: "dns_capabilities",
     slug: "dns-capabilities",
     desc: "DNS feature support per registrar — DNSSEC, ALIAS/ANAME, CAA, API record management.",
-    fallbackStatus: "independently_tested",
+    fallbackStatus: "public_sources",
     license: "CC-BY-4.0",
   },
   {
@@ -208,6 +208,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-24", ds: "dns_capabilities", ver: "2026.11", body: "Every record was read again on the registrar's own documentation on 2026-11-24, and each field now carries the page it was read from. No DNSSEC value changed. Record types were incomplete for six registrars and are now the full lists those pages print (Porkbun 16, Cloudflare 19). Three minimum-TTL figures (Namecheap 60, Dynadot 300, Squarespace Domains 300) are removed because no registrar page states them; the Spaceship figure is removed for the same reason. Spaceship's DNS pages refused the read, so its DNSSEC, ALIAS and CAA values keep their 2026-06-25 date and only its API field is re-dated. Notes now carry the limits the pages state: Namecheap offers no DNSSEC on some TLDs and gates API access (20 domains or $50), GoDaddy gives five free DNSSEC credits per account, Squarespace Domains has no DNSSEC on .us and .au, and Dynadot marks its older API as legacy. Earlier fields recorded as independently tested were re-read from documentation only and are now marked public_sources. Two cited pages had moved and are replaced (GoDaddy CAA, GoDaddy API). The site now reads this dataset from the data file instead of a copy." },
   { date: "2026-11-24", ds: "tld_registry", ver: "2026.11", body: "tld_registry, tld_dnssec, tld_nameservers and iana_registrar_ids rebuilt from IANA's delegated list (version 2026112201), the root zone file (serial 2026112302) and the Registrar IDs registry (updated 2026-11-20). 1,435 TLDs: .xihuan left the root zone between 2026-11-16 and 2026-11-23 and IANA lists it as retired. 1,349 TLDs have DS records and 86 do not. 4,509 registrar IDs, with 4899 SEAIONL INC (CERTPING) new and the RDAP base of 4314 (Namefort.com) moved to rdap.namefort.com." },
   { date: "2026-11-16", ds: "tld_nameservers", ver: "2026.11", body: "New dataset. tld_nameservers lists, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111600), the name servers the root delegates it to and the IPv4 and IPv6 addresses the root holds for each: 5,894 distinct name server hosts. At that serial every name server of 1,198 TLDs has an IPv6 address, 1,418 TLDs have at least one, and 18 have none. Built by scripts/build-tld-nameservers.mjs from the root zone file IANA publishes. This is the parent side of each delegation; a TLD's own zone can list a different set." },
   { date: "2026-11-12", ds: "tld_dnssec", ver: "2026.11", body: "New dataset. tld_dnssec records, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111200), whether the root holds DS records for it and what those records are: key tag, algorithm, digest type and digest. 1,350 TLDs have DS records and 86 have none. Built by scripts/build-tld-dnssec.mjs from the root zone file IANA publishes; algorithm and digest type names come from IANA's registries. A DS record in the root shows the parent side of the chain of trust; it does not show that a registrar accepts DS records from registrants." },
@@ -863,244 +864,15 @@ export type DnsCapabilityRecord = {
   caa: boolean;
   api_record_management: boolean;
   record_types: string[];
-  ttl_min_seconds: number;
+  ttl_min_seconds?: number;
   sources: string[];
   verification_status: VerificationStatus;
   last_checked: string;
   field_provenance?: Record<string, FieldProvenance>;
 };
 
-export const DNS_CAPABILITIES: DnsCapabilityRecord[] = [
-  {
-    registrar_id: "cloudflare-registrar",
-    dnssec: "supported",
-    alias_aname: true,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
-    ttl_min_seconds: 60,
-    sources: ["registrar_docs", "rdap"],
-    verification_status: "independently_tested",
-    last_checked: "2026-05-27T04:12:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url: "https://developers.cloudflare.com/dns/dnssec/",
-        verification_status: "independently_tested",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "One-click DNSSEC on Cloudflare-hosted zones; DS records exposed for the registrar to publish.",
-      },
-      api_record_management: {
-        source_url: "https://developers.cloudflare.com/api/resources/dns/",
-        verification_status: "independently_tested",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "Full DNS records API (list/create/update/delete) confirmed against a live zone.",
-      },
-      caa: {
-        source_url:
-          "https://developers.cloudflare.com/dns/manage-dns-records/reference/dns-record-types/",
-        verification_status: "independently_tested",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "CAA listed among supported record types and creatable via the dashboard and API.",
-      },
-    },
-  },
-  {
-    registrar_id: "namecheap",
-    dnssec: "supported",
-    alias_aname: true,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
-    ttl_min_seconds: 60,
-    sources: ["registrar_docs"],
-    verification_status: "independently_tested",
-    last_checked: "2026-05-27T04:12:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url:
-          "https://www.namecheap.com/support/knowledgebase/article.aspx/9722/2232/managing-dnssec-for-domains-pointed-to-custom-dns/",
-        verification_status: "public_sources",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "DNSSEC supported; DS records managed from the domain dashboard.",
-      },
-      api_record_management: {
-        source_url: "https://www.namecheap.com/support/api/methods/domains-dns/",
-        verification_status: "public_sources",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "domains.dns.setHosts / getHosts API methods manage records.",
-      },
-    },
-  },
-  {
-    registrar_id: "porkbun",
-    dnssec: "supported",
-    alias_aname: true,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS", "TLSA"],
-    ttl_min_seconds: 600,
-    sources: ["registrar_docs", "submission"],
-    verification_status: "registrar_verified",
-    last_checked: "2026-05-27T04:12:00Z",
-    field_provenance: {
-      api_record_management: {
-        source_url: "https://porkbun.com/api/json/v3/documentation",
-        verification_status: "registrar_verified",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "DNS create/edit/retrieve/delete endpoints documented and confirmed.",
-      },
-      record_types: {
-        source_url: "https://porkbun.com/api/json/v3/documentation",
-        verification_status: "registrar_verified",
-        last_checked: "2026-05-27T04:12:00Z",
-        note: "Record types accepted by the DNS API, including TLSA.",
-      },
-    },
-  },
-  {
-    registrar_id: "godaddy",
-    dnssec: "supported",
-    alias_aname: false,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "NS"],
-    ttl_min_seconds: 600,
-    sources: ["registrar_docs"],
-    verification_status: "public_sources",
-    last_checked: "2026-06-25T00:00:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url: "https://www.godaddy.com/help/turn-dnssec-on-or-off-6420",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "DNSSEC managed for domains on GoDaddy nameservers; Premium DNS offers fully managed signing.",
-      },
-      api_record_management: {
-        source_url: "https://developer.godaddy.com/doc/endpoint/domains",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "Domains API exposes DNS record GET/PUT/PATCH; API access available from a single domain.",
-      },
-      caa: {
-        source_url: "https://www.godaddy.com/help/add-a-caa-record-19248",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "CAA records supported in GoDaddy DNS management.",
-      },
-      alias_aname: {
-        source_url: "https://www.godaddy.com/help/add-an-a-record-19238",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "GoDaddy DNS does not document a native ALIAS/ANAME flattened-apex record type; recorded false pending an independently tested source.",
-      },
-    },
-  },
-  {
-    registrar_id: "dynadot",
-    dnssec: "partial",
-    alias_aname: true,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "CNAME", "MX", "TXT", "SRV", "CAA", "ANAME"],
-    ttl_min_seconds: 300,
-    sources: ["registrar_docs"],
-    verification_status: "public_sources",
-    last_checked: "2026-06-25T00:00:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url: "https://www.dynadot.com/help/question/set-DNSSEC",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "DNSSEC can be set, but Dynadot's own nameservers are not configured for DNSSEC; it requires assigning third-party nameservers. Recorded as partial.",
-      },
-      api_record_management: {
-        source_url: "https://www.dynadot.com/domain/api-commands",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "Domain API includes set-DNS and Set Dnssec commands (XML/JSON).",
-      },
-      caa: {
-        source_url: "https://www.dynadot.com/help/question/1153",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "CAA records supported via the Dynadot DNS Manager (help article 1153).",
-      },
-      alias_aname: {
-        source_url: "https://www.dynadot.com/help/question/enter-aname-record-for-domain",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "ANAME records supported in Dynadot DNS.",
-      },
-    },
-  },
-  {
-    registrar_id: "spaceship",
-    dnssec: "supported",
-    alias_aname: true,
-    caa: true,
-    api_record_management: true,
-    record_types: ["A", "AAAA", "ALIAS", "CNAME", "MX", "NS", "TXT", "SRV", "CAA"],
-    ttl_min_seconds: 60,
-    sources: ["registrar_docs"],
-    verification_status: "public_sources",
-    last_checked: "2026-06-25T00:00:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url: "https://www.spaceship.com/domain-management/",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "DNSSEC assigned by default on domains using Spaceship nameservers; toggleable in Advanced DNS.",
-      },
-      api_record_management: {
-        source_url: "https://docs.spaceship.dev/",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "Public REST API plus a Terraform provider expose DNS record management.",
-      },
-      record_types: {
-        source_url: "https://www.spaceship.com/domain-management/",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "Advanced DNS panel supports A, AAAA, ALIAS, CNAME, MX, NS, TXT, SRV and CAA records.",
-      },
-    },
-  },
-  {
-    registrar_id: "squarespace-domains",
-    dnssec: "supported",
-    alias_aname: true,
-    caa: true,
-    api_record_management: false,
-    record_types: ["A", "AAAA", "ALIAS", "CNAME", "MX", "TXT", "SRV", "CAA", "NS", "TLSA"],
-    ttl_min_seconds: 300,
-    sources: ["registrar_docs"],
-    verification_status: "public_sources",
-    last_checked: "2026-06-25T00:00:00Z",
-    field_provenance: {
-      dnssec: {
-        source_url:
-          "https://support.squarespace.com/hc/en-us/articles/31094668921229-DNSSEC-for-Squarespace-domains",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "DNSSEC automatically enabled on Squarespace Domains for any TLD that supports it (ECDSA P-256).",
-      },
-      api_record_management: {
-        source_url:
-          "https://support.squarespace.com/hc/en-us/articles/360002101888-Adding-DNS-records-to-your-domain",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "DNS records are editable in the dashboard; no public domain/DNS-management API is documented. Recorded false.",
-      },
-      record_types: {
-        source_url:
-          "https://support.squarespace.com/hc/en-us/articles/31109217782541-DNS-records-for-security",
-        verification_status: "public_sources",
-        last_checked: "2026-06-25T00:00:00Z",
-        note: "Supported types include CAA, TLSA, ALIAS, and standard records per the DNS help articles.",
-      },
-    },
-  },
-];
+// Read from the dataset itself, so the site cannot drift from data/dns_capabilities.json.
+export const DNS_CAPABILITIES = dnsCapabilitiesJson.records as DnsCapabilityRecord[];
 
 export type PricingRecord = {
   registrar_id: string;
