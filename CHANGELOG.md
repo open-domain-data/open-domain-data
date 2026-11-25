@@ -5,6 +5,23 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 - 2026-11-25
+
+### `cctld_eligibility@2026.11` · new dataset · schema `cctld-eligibility@2026.11`
+- Who may register a name under a country-code namespace, as the registry's
+  own rule page or policy document states it. One record per namespace:
+  `presence_rule` (enum), `rule_summary`, `registry_sells_direct`,
+  `policy_version`, `source_url`.
+- 33 namespaces under 26 country-code TLDs in 25 countries, all read on
+  2026-11-24, `verification_status: public_sources`. JSON and CSV.
+- `presence_rule` values: `none_stated` (18), `restricted_class` (5),
+  `on_request` (2), `local_address` (2), `regional` (2),
+  `local_connection` (2), `local_identifier` (1), `local_agent` (1).
+- Coverage is partial by design and stated in the file: a namespace is added
+  when its registry's rule has been read, never inferred from a neighbour.
+- `scripts/validate.mjs` checks every record's `tld` against `tld_registry`
+  and that `id`, `namespace` and `tld` agree.
+
 ## 2026.11 - 2026-11-24
 
 ### `dns_capabilities@2026.11`

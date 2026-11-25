@@ -33,6 +33,7 @@ verification status, a source list and a timestamp.
 - tld_registry: /api/tld_registry.json
 - tld_dnssec: /api/tld_dnssec.json (CSV: /api/tld_dnssec.csv)
 - tld_nameservers: /api/tld_nameservers.json (CSV: /api/tld_nameservers.csv)
+- cctld_eligibility: /api/cctld_eligibility.json (who may register under a country-code namespace, per the registry's own rules; CSV at /api/cctld_eligibility.csv)
 
 Machine-readable index of every dataset file (version, record count, sha256):
 /api/sync-manifest.json
@@ -62,6 +63,7 @@ Edition index: /landscape · Dataset: /datasets/registrar-landscape
 - /schemas/tld-registry.schema.json
 - /schemas/tld-dnssec.schema.json
 - /schemas/tld-nameservers.schema.json
+- /schemas/cctld-eligibility.schema.json
 
 ## Docs
 - Methodology: /methodology

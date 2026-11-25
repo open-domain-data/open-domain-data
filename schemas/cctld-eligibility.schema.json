@@ -1,0 +1,69 @@
+{
+  "$id": "https://opendomaindata.org/schemas/cctld-eligibility.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CctldEligibility",
+  "description": "Who may register a name under a country-code namespace, as the registry's own rule page or policy document states it. One record per namespace. Facts about the rule only: nothing about which registrar to use.",
+  "version": "2026.11",
+  "type": "object",
+  "required": ["id", "namespace", "tld", "country_code", "presence_rule", "rule_summary", "source_url", "sources", "verification_status", "last_checked"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable identifier: the namespace with dots replaced by hyphens."
+    },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$",
+      "description": "The registrable namespace without the leading dot, in ASCII (A-label for an IDN). A top-level domain (de) or a second level under one (co.il)."
+    },
+    "unicode_namespace": {
+      "type": ["string", "null"],
+      "description": "Unicode form of the namespace when it is an IDN; null otherwise."
+    },
+    "tld": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "The country-code TLD the namespace sits under, without the leading dot. Foreign key to tld_registry.tld."
+    },
+    "country_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "ISO 3166-1 alpha-2 code of the country or territory."
+    },
+    "presence_rule": {
+      "type": "string",
+      "enum": ["none_stated", "on_request", "local_address", "regional", "local_identifier", "local_connection", "local_agent", "restricted_class"],
+      "description": "The kind of condition the source states for a registrant. none_stated: no nationality, residence or presence condition. on_request: none to register, but a local representative or address must be named if the registry or an authority asks. local_address: an address in the country. regional: residence, seat or citizenship within a listed group of countries. local_identifier: a tax or company identifier issued in the country. local_connection: a stated connection to the country. local_agent: a foreign applicant appoints a local agent or contact. restricted_class: limited to a defined class of organisations."
+    },
+    "rule_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The rule in one or two sentences, restating the source. Conditions on second levels other than this namespace are named only where the source page states them alongside."
+    },
+    "registry_sells_direct": {
+      "type": ["boolean", "null"],
+      "description": "Whether the registry registers names for the public itself. true or false only where the source read states it; null where it was not established."
+    },
+    "policy_version": {
+      "type": ["string", "null"],
+      "description": "Title, version or effective date of the policy document read, where it carries one; null for an undated web page."
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The registry's own rule page or policy document the record was read from."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["registry_policy", "iana", "submission"] }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

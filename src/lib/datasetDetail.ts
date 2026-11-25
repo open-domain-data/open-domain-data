@@ -15,6 +15,8 @@ import {
   OWNERSHIP_SCHEMA,
   IANA_REGISTRAR_IDS_SCHEMA,
   IANA_REGISTRAR_ID_RECORDS,
+  CCTLD_ELIGIBILITY_SCHEMA,
+  CCTLD_ELIGIBILITY,
   TLD_REGISTRY_SCHEMA,
   TLD_DNSSEC_SCHEMA,
   TLD_DNSSEC,
@@ -34,7 +36,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -116,6 +118,19 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: IANA_REGISTRAR_ID_RECORDS.filter((r) => r.status === "accredited").slice(0, 24),
         recordTableHeader: ["iana_id", "name", "status", "rdap_base", "verification_status"],
         rowRenderer: "iana_registrar_ids",
+      };
+    case "cctld-eligibility":
+      return {
+        fields: CCTLD_ELIGIBILITY_SCHEMA,
+        schemaSlug: "cctld-eligibility.schema.json",
+        jsonHref: "/api/cctld_eligibility.json",
+        csvHref: "/api/cctld_eligibility.csv",
+        sources: [
+          ["registry_policy", "Each registry's own rule page or policy document", "various (source_url per record)"],
+        ],
+        records: CCTLD_ELIGIBILITY,
+        recordTableHeader: ["namespace", "country_code", "presence_rule", "rule_summary", "registry_sells_direct", "last_checked"],
+        rowRenderer: "cctld_eligibility",
       };
     case "tld-registry":
       return {

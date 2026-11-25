@@ -1,5 +1,6 @@
 import tldPricingJson from "../../data/tld_pricing.json";
 import registrarOwnershipJson from "../../data/registrar_ownership.json";
+import cctldEligibilityJson from "../../data/cctld_eligibility.json";
 import tldRegistryJson from "../../data/tld_registry.json";
 import tldDnssecJson from "../../data/tld_dnssec.json";
 import ianaRegistrarIdsJson from "../../data/iana_registrar_ids.json";
@@ -48,7 +49,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers", "cctld_eligibility"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -85,6 +86,7 @@ const FILES: Record<string, DataFile> = {
   iana_registrar_ids: ianaRegistrarIdsJson as unknown as DataFile,
   tld_dnssec: tldDnssecJson as unknown as DataFile,
   tld_nameservers: tldNameserversJson as unknown as DataFile,
+  cctld_eligibility: cctldEligibilityJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -174,6 +176,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "cctld_eligibility",
+    slug: "cctld-eligibility",
+    desc: "Who may register under a country-code namespace, as the registry's own rule page or policy document states it: the kind of presence condition, a one-line summary, the policy version and the source.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -208,6 +217,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-25", ds: "cctld_eligibility", ver: "2026.11", body: "New dataset. cctld_eligibility records who may register a name under a country-code namespace, as the registry's own rule page or policy document states it. Each record carries the kind of presence condition as an enum (none_stated, on_request, local_address, regional, local_identifier, local_connection, local_agent, restricted_class), a one- or two-sentence summary restating the source, whether the registry registers names for the public itself where the source states it, the policy version where the document carries one, and the source URL. 33 namespaces under 26 country-code TLDs in 25 countries ship in the first release, all read on 2026-11-24 with verification_status public_sources. It is not a complete list of country-code TLDs: a namespace is added when its registry's rule has been read. Schema: cctld-eligibility.schema.json." },
   { date: "2026-11-24", ds: "dns_capabilities", ver: "2026.11", body: "Every record was read again on the registrar's own documentation on 2026-11-24, and each field now carries the page it was read from. No DNSSEC value changed. Record types were incomplete for six registrars and are now the full lists those pages print (Porkbun 16, Cloudflare 19). Three minimum-TTL figures (Namecheap 60, Dynadot 300, Squarespace Domains 300) are removed because no registrar page states them; the Spaceship figure is removed for the same reason. Spaceship's DNS pages refused the read, so its DNSSEC, ALIAS and CAA values keep their 2026-06-25 date and only its API field is re-dated. Notes now carry the limits the pages state: Namecheap offers no DNSSEC on some TLDs and gates API access (20 domains or $50), GoDaddy gives five free DNSSEC credits per account, Squarespace Domains has no DNSSEC on .us and .au, and Dynadot marks its older API as legacy. Earlier fields recorded as independently tested were re-read from documentation only and are now marked public_sources. Two cited pages had moved and are replaced (GoDaddy CAA, GoDaddy API). The site now reads this dataset from the data file instead of a copy." },
   { date: "2026-11-24", ds: "tld_registry", ver: "2026.11", body: "tld_registry, tld_dnssec, tld_nameservers and iana_registrar_ids rebuilt from IANA's delegated list (version 2026112201), the root zone file (serial 2026112302) and the Registrar IDs registry (updated 2026-11-20). 1,435 TLDs: .xihuan left the root zone between 2026-11-16 and 2026-11-23 and IANA lists it as retired. 1,349 TLDs have DS records and 86 do not. 4,509 registrar IDs, with 4899 SEAIONL INC (CERTPING) new and the RDAP base of 4314 (Namefort.com) moved to rdap.namefort.com." },
   { date: "2026-11-16", ds: "tld_nameservers", ver: "2026.11", body: "New dataset. tld_nameservers lists, for each of the 1,436 TLDs delegated in the DNS root zone (serial 2026111600), the name servers the root delegates it to and the IPv4 and IPv6 addresses the root holds for each: 5,894 distinct name server hosts. At that serial every name server of 1,198 TLDs has an IPv6 address, 1,418 TLDs have at least one, and 18 have none. Built by scripts/build-tld-nameservers.mjs from the root zone file IANA publishes. This is the parent side of each delegation; a TLD's own zone can list a different set." },
@@ -332,6 +342,22 @@ export const OWNERSHIP_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const CCTLD_ELIGIBILITY_SCHEMA = [
+  { f: "id", t: "string", r: true, d: "Stable identifier: the namespace with dots replaced by hyphens." },
+  { f: "namespace", t: "string", r: true, d: "Registrable namespace without the leading dot, in ASCII (A-label for an IDN)." },
+  { f: "unicode_namespace", t: "string | null", r: false, d: "Unicode form when the namespace is an IDN; null otherwise." },
+  { f: "tld", t: "string", r: true, d: "The country-code TLD the namespace sits under. Foreign key to tld_registry.tld." },
+  { f: "country_code", t: "string", r: true, d: "ISO 3166-1 alpha-2 code." },
+  { f: "presence_rule", t: "enum", r: true, d: "none_stated | on_request | local_address | regional | local_identifier | local_connection | local_agent | restricted_class." },
+  { f: "rule_summary", t: "string", r: true, d: "The rule in one or two sentences, restating the source." },
+  { f: "registry_sells_direct", t: "boolean | null", r: false, d: "Whether the registry registers names for the public itself; null where the source read did not establish it." },
+  { f: "policy_version", t: "string | null", r: false, d: "Title, version or effective date of the policy document read; null for an undated web page." },
+  { f: "source_url", t: "string · uri", r: true, d: "The registry's own rule page or policy document." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const TLD_REGISTRY_SCHEMA = [
   { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (IANA A-label for IDN TLDs)." },
   { f: "type", t: "enum", r: true, d: "IANA category: generic | country_code | special_use (sponsored, infrastructure, generic_restricted and test are kept for the earlier classification)." },
@@ -411,6 +437,7 @@ export const SCHEMAS = [
   { name: "tld-dnssec", slug: "tld-dnssec.schema.json", fields: TLD_DNSSEC_SCHEMA.length, ver: "2026.11", used: "tld_dnssec" },
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.11", used: "tld_registry" },
   { name: "tld-nameservers", slug: "tld-nameservers.schema.json", fields: TLD_NAMESERVERS_SCHEMA.length, ver: "2026.11", used: "tld_nameservers" },
+  { name: "cctld-eligibility", slug: "cctld-eligibility.schema.json", fields: CCTLD_ELIGIBILITY_SCHEMA.length, ver: "2026.11", used: "cctld_eligibility" },
 ];
 
 export type FieldProvenance = {
@@ -916,6 +943,29 @@ export type IanaRegistrarId = {
   verification_status: VerificationStatus;
   last_checked: string;
 };
+export type CctldEligibilityRecord = {
+  id: string;
+  namespace: string;
+  unicode_namespace: string | null;
+  tld: string;
+  country_code: string;
+  presence_rule:
+    | "none_stated"
+    | "on_request"
+    | "local_address"
+    | "regional"
+    | "local_identifier"
+    | "local_connection"
+    | "local_agent"
+    | "restricted_class";
+  rule_summary: string;
+  registry_sells_direct: boolean | null;
+  policy_version: string | null;
+  source_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
 
 export const IANA_REGISTRAR_ID_RECORDS: IanaRegistrarId[] = ianaRegistrarIdsJson.records as IanaRegistrarId[];
 
@@ -933,6 +983,7 @@ export type TldRegistryRecord = {
   verification_status: VerificationStatus;
   last_checked: string;
 };
+export const CCTLD_ELIGIBILITY: CctldEligibilityRecord[] = cctldEligibilityJson.records as CctldEligibilityRecord[];
 
 export const TLD_REGISTRY: TldRegistryRecord[] = tldRegistryJson.records as TldRegistryRecord[];
 

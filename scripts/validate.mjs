@@ -30,6 +30,7 @@ const SCHEMA_BY_DATASET = {
   "tld_registry.json": "tld-registry.schema.json",
   "tld_dnssec.json": "tld-dnssec.schema.json",
   "tld_nameservers.json": "tld-nameservers.schema.json",
+  "cctld_eligibility.json": "cctld-eligibility.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -104,6 +105,37 @@ for (const file of COVERAGE_MUST_MATCH_REGISTRARS) {
     if (extra.length) console.error(`     unknown: ${extra.join(", ")}`);
   } else {
     console.log(`ok ${file}: registrar coverage matches registrars.json (${ids.size})`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// cctld_eligibility: every record must sit under a country-code TLD that
+// tld_registry knows, and its id, namespace and tld must agree with each
+// other. A record filed under the wrong TLD would attach one registry's rule
+// to another registry's namespace, which the schema alone cannot catch.
+{
+  const file = "cctld_eligibility.json";
+  const data = JSON.parse(await readFile(join(dataDir, file), "utf8"));
+  const registry = JSON.parse(await readFile(join(dataDir, "tld_registry.json"), "utf8"));
+  const typeByTld = new Map(registry.records.map((r) => [r.tld, r.type]));
+  const problems = [];
+  const seen = new Set();
+  for (const rec of data.records) {
+    if (seen.has(rec.id)) problems.push(`${rec.id}: listed twice`);
+    seen.add(rec.id);
+    if (rec.id !== rec.namespace.replaceAll(".", "-")) problems.push(`${rec.id}: id does not match namespace ${rec.namespace}`);
+    if (rec.namespace.split(".").pop() !== rec.tld) problems.push(`${rec.id}: namespace ${rec.namespace} is not under tld ${rec.tld}`);
+    if (typeByTld.get(rec.tld) !== "country_code") problems.push(`${rec.id}: tld ${rec.tld} is not a country-code TLD in tld_registry.json`);
+    if ((rec.unicode_namespace !== null) !== rec.namespace.includes("xn--")) problems.push(`${rec.id}: unicode_namespace is set exactly when the namespace is an IDN`);
+    if (!rec.source_url.startsWith("https://")) problems.push(`${rec.id}: source_url is not https`);
+  }
+  if (data.count !== data.records.length) problems.push(`count is ${data.count} but the file has ${data.records.length} records`);
+  if (problems.length) {
+    failed++;
+    console.error(`x  ${file}: cross-checks failed`);
+    for (const p of problems) console.error(`     ${p}`);
+  } else {
+    console.log(`ok ${file}: ${data.records.length} namespaces under ${new Set(data.records.map((r) => r.tld)).size} country-code TLDs, each known to tld_registry.json`);
   }
 }
 
