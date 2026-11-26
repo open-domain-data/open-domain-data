@@ -12,6 +12,7 @@ import securityContactsJson from "../../data/registrar_security_contacts.json";
 import agentSignalsJson from "../../data/agent_capability_signals.json";
 import landscapeJson from "../../data/registrar_landscape.json";
 import tldNameserversJson from "../../data/tld_nameservers.json";
+import tldRdapJson from "../../data/tld_rdap.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -49,7 +50,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers", "cctld_eligibility"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers", "cctld_eligibility", "tld_rdap"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -87,6 +88,7 @@ const FILES: Record<string, DataFile> = {
   tld_dnssec: tldDnssecJson as unknown as DataFile,
   tld_nameservers: tldNameserversJson as unknown as DataFile,
   cctld_eligibility: cctldEligibilityJson as unknown as DataFile,
+  tld_rdap: tldRdapJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -183,6 +185,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "tld_rdap",
+    slug: "tld-rdap",
+    desc: "The registry RDAP base URLs IANA's bootstrap file (RFC 9224) lists for each top-level domain. A copy of what is registered with IANA; no service is queried.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -217,6 +226,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-26", ds: "tld_rdap", ver: "2026.11", body: "New dataset. tld_rdap lists the base URLs of the registry RDAP service that IANA's RDAP bootstrap file for the DNS (RFC 9224) names for each top-level domain. 1,203 TLDs ship in the first release, copied from the bootstrap file published 2026-11-20T23:00:03Z and read on 2026-11-26, with verification_status public_sources. Two records (kg, mg) list an http address only. The dataset states what is registered with IANA: no RDAP service is queried, and a TLD with no record may still operate a service at an address the file does not list. It covers registries; rdap_metadata covers registrars. Rebuilt by scripts/build-tld-rdap.mjs, which also compares the committed file with the live bootstrap (npm run verify:tld-rdap). Schema: tld-rdap.schema.json." },
   { date: "2026-11-25", ds: "cctld_eligibility", ver: "2026.11", body: "New dataset. cctld_eligibility records who may register a name under a country-code namespace, as the registry's own rule page or policy document states it. Each record carries the kind of presence condition as an enum (none_stated, on_request, local_address, regional, local_identifier, local_connection, local_agent, restricted_class), a one- or two-sentence summary restating the source, whether the registry registers names for the public itself where the source states it, the policy version where the document carries one, and the source URL. 33 namespaces under 26 country-code TLDs in 25 countries ship in the first release, all read on 2026-11-24 with verification_status public_sources. It is not a complete list of country-code TLDs: a namespace is added when its registry's rule has been read. Schema: cctld-eligibility.schema.json." },
   { date: "2026-11-24", ds: "dns_capabilities", ver: "2026.11", body: "Every record was read again on the registrar's own documentation on 2026-11-24, and each field now carries the page it was read from. No DNSSEC value changed. Record types were incomplete for six registrars and are now the full lists those pages print (Porkbun 16, Cloudflare 19). Three minimum-TTL figures (Namecheap 60, Dynadot 300, Squarespace Domains 300) are removed because no registrar page states them; the Spaceship figure is removed for the same reason. Spaceship's DNS pages refused the read, so its DNSSEC, ALIAS and CAA values keep their 2026-06-25 date and only its API field is re-dated. Notes now carry the limits the pages state: Namecheap offers no DNSSEC on some TLDs and gates API access (20 domains or $50), GoDaddy gives five free DNSSEC credits per account, Squarespace Domains has no DNSSEC on .us and .au, and Dynadot marks its older API as legacy. Earlier fields recorded as independently tested were re-read from documentation only and are now marked public_sources. Two cited pages had moved and are replaced (GoDaddy CAA, GoDaddy API). The site now reads this dataset from the data file instead of a copy." },
   { date: "2026-11-24", ds: "tld_registry", ver: "2026.11", body: "tld_registry, tld_dnssec, tld_nameservers and iana_registrar_ids rebuilt from IANA's delegated list (version 2026112201), the root zone file (serial 2026112302) and the Registrar IDs registry (updated 2026-11-20). 1,435 TLDs: .xihuan left the root zone between 2026-11-16 and 2026-11-23 and IANA lists it as retired. 1,349 TLDs have DS records and 86 do not. 4,509 registrar IDs, with 4899 SEAIONL INC (CERTPING) new and the RDAP base of 4314 (Namefort.com) moved to rdap.namefort.com." },
@@ -357,6 +367,16 @@ export const CCTLD_ELIGIBILITY_SCHEMA = [
   { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
+export const TLD_RDAP_SCHEMA = [
+  { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (A-label for an IDN TLD)." },
+  { f: "unicode_tld", t: "string | null", r: false, d: "Unicode form of the label when it is an IDN; null otherwise." },
+  { f: "rdap_base_urls", t: "array · uri", r: true, d: "Base URLs of the registry's RDAP service, in the order the bootstrap file lists them." },
+  { f: "https", t: "boolean", r: true, d: "At least one base URL uses the https scheme." },
+  { f: "source_url", t: "string · uri", r: true, d: "The bootstrap file the record was copied from." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
 
 export const TLD_REGISTRY_SCHEMA = [
   { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (IANA A-label for IDN TLDs)." },
@@ -438,6 +458,7 @@ export const SCHEMAS = [
   { name: "tld-registry", slug: "tld-registry.schema.json", fields: TLD_REGISTRY_SCHEMA.length, ver: "2026.11", used: "tld_registry" },
   { name: "tld-nameservers", slug: "tld-nameservers.schema.json", fields: TLD_NAMESERVERS_SCHEMA.length, ver: "2026.11", used: "tld_nameservers" },
   { name: "cctld-eligibility", slug: "cctld-eligibility.schema.json", fields: CCTLD_ELIGIBILITY_SCHEMA.length, ver: "2026.11", used: "cctld_eligibility" },
+  { name: "tld-rdap", slug: "tld-rdap.schema.json", fields: TLD_RDAP_SCHEMA.length, ver: "2026.11", used: "tld_rdap" },
 ];
 
 export type FieldProvenance = {
@@ -984,6 +1005,19 @@ export type TldRegistryRecord = {
   last_checked: string;
 };
 export const CCTLD_ELIGIBILITY: CctldEligibilityRecord[] = cctldEligibilityJson.records as CctldEligibilityRecord[];
+
+export type TldRdapRecord = {
+  tld: string;
+  unicode_tld: string | null;
+  rdap_base_urls: string[];
+  https: boolean;
+  source_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
+export const TLD_RDAP: TldRdapRecord[] = tldRdapJson.records as TldRdapRecord[];
 
 export const TLD_REGISTRY: TldRegistryRecord[] = tldRegistryJson.records as TldRegistryRecord[];
 

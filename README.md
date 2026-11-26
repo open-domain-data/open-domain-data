@@ -69,9 +69,10 @@ If you find a product violating these rules, please open an issue.
 | `tld_dnssec`                  | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
 | `tld_nameservers`             | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
 | `cctld_eligibility`           | 33      | 2026.11 | 2026-11-24   | JSON, CSV | `public_sources`       |
+| `tld_rdap`                    | 1,203   | 2026.11 | 2026-11-26   | JSON, CSV | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-14 datasets, 9,527 records in total. Generated from `/data` by
+15 datasets, 10,730 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
@@ -129,6 +130,8 @@ Stable, machine-readable URLs:
 | `/api/tld_nameservers.csv`                       | Same, one row per TLD, as CSV            |
 | `/api/cctld_eligibility.json`                    | Registration eligibility rules per country-code namespace |
 | `/api/cctld_eligibility.csv`                     | Same, as CSV                             |
+| `/api/tld_rdap.json`                             | Registry RDAP base URLs per TLD (IANA bootstrap) |
+| `/api/tld_rdap.csv`                              | Same, as CSV                             |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |
 | `/schemas/api-capabilities.schema.json`          | JSON Schema for API capabilities         |

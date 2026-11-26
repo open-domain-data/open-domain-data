@@ -5,6 +5,26 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 - 2026-11-26
+
+### `tld_rdap@2026.11` · new dataset · schema `tld-rdap@2026.11`
+- The base URLs of the registry RDAP service that IANA's RDAP bootstrap file
+  for the DNS ([RFC 9224](https://www.rfc-editor.org/rfc/rfc9224)) lists for
+  each top-level domain. One record per TLD the file names: `tld`,
+  `unicode_tld`, `rdap_base_urls`, `https`, `source_url`.
+- 1,203 TLDs, copied from the bootstrap file published 2026-11-20T23:00:03Z
+  (592 services) and read on 2026-11-26, `verification_status: public_sources`.
+  JSON and CSV. Every record lists one base URL; two (`kg`, `mg`) list an
+  `http` address only.
+- The dataset states what is registered with IANA. No RDAP service is queried,
+  and a TLD with no record may still operate a service at an address the file
+  does not list. It covers registries; `rdap_metadata` covers registrars.
+- `scripts/build-tld-rdap.mjs` rebuilds both files (`npm run build:tld-rdap`)
+  and compares the committed file with the live bootstrap
+  (`npm run verify:tld-rdap`).
+- `scripts/validate.mjs` checks that records are sorted and unique and that
+  the envelope agrees with them.
+
 ## 2026.11 - 2026-11-25
 
 ### `cctld_eligibility@2026.11` · new dataset · schema `cctld-eligibility@2026.11`

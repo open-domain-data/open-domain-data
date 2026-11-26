@@ -28,6 +28,8 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "verify:catalog": "node scripts/build-catalog.mjs --check",
     "verify:rdap": "node scripts/verify-rdap.mjs",
+    "build:tld-rdap": "node scripts/build-tld-rdap.mjs",
+    "verify:tld-rdap": "node scripts/build-tld-rdap.mjs --check",
     "verify:mcp": "node scripts/verify-mcp.mjs",
     "verify:provenance": "node scripts/check-provenance.mjs",
     "verify:provenance:urls": "node scripts/check-provenance.mjs --check-urls",

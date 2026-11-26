@@ -22,6 +22,8 @@ import {
   TLD_DNSSEC,
   TLD_NAMESERVERS_SCHEMA,
   TLD_NAMESERVERS,
+  TLD_RDAP_SCHEMA,
+  TLD_RDAP,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
   type Dataset,
@@ -36,7 +38,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -131,6 +133,17 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: CCTLD_ELIGIBILITY,
         recordTableHeader: ["namespace", "country_code", "presence_rule", "rule_summary", "registry_sells_direct", "last_checked"],
         rowRenderer: "cctld_eligibility",
+      };
+    case "tld-rdap":
+      return {
+        fields: TLD_RDAP_SCHEMA,
+        schemaSlug: "tld-rdap.schema.json",
+        jsonHref: "/api/tld_rdap.json",
+        csvHref: "/api/tld_rdap.csv",
+        sources: [["iana", "IANA RDAP bootstrap file for the DNS (RFC 9224)", "data.iana.org/rdap/dns.json"]],
+        records: TLD_RDAP.slice(0, 24),
+        recordTableHeader: ["tld", "unicode_tld", "rdap_base_urls", "https", "last_checked"],
+        rowRenderer: "tld_rdap",
       };
     case "tld-registry":
       return {

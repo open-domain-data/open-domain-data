@@ -31,6 +31,7 @@ const SCHEMA_BY_DATASET = {
   "tld_dnssec.json": "tld-dnssec.schema.json",
   "tld_nameservers.json": "tld-nameservers.schema.json",
   "cctld_eligibility.json": "cctld-eligibility.schema.json",
+  "tld_rdap.json": "tld-rdap.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -136,6 +137,37 @@ for (const file of COVERAGE_MUST_MATCH_REGISTRARS) {
     for (const p of problems) console.error(`     ${p}`);
   } else {
     console.log(`ok ${file}: ${data.records.length} namespaces under ${new Set(data.records.map((r) => r.tld)).size} country-code TLDs, each known to tld_registry.json`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// tld_rdap: the file is a copy of one IANA publication, so its envelope and
+// its records must agree. A TLD listed twice, records out of order, a count
+// that does not match, or an https flag that contradicts the URLs would each
+// pass the per-record schema.
+{
+  const file = "tld_rdap.json";
+  const data = JSON.parse(await readFile(join(dataDir, file), "utf8"));
+  const problems = [];
+  let previous = "";
+  for (const rec of data.records) {
+    if (rec.tld <= previous) problems.push(`${rec.tld}: out of order or listed twice`);
+    previous = rec.tld;
+    if ((rec.unicode_tld !== null) !== rec.tld.startsWith("xn--")) problems.push(`${rec.tld}: unicode_tld is set exactly when the label is an IDN`);
+    if (rec.https !== rec.rdap_base_urls.some((u) => u.startsWith("https://"))) problems.push(`${rec.tld}: https does not match rdap_base_urls`);
+    if (rec.source_url !== data.upstream.primary_source) problems.push(`${rec.tld}: source_url is not the file's primary source`);
+    if (rec.last_checked !== data.last_checked) problems.push(`${rec.tld}: last_checked differs from the file's`);
+  }
+  if (data.count !== data.records.length) problems.push(`count is ${data.count} but the file has ${data.records.length} records`);
+  if (Number.isNaN(Date.parse(data.upstream.publication)) || Date.parse(data.upstream.publication) > Date.parse(data.last_checked) + 86_400_000) {
+    problems.push(`upstream.publication ${data.upstream.publication} is not a time before last_checked`);
+  }
+  if (problems.length) {
+    failed++;
+    console.error(`x  ${file}: cross-checks failed`);
+    for (const p of problems) console.error(`     ${p}`);
+  } else {
+    console.log(`ok ${file}: ${data.records.length} TLDs, sorted and unique, from the bootstrap published ${data.upstream.publication}`);
   }
 }
 
