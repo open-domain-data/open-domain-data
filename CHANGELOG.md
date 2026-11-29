@@ -5,6 +5,29 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 - 2026-11-29
+
+### `tld_whois@2026.11` · new dataset · schema `tld-whois@2026.11`
+- The WHOIS server that IANA's Root Zone Database record names for each
+  delegated top-level domain, and the outcome of one port 43 query to it.
+  One record per TLD: `tld`, `unicode_tld`, `whois_server`, `port43`,
+  `iana_url`.
+- 1,435 TLDs, every record read on 2026-11-29 against delegated list version
+  2026112800, `verification_status: public_sources`. JSON and CSV.
+- 844 records name a server and 591 print none. Each named server was sent a
+  WHOIS query ([RFC 3912](https://www.rfc-editor.org/rfc/rfc3912)) for
+  `nic.<tld>` on 2026-11-29 from one network, up to three attempts:
+  781 `answered`, 51 `timeout`, 8 `unresolved`, 4 `refused`.
+- `answered` means text came back; the text is not interpreted. A TLD whose
+  record names no server may still operate one at an address IANA does not
+  list. It covers registries, not registrars.
+- `scripts/build-tld-whois.mjs` rebuilds both files
+  (`npm run build:tld-whois`) and compares the committed servers with IANA
+  (`npm run verify:tld-whois`).
+- `scripts/validate.mjs` checks order, uniqueness, that `port43` is set
+  exactly when a server is named, and that the envelope agrees with the
+  records.
+
 ## 2026.11 - 2026-11-26
 
 ### `tld_rdap@2026.11` · new dataset · schema `tld-rdap@2026.11`

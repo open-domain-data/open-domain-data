@@ -32,6 +32,7 @@ const SCHEMA_BY_DATASET = {
   "tld_nameservers.json": "tld-nameservers.schema.json",
   "cctld_eligibility.json": "cctld-eligibility.schema.json",
   "tld_rdap.json": "tld-rdap.schema.json",
+  "tld_whois.json": "tld-whois.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -168,6 +169,35 @@ for (const file of COVERAGE_MUST_MATCH_REGISTRARS) {
     for (const p of problems) console.error(`     ${p}`);
   } else {
     console.log(`ok ${file}: ${data.records.length} TLDs, sorted and unique, from the bootstrap published ${data.upstream.publication}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// tld_whois: one record per delegated TLD from one read of IANA. A TLD listed
+// twice, records out of order, a count that does not match, a port43 outcome
+// with no server to ask, or a record that points at another TLD's IANA page
+// would each pass the per-record schema.
+{
+  const file = "tld_whois.json";
+  const data = JSON.parse(await readFile(join(dataDir, file), "utf8"));
+  const problems = [];
+  let previous = "";
+  for (const rec of data.records) {
+    if (rec.tld <= previous) problems.push(`${rec.tld}: out of order or listed twice`);
+    previous = rec.tld;
+    if ((rec.unicode_tld !== null) !== rec.tld.startsWith("xn--")) problems.push(`${rec.tld}: unicode_tld is set exactly when the label is an IDN`);
+    if (rec.whois_server === null && rec.port43 !== null) problems.push(`${rec.tld}: port43 is set but no server is named`);
+    if (rec.whois_server !== null && data.upstream.port43_queried && rec.port43 === null) problems.push(`${rec.tld}: server named but no port43 outcome`);
+    if (rec.iana_url !== `${data.upstream.primary_source}/${rec.tld}.html`) problems.push(`${rec.tld}: iana_url is not this TLD's record`);
+    if (rec.last_checked !== data.last_checked) problems.push(`${rec.tld}: last_checked differs from the file's`);
+  }
+  if (data.count !== data.records.length) problems.push(`count is ${data.count} but the file has ${data.records.length} records`);
+  if (problems.length) {
+    failed++;
+    console.error(`x  ${file}: cross-checks failed`);
+    for (const p of problems.slice(0, 40)) console.error(`     ${p}`);
+  } else {
+    console.log(`ok ${file}: ${data.records.length} TLDs, sorted and unique, delegated list version ${data.upstream.delegated_list_version}`);
   }
 }
 

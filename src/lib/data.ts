@@ -13,6 +13,7 @@ import agentSignalsJson from "../../data/agent_capability_signals.json";
 import landscapeJson from "../../data/registrar_landscape.json";
 import tldNameserversJson from "../../data/tld_nameservers.json";
 import tldRdapJson from "../../data/tld_rdap.json";
+import tldWhoisJson from "../../data/tld_whois.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -50,7 +51,7 @@ type DataFile = {
  * only; scripts/build-catalog.mjs fails if this list and the files in /data
  * disagree.
  */
-export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers", "cctld_eligibility", "tld_rdap"] as const;
+export const CSV_DATASETS = ["registrars", "registrar_landscape", "iana_registrar_ids", "tld_dnssec", "tld_nameservers", "cctld_eligibility", "tld_rdap", "tld_whois"] as const;
 
 /**
  * Count, version, date and status come from the data file itself, never from
@@ -89,6 +90,7 @@ const FILES: Record<string, DataFile> = {
   tld_nameservers: tldNameserversJson as unknown as DataFile,
   cctld_eligibility: cctldEligibilityJson as unknown as DataFile,
   tld_rdap: tldRdapJson as unknown as DataFile,
+  tld_whois: tldWhoisJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -192,6 +194,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "tld_whois",
+    slug: "tld-whois",
+    desc: "The WHOIS server IANA's Root Zone Database record names for each delegated top-level domain, and the outcome of one port 43 query to it. The registry's server only.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -226,6 +235,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-11-29", ds: "tld_whois", ver: "2026.11", body: "New dataset. tld_whois lists the WHOIS server that IANA's Root Zone Database record names for each delegated top-level domain, and the outcome of one port 43 query (RFC 3912) to it. 1,435 TLDs ship in the first release, read on 2026-11-29 against delegated list version 2026112800, with verification_status public_sources. 844 records name a server and 591 print none. Each named server was queried for nic.<tld> on 2026-11-29 from one network, up to three attempts: 781 answered, 51 timeout, 8 unresolved, 4 refused. answered means text came back; the text is not interpreted. A TLD whose record names no server may still operate one at an address IANA does not list. Rebuilt by scripts/build-tld-whois.mjs, which also compares the committed servers with IANA (npm run verify:tld-whois). Schema: tld-whois.schema.json." },
   { date: "2026-11-26", ds: "tld_rdap", ver: "2026.11", body: "New dataset. tld_rdap lists the base URLs of the registry RDAP service that IANA's RDAP bootstrap file for the DNS (RFC 9224) names for each top-level domain. 1,203 TLDs ship in the first release, copied from the bootstrap file published 2026-11-20T23:00:03Z and read on 2026-11-26, with verification_status public_sources. Two records (kg, mg) list an http address only. The dataset states what is registered with IANA: no RDAP service is queried, and a TLD with no record may still operate a service at an address the file does not list. It covers registries; rdap_metadata covers registrars. Rebuilt by scripts/build-tld-rdap.mjs, which also compares the committed file with the live bootstrap (npm run verify:tld-rdap). Schema: tld-rdap.schema.json." },
   { date: "2026-11-25", ds: "cctld_eligibility", ver: "2026.11", body: "New dataset. cctld_eligibility records who may register a name under a country-code namespace, as the registry's own rule page or policy document states it. Each record carries the kind of presence condition as an enum (none_stated, on_request, local_address, regional, local_identifier, local_connection, local_agent, restricted_class), a one- or two-sentence summary restating the source, whether the registry registers names for the public itself where the source states it, the policy version where the document carries one, and the source URL. 33 namespaces under 26 country-code TLDs in 25 countries ship in the first release, all read on 2026-11-24 with verification_status public_sources. It is not a complete list of country-code TLDs: a namespace is added when its registry's rule has been read. Schema: cctld-eligibility.schema.json." },
   { date: "2026-11-24", ds: "dns_capabilities", ver: "2026.11", body: "Every record was read again on the registrar's own documentation on 2026-11-24, and each field now carries the page it was read from. No DNSSEC value changed. Record types were incomplete for six registrars and are now the full lists those pages print (Porkbun 16, Cloudflare 19). Three minimum-TTL figures (Namecheap 60, Dynadot 300, Squarespace Domains 300) are removed because no registrar page states them; the Spaceship figure is removed for the same reason. Spaceship's DNS pages refused the read, so its DNSSEC, ALIAS and CAA values keep their 2026-06-25 date and only its API field is re-dated. Notes now carry the limits the pages state: Namecheap offers no DNSSEC on some TLDs and gates API access (20 domains or $50), GoDaddy gives five free DNSSEC credits per account, Squarespace Domains has no DNSSEC on .us and .au, and Dynadot marks its older API as legacy. Earlier fields recorded as independently tested were re-read from documentation only and are now marked public_sources. Two cited pages had moved and are replaced (GoDaddy CAA, GoDaddy API). The site now reads this dataset from the data file instead of a copy." },
@@ -377,6 +387,16 @@ export const TLD_RDAP_SCHEMA = [
   { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
+export const TLD_WHOIS_SCHEMA = [
+  { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (A-label for an IDN TLD)." },
+  { f: "unicode_tld", t: "string | null", r: false, d: "Unicode form of the label when it is an IDN; null otherwise." },
+  { f: "whois_server", t: "string | null", r: true, d: "Host in the WHOIS Server row of IANA's record; null where the record prints a dash." },
+  { f: "port43", t: "enum | null", r: true, d: "answered | no_text | refused | timeout | unresolved | error. One query for nic.<tld>, one network, one day; the text is not interpreted. null when no server is named." },
+  { f: "iana_url", t: "string · uri", r: true, d: "The IANA record the server was read from." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
 
 export const TLD_REGISTRY_SCHEMA = [
   { f: "tld", t: "string", r: true, d: "TLD label without the leading dot (IANA A-label for IDN TLDs)." },
@@ -459,6 +479,7 @@ export const SCHEMAS = [
   { name: "tld-nameservers", slug: "tld-nameservers.schema.json", fields: TLD_NAMESERVERS_SCHEMA.length, ver: "2026.11", used: "tld_nameservers" },
   { name: "cctld-eligibility", slug: "cctld-eligibility.schema.json", fields: CCTLD_ELIGIBILITY_SCHEMA.length, ver: "2026.11", used: "cctld_eligibility" },
   { name: "tld-rdap", slug: "tld-rdap.schema.json", fields: TLD_RDAP_SCHEMA.length, ver: "2026.11", used: "tld_rdap" },
+  { name: "tld-whois", slug: "tld-whois.schema.json", fields: TLD_WHOIS_SCHEMA.length, ver: "2026.11", used: "tld_whois" },
 ];
 
 export type FieldProvenance = {
@@ -1016,6 +1037,16 @@ export type TldRdapRecord = {
   verification_status: VerificationStatus;
   last_checked: string;
 };
+export type TldWhoisRecord = {
+  tld: string;
+  unicode_tld: string | null;
+  whois_server: string | null;
+  port43: "answered" | "no_text" | "refused" | "timeout" | "unresolved" | "error" | null;
+  iana_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
 
 export const TLD_RDAP: TldRdapRecord[] = tldRdapJson.records as TldRdapRecord[];
 
@@ -1038,6 +1069,7 @@ export type TldDnssecRecord = {
   verification_status: VerificationStatus;
   last_checked: string;
 };
+export const TLD_WHOIS: TldWhoisRecord[] = tldWhoisJson.records as TldWhoisRecord[];
 
 export type TldNameserversRecord = {
   tld: string;

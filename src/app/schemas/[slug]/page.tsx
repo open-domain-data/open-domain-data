@@ -20,6 +20,7 @@ import {
   TLD_DNSSEC_SCHEMA,
   TLD_NAMESERVERS_SCHEMA,
   TLD_RDAP_SCHEMA,
+  TLD_WHOIS_SCHEMA,
 } from "@/lib/data";
 import { DocShell, PageHead, H2A, FieldTable } from "@/components/DocShell";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -42,6 +43,7 @@ const FIELDS_BY_SLUG: Record<string, { f: string; t: string; r: boolean; d: stri
   "tld-dnssec.schema.json": TLD_DNSSEC_SCHEMA,
   "tld-nameservers.schema.json": TLD_NAMESERVERS_SCHEMA,
   "tld-rdap.schema.json": TLD_RDAP_SCHEMA,
+  "tld-whois.schema.json": TLD_WHOIS_SCHEMA,
 };
 
 export function generateStaticParams() {
