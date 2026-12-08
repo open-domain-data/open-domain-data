@@ -63,7 +63,7 @@ function parseRootDb(html) {
   for (const row of html.match(/<tr>[\s\S]*?<\/tr>/g) ?? []) {
     const cells = [...row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1]);
     if (cells.length < 5) continue;
-    const href = cells[0].match(/href="\/domains\/root\/db\/([^"]+)"/);
+    const href = cells[0].match(/href="?\/domains\/root\/db\/([^"\s>]+)/);
     if (!href) continue;
     const tld = href[1].replace(/\.html$/, "").toLowerCase();
     const category = CATEGORY[decode(cells[2]).toLowerCase()];
