@@ -63,17 +63,17 @@ If you find a product violating these rules, please open an issue.
 | `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
 | `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
 | `agent_capability_signals`    | 7       | 2026.05 | 2026-06-23   | JSON      | `public_sources`       |
-| `iana_registrar_ids`          | 4,509   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
+| `iana_registrar_ids`          | 4,510   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
 | `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
-| `tld_registry`                | 1,435   | 2026.11 | 2026-11-23   | JSON      | `public_sources`       |
-| `tld_dnssec`                  | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
-| `tld_nameservers`             | 1,435   | 2026.11 | 2026-11-23   | JSON, CSV | `public_sources`       |
+| `tld_registry`                | 1,435   | 2026.11 | 2026-12-08   | JSON      | `public_sources`       |
+| `tld_dnssec`                  | 1,435   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
+| `tld_nameservers`             | 1,435   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
 | `cctld_eligibility`           | 33      | 2026.11 | 2026-11-24   | JSON, CSV | `public_sources`       |
-| `tld_rdap`                    | 1,203   | 2026.11 | 2026-11-26   | JSON, CSV | `public_sources`       |
+| `tld_rdap`                    | 1,205   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
 | `tld_whois`                   | 1,435   | 2026.11 | 2026-11-29   | JSON, CSV | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-16 datasets, 12,165 records in total. Generated from `/data` by
+16 datasets, 12,168 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 

@@ -5,6 +5,42 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.11 - 2026-12-08
+
+### Root zone and IANA datasets read again (serial 2026120800)
+- `tld_registry`, `tld_dnssec`, `tld_nameservers` and `tld_rdap` rebuilt from
+  IANA's delegated list (version 2026120800), the root zone file (serial
+  2026120800) and the RDAP bootstrap file published 2026-12-02T20:00:03Z.
+  Still 1,435 delegated TLDs.
+- `.gf` (French Guiana) and `.mq` (Martinique) changed delegation between
+  the two reads: the root now lists d.nic.fr, f.ext.nic.fr and g.ext.nic.fr
+  in place of three mediaserv.net hosts, holds a DS record for each (algorithm
+  13, ECDSAP256SHA256), and the bootstrap file registers rdap.nic.gf and
+  rdap.nic.mq. Both are new in `tld_rdap` (1,205 TLDs).
+- `tld_dnssec`: 1,351 TLDs with DS records, 84 without; 116 TLDs hold
+  different DS records than at serial 2026112302. Five generic TLDs
+  (.accountant, .aig, .axa, .baseball, .bid) added an algorithm 13 DS next to
+  their algorithm 8 one. .gd, .la and .xn--q7ce6a still sign with algorithm 7;
+  .firmdale and .gdn still have SHA-1 DS records only.
+- `tld_nameservers`: 5,891 distinct hosts. Every name server of 1,200 TLDs
+  has an IPv6 address, 1,419 have at least one, 16 have none. ns4.uz moved to
+  a new IPv4 address.
+- `iana_registrar_ids` rebuilt from the registry updated 2026-12-03: 4,510 IDs
+  (3,324 accredited, 1,171 terminated, 15 reserved). New: 4904 Budget Domains
+  Ltd. 1744 Domain Vault Limited is now terminated. 4899 SEAIONL INC
+  (CERTPING) now has an RDAP base, rdap.certping.com.
+
+- `tld_whois` is not rebuilt in this release. `npm run verify:tld-whois`
+  on 2026-12-08 finds 23 TLDs whose WHOIS Server row changed since the
+  2026-11-29 read: .gf and .mq name a new server, and 21 brand TLDs (among
+  them .honda, .sony, .toyota and .panasonic) no longer name one. The next
+  rebuild re-queries every server.
+
+### Fixed
+- `scripts/build-tld-registry.mjs` read no rows from the Root Zone Database
+  page: IANA now serves it with unquoted attributes (`href=/domains/root/db/aaa`).
+  The record link is matched with or without quotes.
+
 ## 2026.11 - 2026-11-29
 
 ### `tld_whois@2026.11` · new dataset · schema `tld-whois@2026.11`
