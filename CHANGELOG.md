@@ -5,6 +5,34 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.12 - 2026-12-09
+
+### Added
+- `tld_lookup` (1,435 records, JSON and CSV, schema `tld-lookup.schema.json`):
+  for each delegated top-level domain, whether a lookup of `nic.<tld>`
+  returned the registry's record by RDAP, by WHOIS, by both or by neither.
+  Queried on 2026-12-08 from one network, against delegated list version
+  2026120800 and the RDAP bootstrap file published 2026-12-02T20:00:03Z.
+  - RDAP: a GET for `domain/nic.<tld>` under the first base URL the bootstrap
+    file lists. It counts when the body is an RDAP object (RFC 9083), whatever
+    the HTTP status.
+  - WHOIS: a query for `nic.<tld>` on TCP port 43 (RFC 3912) to the server
+    IANA's record names, or to `whois.nic.<tld>` where it names none. It counts
+    only when the reply carries the line `Domain Name: nic.<tld>`; a "TLD is
+    not supported" or no-match notice does not.
+  - Requests were paced per IP address; rows that hit a query limit or got no
+    reply were asked twice more the same day, more slowly.
+  - Result: 635 both, 258 RDAP only, 104 WHOIS only, 134 neither, and 304
+    undetermined, where a service answered with a query limit. RDAP answered
+    for 1,154 of the 1,205 listed services. WHOIS returned the record for 780
+    TLDs; 80 of them name no server at IANA and answered at `whois.nic.<tld>`.
+  - `verification_status` is `independently_tested`. A service that did not
+    answer from this network may answer from another.
+- `scripts/build-tld-lookup.mjs` (`npm run build:tld-lookup`) repeats the
+  query from `tld_rdap` and `tld_whois`. `validate.mjs` checks that each record
+  agrees with `tld_rdap`, that `record_returned_by` follows from the two
+  outcomes, and that every delegated TLD appears once.
+
 ## 2026.11 - 2026-12-08
 
 ### Root zone and IANA datasets read again (serial 2026120800)

@@ -26,6 +26,8 @@ import {
   TLD_RDAP,
   TLD_WHOIS_SCHEMA,
   TLD_WHOIS,
+  TLD_LOOKUP_SCHEMA,
+  TLD_LOOKUP,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
   type Dataset,
@@ -40,7 +42,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -160,6 +162,21 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: TLD_WHOIS.slice(0, 24),
         recordTableHeader: ["tld", "unicode_tld", "whois_server", "port43", "last_checked"],
         rowRenderer: "tld_whois",
+      };
+    case "tld-lookup":
+      return {
+        fields: TLD_LOOKUP_SCHEMA,
+        schemaSlug: "tld-lookup.schema.json",
+        jsonHref: "/api/tld_lookup.json",
+        csvHref: "/api/tld_lookup.csv",
+        sources: [
+          ["iana", "IANA RDAP bootstrap file for the DNS (RFC 9224)", "data.iana.org/rdap/dns.json"],
+          ["iana", "IANA Root Zone Database, WHOIS Server row per TLD", "iana.org/domains/root/db"],
+          ["query", "RDAP and WHOIS (port 43) queries for nic.<tld>, one network", "scripts/build-tld-lookup.mjs"],
+        ],
+        records: TLD_LOOKUP.slice(0, 24),
+        recordTableHeader: ["tld", "rdap", "whois", "record_returned_by", "last_checked"],
+        rowRenderer: "tld_lookup",
       };
     case "tld-registry":
       return {

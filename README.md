@@ -71,9 +71,10 @@ If you find a product violating these rules, please open an issue.
 | `cctld_eligibility`           | 33      | 2026.11 | 2026-11-24   | JSON, CSV | `public_sources`       |
 | `tld_rdap`                    | 1,205   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
 | `tld_whois`                   | 1,435   | 2026.11 | 2026-11-29   | JSON, CSV | `public_sources`       |
+| `tld_lookup`                  | 1,435   | 2026.12 | 2026-12-08   | JSON, CSV | `independently_tested` |
 | `registrar_landscape`         | 13      | 2026-Q3 | 2026-07-04   | JSON, CSV | derived                |
 
-16 datasets, 12,168 records in total. Generated from `/data` by
+17 datasets, 13,603 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
@@ -135,6 +136,8 @@ Stable, machine-readable URLs:
 | `/api/tld_rdap.csv`                              | Same, as CSV                             |
 | `/api/tld_whois.json`                            | Registry WHOIS server per TLD and a port 43 query |
 | `/api/tld_whois.csv`                             | Same, as CSV                             |
+| `/api/tld_lookup.json`                           | Which lookup, RDAP or WHOIS, returned each TLD's registry record |
+| `/api/tld_lookup.csv`                            | Same, as CSV                             |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |
 | `/schemas/api-capabilities.schema.json`          | JSON Schema for API capabilities         |

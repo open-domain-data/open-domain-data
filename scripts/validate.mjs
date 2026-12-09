@@ -33,6 +33,7 @@ const SCHEMA_BY_DATASET = {
   "cctld_eligibility.json": "cctld-eligibility.schema.json",
   "tld_rdap.json": "tld-rdap.schema.json",
   "tld_whois.json": "tld-whois.schema.json",
+  "tld_lookup.json": "tld-lookup.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -198,6 +199,48 @@ for (const file of COVERAGE_MUST_MATCH_REGISTRARS) {
     for (const p of problems.slice(0, 40)) console.error(`     ${p}`);
   } else {
     console.log(`ok ${file}: ${data.records.length} TLDs, sorted and unique, delegated list version ${data.upstream.delegated_list_version}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// tld_lookup: one record per delegated TLD. The per-record schema cannot see
+// a record listed twice, an RDAP outcome for a TLD with no listed service,
+// a base URL that disagrees with tld_rdap, or a record_returned_by that does
+// not follow from the two outcomes.
+{
+  const file = "tld_lookup.json";
+  const data = JSON.parse(await readFile(join(dataDir, file), "utf8"));
+  const rdap = JSON.parse(await readFile(join(dataDir, "tld_rdap.json"), "utf8"));
+  const whois = JSON.parse(await readFile(join(dataDir, "tld_whois.json"), "utf8"));
+  const base = new Map(rdap.records.map((r) => [r.tld, r.rdap_base_urls[0]]));
+  const delegated = new Set(whois.records.map((r) => r.tld));
+  const problems = [];
+  let previous = "";
+  for (const rec of data.records) {
+    if (rec.tld <= previous) problems.push(`${rec.tld}: out of order or listed twice`);
+    previous = rec.tld;
+    if (!delegated.has(rec.tld)) problems.push(`${rec.tld}: not in tld_whois, so not a delegated TLD of the same read`);
+    if ((rec.unicode_tld !== null) !== rec.tld.startsWith("xn--")) problems.push(`${rec.tld}: unicode_tld is set exactly when the label is an IDN`);
+    if ((rec.rdap_base_url ?? null) !== (base.get(rec.tld) ?? null)) problems.push(`${rec.tld}: rdap_base_url differs from tld_rdap`);
+    if ((rec.rdap === null) !== (rec.rdap_base_url === null)) problems.push(`${rec.tld}: rdap is null exactly when no service is listed`);
+    if (!rec.whois_server_listed && rec.whois_server !== `whois.nic.${rec.tld}`) problems.push(`${rec.tld}: an unlisted server must be whois.nic.${rec.tld}`);
+    const viaRdap = rec.rdap === "answered";
+    const viaWhois = rec.whois === "record";
+    const expected =
+      (!viaRdap && rec.rdap === "rate_limited") || (!viaWhois && rec.whois === "rate_limited")
+        ? "undetermined"
+        : viaRdap && viaWhois ? "both" : viaRdap ? "rdap_only" : viaWhois ? "whois_only" : "neither";
+    if (rec.record_returned_by !== expected) problems.push(`${rec.tld}: record_returned_by is ${rec.record_returned_by}, the outcomes give ${expected}`);
+    if (rec.last_checked !== data.last_checked) problems.push(`${rec.tld}: last_checked differs from the file's`);
+  }
+  if (data.count !== data.records.length) problems.push(`count is ${data.count} but the file has ${data.records.length} records`);
+  if (data.records.length !== delegated.size) problems.push(`${data.records.length} records, but tld_whois lists ${delegated.size} delegated TLDs`);
+  if (problems.length) {
+    failed++;
+    console.error(`x  ${file}: cross-checks failed`);
+    for (const p of problems.slice(0, 40)) console.error(`     ${p}`);
+  } else {
+    console.log(`ok ${file}: ${data.records.length} TLDs, sorted and unique, agrees with tld_rdap, queried ${data.upstream.queried}`);
   }
 }
 

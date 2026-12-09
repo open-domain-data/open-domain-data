@@ -32,6 +32,7 @@
     "verify:tld-rdap": "node scripts/build-tld-rdap.mjs --check",
     "build:tld-whois": "node scripts/build-tld-whois.mjs --probe --write",
     "verify:tld-whois": "node scripts/build-tld-whois.mjs --check",
+    "build:tld-lookup": "node scripts/build-tld-lookup.mjs --write",
     "verify:mcp": "node scripts/verify-mcp.mjs",
     "verify:provenance": "node scripts/check-provenance.mjs",
     "verify:provenance:urls": "node scripts/check-provenance.mjs --check-urls",
