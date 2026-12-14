@@ -9,7 +9,7 @@
     "feed": "https://www.best-domain-registrars.com/data/registrar-ownership.json",
     "imported": "2026-08-26T15:35:05.252Z"
   },
-  "count": 20,
+  "count": 21,
   "records": [
     {
       "id": "aws-route-53",
@@ -310,6 +310,22 @@
       ],
       "verification_status": "public_sources",
       "last_checked": "2026-08-24T00:00:00Z"
+    },
+    {
+      "id": "stabledomains",
+      "registrar_id": null,
+      "brand_name": "StableDomains",
+      "relationship": "independent",
+      "parent_group_id": null,
+      "parent_group_name": null,
+      "parent_type": null,
+      "source_url": "https://stabledomains.net/terms",
+      "sources": [
+        "submission",
+        "registrar_docs"
+      ],
+      "verification_status": "registrar_submitted",
+      "last_checked": "2026-12-14T12:35:27Z"
     }
   ]
 }
