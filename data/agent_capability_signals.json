@@ -1,8 +1,8 @@
 {
   "dataset": "agent_capability_signals",
-  "version": "2026.05",
+  "version": "2026.12",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-06-23T00:00:00Z",
+  "last_checked": "2026-12-15T23:00:00Z",
   "schema": "https://opendomaindata.org/schemas/agent-capability-signals.schema.json",
   "note": "Signals only. Open Domain Data does not score or rank registrars based on these signals. `mcp_interface` records whether the registrar publishes an official Model Context Protocol server for domain operations (read-only or otherwise); it does not assess quality. `field_provenance` records, per field, the source the value was checked against, how it was verified and when.",
   "count": 7,
@@ -16,11 +16,11 @@
       "webhooks": false,
       "audit_logs": true,
       "human_approval_flow": false,
-      "sandbox": false,
+      "sandbox": true,
       "openapi_spec": true,
-      "mcp_interface": false,
+      "mcp_interface": true,
       "verification_status": "public_sources",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://developers.cloudflare.com/registrar/",
@@ -65,10 +65,10 @@
           "note": "No built-in human-approval / confirmation step documented for write actions via the API."
         },
         "sandbox": {
-          "source_url": "https://developers.cloudflare.com/registrar/",
+          "source_url": "https://developers.cloudflare.com/api/resources/registrar_sandbox/",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No public sandbox / test environment documented."
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Cloudflare's API reference documents a Registrar Sandbox (registrations and extensions). Cloudflare's 2026-09-30 post (https://blog.cloudflare.com/simplifying-domains/) describes it as a way to test registrar workflows without purchasing a domain."
         },
         "openapi_spec": {
           "source_url": "https://developers.cloudflare.com/api/",
@@ -77,10 +77,10 @@
           "note": "Cloudflare publishes a machine-readable OpenAPI schema for its API."
         },
         "mcp_interface": {
-          "source_url": "https://developers.cloudflare.com/registrar/",
+          "source_url": "https://developers.cloudflare.com/registrar/registrar-api/",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No official Model Context Protocol server for domain operations published as of this check."
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Cloudflare's API MCP server (https://mcp.cloudflare.com/mcp) exposes the Cloudflare API, which includes the Registrar API: domain search, availability check and registration (beta since 2026-04-15), and transfer-in per the API reference. Renewal is documented as not yet available through the API. The server is Cloudflare's general API server, not a registrar-specific one. Probed 2026-12-15 by scripts/verify-mcp.mjs: initialize answered 401 with an OAuth Bearer challenge naming the server's protected-resource metadata, so the endpoint is live and requires sign-in; its tool list was not read through MCP."
         }
       }
     },
@@ -95,9 +95,9 @@
       "human_approval_flow": false,
       "sandbox": true,
       "openapi_spec": false,
-      "mcp_interface": false,
+      "mcp_interface": true,
       "verification_status": "registrar_submitted",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://www.namecheap.com/support/api/intro/",
@@ -154,27 +154,27 @@
           "note": "No published OpenAPI / Swagger specification found."
         },
         "mcp_interface": {
-          "source_url": "https://www.namecheap.com/support/api/intro/",
-          "verification_status": "registrar_submitted",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No official Model Context Protocol server for domain operations published as of this check."
+          "source_url": "https://www.namecheap.com/support/knowledgebase/article.aspx/10824/34/namecheap-mcp/",
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Namecheap documents an MCP server at https://mcp.namecheap.com/mcp (16 tools, including domain_register and DNS record tools) and a separate Connector at https://connector-mcp.namecheap.com/mcp that returns a purchase link instead of charging. Probed 2026-12-15 by scripts/verify-mcp.mjs: initialize answered 401 with an OAuth Bearer challenge naming the server's protected-resource metadata, so the endpoint is live and requires sign-in; its tool list was not read through MCP."
         }
       }
     },
     {
       "registrar_id": "porkbun",
       "api_available": true,
-      "scoped_tokens": false,
+      "scoped_tokens": true,
       "oauth_support": false,
       "dns_api": true,
       "webhooks": false,
       "audit_logs": false,
       "human_approval_flow": false,
-      "sandbox": false,
+      "sandbox": true,
       "openapi_spec": false,
-      "mcp_interface": false,
+      "mcp_interface": true,
       "verification_status": "registrar_submitted",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://porkbun.com/api/json/v3/documentation",
@@ -183,10 +183,10 @@
           "note": "Public registrar API documented at the canonical docs URL."
         },
         "scoped_tokens": {
-          "source_url": "https://porkbun.com/api/json/v3/documentation",
-          "verification_status": "registrar_submitted",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "API uses an account-level key without documented per-scope token permissions."
+          "source_url": "https://porkbun.com/ai-agents",
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Porkbun documents domain-scoped API keys that can also be limited to source IPs; out-of-policy calls are refused."
         },
         "oauth_support": {
           "source_url": "https://porkbun.com/api/json/v3/documentation",
@@ -219,10 +219,10 @@
           "note": "No built-in human-approval / confirmation step documented for write actions via the API."
         },
         "sandbox": {
-          "source_url": "https://porkbun.com/api/json/v3/documentation",
-          "verification_status": "registrar_submitted",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No public sandbox / test environment documented."
+          "source_url": "https://porkbun.com/ai-agents",
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Porkbun documents sandbox API keys (prefix pk1_sb_) that run against fake credit, with no real registrations, DNS changes or charges."
         },
         "openapi_spec": {
           "source_url": "https://porkbun.com/api/json/v3/documentation",
@@ -231,10 +231,10 @@
           "note": "No published OpenAPI / Swagger specification found."
         },
         "mcp_interface": {
-          "source_url": "https://porkbun.com/api/json/v3/documentation",
-          "verification_status": "registrar_submitted",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No official Model Context Protocol server for domain operations published as of this check."
+          "source_url": "https://porkbun.com/mcp",
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Porkbun publishes an official MCP server built, hosted and maintained by Porkbun: hosted at https://mcp.porkbun.com/mcp and as the npm package @porkbunllc/mcp-server. It covers registration, renewal, transfer and DNS. Listed in the official MCP Registry as com.porkbun/mcp. Probed 2026-12-15 by scripts/verify-mcp.mjs: initialize answered 401 with an OAuth Bearer challenge naming the server's protected-resource metadata, so the endpoint is live and requires sign-in; its tool list was not read through MCP."
         }
       }
     },
@@ -251,7 +251,7 @@
       "openapi_spec": false,
       "mcp_interface": true,
       "verification_status": "public_sources",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://developer.godaddy.com/doc/endpoint/domains",
@@ -310,8 +310,8 @@
         "mcp_interface": {
           "source_url": "https://developer.godaddy.com/mcp",
           "verification_status": "independently_tested",
-          "last_checked": "2026-07-07T00:00:00Z",
-          "note": "GoDaddy publishes an official, read-only Domains MCP server at api.godaddy.com/v1/domains/mcp. Live-verified 2026-07-07 by scripts/verify-mcp.mjs: initialize returned serverInfo `godaddy-domains-mcp` v1.27.0 (protocol 2024-11-05) over streamable HTTP; tools/list returned exactly 2 tools (domains_check_availability, domains_suggest), both annotated readOnlyHint:true — an official read-only search interface, not a management interface."
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "GoDaddy documents its MCP server at https://mcp.godaddy.com (streamable HTTP): anonymous tools for domain search and availability, and customer-OAuth tools for cart and checkout. Its four domain tools are documented as read-only. The earlier endpoint api.godaddy.com/v1/domains/mcp is no longer named in the documentation. Live-verified 2026-12-15 by scripts/verify-mcp.mjs: initialize returned serverInfo godaddy-mcp 0.1.0 and tools/list returned 57 tools without sign-in, including check_domain_availability, suggest_domains, create_cart and get_domain; checkout tools require customer OAuth."
         }
       }
     },
@@ -326,9 +326,9 @@
       "human_approval_flow": false,
       "sandbox": true,
       "openapi_spec": false,
-      "mcp_interface": false,
+      "mcp_interface": true,
       "verification_status": "public_sources",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://www.dynadot.com/domain/api",
@@ -385,10 +385,10 @@
           "note": "No published OpenAPI / Swagger specification found."
         },
         "mcp_interface": {
-          "source_url": "https://www.dynadot.com/domain/api",
+          "source_url": "https://www.dynadot.com/domain/mcp",
           "verification_status": "public_sources",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No official Model Context Protocol server for domain operations published as of this check."
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Dynadot publishes an official MCP server at https://mcp.dynadot.com/mcp. Its public tool list (https://mcp.dynadot.com/mcp/tools, read 2026-12-15) has 112 tools, including register_domain, renew_domain, transfer_in_domain and set_domain_records. Listed in the official MCP Registry as com.dynadot/mcp. Probed 2026-12-15 by scripts/verify-mcp.mjs: initialize answered 401 with an OAuth Bearer challenge naming the server's protected-resource metadata, so the endpoint is live and requires sign-in; its tool list was not read through MCP."
         }
       }
     },
@@ -403,9 +403,8 @@
       "human_approval_flow": false,
       "sandbox": false,
       "openapi_spec": false,
-      "mcp_interface": false,
       "verification_status": "public_sources",
-      "last_checked": "2026-06-21T12:00:00Z",
+      "last_checked": "2026-12-15T23:00:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://docs.spaceship.dev/",
@@ -462,10 +461,10 @@
           "note": "No published OpenAPI / Swagger specification found."
         },
         "mcp_interface": {
-          "source_url": "https://docs.spaceship.dev/",
-          "verification_status": "public_sources",
-          "last_checked": "2026-06-21T12:00:00Z",
-          "note": "No official Model Context Protocol server for domain operations published as of this check."
+          "source_url": "https://www.spaceship.com/knowledgebase/spaceship-mcp/",
+          "verification_status": "unknown",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Not determined on 2026-12-15. Spaceship's knowledge base has pages titled Spaceship MCP and Spaceship MCP Connector, but they could not be retrieved on that date, so the June value (false) is withdrawn and the field is omitted until the pages are read."
         }
       }
     },

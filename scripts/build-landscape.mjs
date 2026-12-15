@@ -26,9 +26,9 @@ import { fileURLToPath } from "node:url";
 const root = dirname(fileURLToPath(import.meta.url)) + "/..";
 const dataDir = join(root, "data");
 
-const EDITION = "2026-Q3";
+const EDITION = "2026-Q4";
 const CADENCE = "quarterly";
-const LAST_CHECKED = "2026-07-04T00:00:00Z";
+const LAST_CHECKED = "2026-12-15T23:00:00Z";
 const BASE = "https://opendomaindata.org";
 const CANONICAL_PREFIX = `${BASE}/landscape/${EDITION.toLowerCase()}`;
 
@@ -66,14 +66,20 @@ async function build() {
 
   /** Split the tracked ids by a predicate into a yes/no breakdown and emit a boolean-share stat. */
   const boolStat = ({ id, headline, metric, unit, subject, ds, field, test, methodology }) => {
+    // A record without the field is not a "no": the value was not determined.
+    const known = (rid) => ds.byId[rid] !== undefined && ds.byId[rid][field] !== undefined;
     const yes = ids.filter((rid) => test(ds.byId[rid]));
-    const no = ids.filter((rid) => !test(ds.byId[rid]));
+    const unknown = ids.filter((rid) => !test(ds.byId[rid]) && !known(rid));
+    const no = ids.filter((rid) => !test(ds.byId[rid]) && known(rid));
+    const undetermined = unknown.length
+      ? ` (${unknown.length} could not be determined)`
+      : "";
     records.push({
       id,
       edition: EDITION,
       headline: Boolean(headline),
       metric,
-      statement: statement(yes.length, N, subject),
+      statement: statement(yes.length, N, subject).replace(/\.$/, `${undetermined}.`),
       value: `${yes.length} of ${N}`,
       numerator: yes.length,
       denominator: N,
@@ -81,7 +87,7 @@ async function build() {
       unit,
       methodology,
       computed_from: [{ dataset: ds.name, version: ds.version, field }],
-      breakdown: { yes, no },
+      breakdown: unknown.length ? { yes, no, unknown } : { yes, no },
       canonical_url: `${CANONICAL_PREFIX}/${id}`,
     });
   };

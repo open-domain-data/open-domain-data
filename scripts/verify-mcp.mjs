@@ -38,9 +38,18 @@ const root = dirname(fileURLToPath(import.meta.url)) + "/..";
 // the JSON-RPC / streamable-HTTP endpoint (not the human docs page). Only
 // registrars whose dataset record has mcp_interface: true need an entry.
 const MCP_ENDPOINTS = {
-  // GoDaddy's official read-only Domains MCP. Docs: developer.godaddy.com/mcp
-  // (a JS SPA); the actual server is the streamable-HTTP endpoint below.
-  godaddy: "https://api.godaddy.com/v1/domains/mcp",
+  // Docs: developer.godaddy.com/mcp. Anonymous tools for search; customer
+  // OAuth for cart and checkout.
+  godaddy: "https://mcp.godaddy.com",
+  // Docs: porkbun.com/mcp. MCP Registry: com.porkbun/mcp.
+  porkbun: "https://mcp.porkbun.com/mcp",
+  // Docs: dynadot.com/domain/mcp. MCP Registry: com.dynadot/mcp.
+  dynadot: "https://mcp.dynadot.com/mcp",
+  // Docs: namecheap.com knowledge base article 10824.
+  namecheap: "https://mcp.namecheap.com/mcp",
+  // Docs: developers.cloudflare.com/agents/model-context-protocol/. The
+  // general Cloudflare API server, which reaches the Registrar API.
+  "cloudflare-registrar": "https://mcp.cloudflare.com/mcp",
 };
 
 const asJson = process.argv.includes("--json");
@@ -83,7 +92,11 @@ async function rpc(endpoint, method, params, id) {
     body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
   });
   const body = await res.text();
-  return { http_status: res.status, payload: parseMcpBody(body) };
+  return {
+    http_status: res.status,
+    www_authenticate: res.headers.get("www-authenticate"),
+    payload: parseMcpBody(body),
+  };
 }
 
 async function probeMcp(endpoint) {
@@ -101,6 +114,18 @@ async function probeMcp(endpoint) {
     );
     const info = init.payload?.result?.serverInfo;
     const protocolVersion = init.payload?.result?.protocolVersion ?? null;
+    // A server that needs sign-in answers initialize with 401 and a Bearer
+    // challenge, as the MCP authorization spec describes. That shows the
+    // endpoint is live and protected; the tool list cannot be read without an
+    // account, so it is reported, not failed.
+    if (init.http_status === 401 && /bearer/i.test(init.www_authenticate ?? "")) {
+      return {
+        speaks_mcp: false,
+        auth_required: true,
+        http_status: 401,
+        detail: `sign-in required: 401 with challenge ${init.www_authenticate.slice(0, 160)}`,
+      };
+    }
     if (!info?.name || !protocolVersion) {
       return {
         speaks_mcp: false,
@@ -143,7 +168,7 @@ async function main() {
     const probe = await probeMcp(endpoint);
     // A regression = the dataset claims an MCP, we have an endpoint for it, the
     // network was reachable, but it no longer speaks MCP.
-    if (endpoint && !probe.speaks_mcp && !probe.transport_error) regressions++;
+    if (endpoint && !probe.speaks_mcp && !probe.transport_error && !probe.auth_required) regressions++;
     results.push({ registrar_id: rec.registrar_id, endpoint, probe });
   }
 
@@ -162,11 +187,13 @@ async function main() {
     for (const r of results) {
       const status = r.probe.speaks_mcp
         ? "mcp-live"
-        : r.probe.transport_error
-          ? "transport!"
-          : r.endpoint
-            ? "REGRESSION"
-            : "no-endpoint";
+        : r.probe.auth_required
+          ? "sign-in"
+          : r.probe.transport_error
+            ? "transport!"
+            : r.endpoint
+              ? "REGRESSION"
+              : "no-endpoint";
       console.log(`  ${status.padEnd(11)} ${r.registrar_id.padEnd(22)} ${r.endpoint || "(none)"}`);
       console.log(`        ${r.probe.detail}`);
       if (r.probe.tools?.length) console.log(`        tools: ${r.probe.tools.join(", ")}`);

@@ -5,6 +5,29 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.12 - 2026-12-15
+
+### `agent_capability_signals@2026.12`
+- `mcp_interface` re-read from each registrar's own documentation on
+  2026-12-15. Now `true` for Porkbun, Dynadot, Namecheap and Cloudflare
+  (Cloudflare's general API MCP server reaches its Registrar API); GoDaddy's
+  stays `true` with its new endpoint, `mcp.godaddy.com`.
+- Spaceship: its MCP pages could not be retrieved, so the June value (`false`)
+  is withdrawn and the field is omitted; its provenance entry says why.
+- `sandbox` is now `true` for Cloudflare (Registrar Sandbox) and Porkbun
+  (sandbox API keys); `scoped_tokens` is now `true` for Porkbun
+  (domain-scoped keys), here and in `registrar_api_capabilities`.
+- `scripts/verify-mcp.mjs` probes all five endpoints and reports a server that
+  answers `initialize` with a 401 Bearer challenge as live and sign-in
+  protected, not as a regression.
+
+### `registrar_landscape@2026-Q4` (new edition)
+- Native MCP interface 5 of 7 (1 could not be determined), sandbox 5 of 7,
+  scoped API tokens 2 of 7. Every other stat is unchanged.
+- A record that lacks a field counts as could-not-be-determined, not as `no`.
+- The 2026-Q3 edition is kept unchanged in `data/archive/` and still renders
+  at `/landscape/2026-q3`.
+
 ## 2026.12 - 2026-12-09
 
 ### Added
