@@ -30,6 +30,8 @@ import {
   TLD_LOOKUP,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
+  MCP_REGISTRY,
+  MCP_REGISTRY_SCHEMA,
   type Dataset,
 } from "./data";
 import { LANDSCAPE_STATS } from "./landscape";
@@ -42,7 +44,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -229,6 +231,18 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         })),
         recordTableHeader: ["tld", "nameserver_count", "nameservers_with_ipv4", "nameservers_with_ipv6", "verification_status"],
         rowRenderer: "tld_nameservers",
+      };
+    case "registrar-mcp-registry":
+      return {
+        fields: MCP_REGISTRY_SCHEMA,
+        schemaSlug: "registrar-mcp-registry.schema.json",
+        jsonHref: "/api/registrar_mcp_registry.json",
+        sources: [
+          ["mcp_registry", "Official MCP Registry API", "https://registry.modelcontextprotocol.io/v0/servers"],
+        ],
+        records: MCP_REGISTRY,
+        recordTableHeader: ["registrar_id", "server_name", "latest_version", "version_count", "first_published", "verification_status"],
+        rowRenderer: "mcp_registry",
       };
     case "rdap-metadata":
       return {

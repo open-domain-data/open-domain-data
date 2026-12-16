@@ -161,11 +161,11 @@
       "edition": "2026-Q4",
       "headline": true,
       "metric": "Native agent (MCP) interface",
-      "statement": "5 of the 7 registrars tracked by Open Domain Data expose a native agent interface over the Model Context Protocol (MCP) (1 could not be determined).",
-      "value": "5 of 7",
-      "numerator": 5,
+      "statement": "6 of the 7 registrars tracked by Open Domain Data expose a native agent interface over the Model Context Protocol (MCP).",
+      "value": "6 of 7",
+      "numerator": 6,
       "denominator": 7,
-      "percent": 71.4,
+      "percent": 85.7,
       "unit": "registrars",
       "methodology": "Count where mcp_interface = true in agent_capability_signals.",
       "computed_from": [
@@ -181,13 +181,11 @@
           "namecheap",
           "porkbun",
           "godaddy",
-          "dynadot"
+          "dynadot",
+          "spaceship"
         ],
         "no": [
           "squarespace-domains"
-        ],
-        "unknown": [
-          "spaceship"
         ]
       },
       "canonical_url": "https://opendomaindata.org/landscape/2026-q4/mcp-interface"

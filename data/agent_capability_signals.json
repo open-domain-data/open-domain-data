@@ -2,7 +2,7 @@
   "dataset": "agent_capability_signals",
   "version": "2026.12",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-12-15T23:00:00Z",
+  "last_checked": "2026-12-16T07:10:00Z",
   "schema": "https://opendomaindata.org/schemas/agent-capability-signals.schema.json",
   "note": "Signals only. Open Domain Data does not score or rank registrars based on these signals. `mcp_interface` records whether the registrar publishes an official Model Context Protocol server for domain operations (read-only or otherwise); it does not assess quality. `field_provenance` records, per field, the source the value was checked against, how it was verified and when.",
   "count": 7,
@@ -403,8 +403,9 @@
       "human_approval_flow": false,
       "sandbox": false,
       "openapi_spec": false,
+      "mcp_interface": true,
       "verification_status": "public_sources",
-      "last_checked": "2026-12-15T23:00:00Z",
+      "last_checked": "2026-12-16T07:10:00Z",
       "field_provenance": {
         "api_available": {
           "source_url": "https://docs.spaceship.dev/",
@@ -462,9 +463,9 @@
         },
         "mcp_interface": {
           "source_url": "https://www.spaceship.com/knowledgebase/spaceship-mcp/",
-          "verification_status": "unknown",
-          "last_checked": "2026-12-15T23:00:00Z",
-          "note": "Not determined on 2026-12-15. Spaceship's knowledge base has pages titled Spaceship MCP and Spaceship MCP Connector, but they could not be retrieved on that date, so the June value (false) is withdrawn and the field is omitted until the pages are read."
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-16T07:10:00Z",
+          "note": "Spaceship documents an MCP server at https://mcp.spaceship.com/mcp (54 tools plus 4 catalog tools, including domains_check_availability, domain_register, dns_records_save and domain_set_nameservers; tool reference updated 2026-12-07). Published in the official MCP Registry as com.spaceship.mcp/spaceship on 2026-12-11. Probed 2026-12-16 by scripts/verify-mcp.mjs: initialize answered 401 with an OAuth Bearer challenge naming the server's protected-resource metadata (scopes mcp.spaceship.com.read and mcp.spaceship.com.write)."
         }
       }
     },

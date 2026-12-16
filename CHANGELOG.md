@@ -5,6 +5,29 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.12 - 2026-12-16
+
+### `registrar_mcp_registry@2026.12` (new dataset)
+- One record per MCP server in the official MCP Registry under a registrar's
+  own domain, in reverse-DNS form (`porkbun.com` -> `com.porkbun`). The
+  registry only lets an account that has verified control of a domain publish
+  under its namespace.
+- First read: 5 servers (Cloudflare, Namecheap, Porkbun, Dynadot, Spaceship).
+  GoDaddy and Squarespace Domains have none under their domains;
+  `registrars_checked` records every registrar looked up.
+- `scripts/read-mcp-registry.mjs` builds the file; `npm run verify:mcp-registry`
+  exits non-zero when the registry has changed since the last read.
+- Schema: `registrar-mcp-registry.schema.json`.
+
+### `agent_capability_signals@2026.12`
+- Spaceship `mcp_interface` is now `true`. Its MCP tools reference
+  (`mcp.spaceship.com/mcp`) was read on 2026-12-16; the server is in the MCP
+  Registry as `com.spaceship.mcp/spaceship` and `verify-mcp.mjs` gets an OAuth
+  sign-in challenge from it.
+
+### `registrar_landscape@2026-Q4`
+- Recomputed before release: native MCP interface 6 of 7.
+
 ## 2026.12 - 2026-12-15
 
 ### `agent_capability_signals@2026.12`
@@ -22,7 +45,8 @@ calendar versioning (`YYYY.MM`) for datasets.
   protected, not as a regression.
 
 ### `registrar_landscape@2026-Q4` (new edition)
-- Native MCP interface 5 of 7 (1 could not be determined), sandbox 5 of 7,
+- Native MCP interface 5 of 7 (1 could not be determined; 6 of 7 after the
+  2026-12-16 Spaceship read), sandbox 5 of 7,
   scoped API tokens 2 of 7. Every other stat is unchanged.
 - A record that lacks a field counts as could-not-be-determined, not as `no`.
 - The 2026-Q3 edition is kept unchanged in `data/archive/` and still renders

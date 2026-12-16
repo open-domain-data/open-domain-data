@@ -15,6 +15,7 @@ import tldNameserversJson from "../../data/tld_nameservers.json";
 import tldRdapJson from "../../data/tld_rdap.json";
 import tldWhoisJson from "../../data/tld_whois.json";
 import tldLookupJson from "../../data/tld_lookup.json";
+import mcpRegistryJson from "../../data/registrar_mcp_registry.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -93,6 +94,7 @@ const FILES: Record<string, DataFile> = {
   tld_rdap: tldRdapJson as unknown as DataFile,
   tld_whois: tldWhoisJson as unknown as DataFile,
   tld_lookup: tldLookupJson as unknown as DataFile,
+  registrar_mcp_registry: mcpRegistryJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -210,6 +212,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "registrar_mcp_registry",
+    slug: "registrar-mcp-registry",
+    desc: "MCP servers published in the official MCP Registry under each registrar's own domain: name, versions, publish dates and endpoints.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -244,6 +253,8 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-12-16", ds: "registrar_mcp_registry", ver: "2026.12", body: "New dataset. One record per MCP server published in the official MCP Registry under a registrar's own domain in reverse-DNS form (porkbun.com -> com.porkbun); the registry only lets an account that has verified control of a domain publish there. First read: 5 servers, for Cloudflare, Namecheap, Porkbun, Dynadot and Spaceship; GoDaddy and Squarespace Domains have none under their domains. registrars_checked lists every registrar looked up. Built by scripts/read-mcp-registry.mjs; npm run verify:mcp-registry reports when the registry has changed. Schema: registrar-mcp-registry.schema.json." },
+  { date: "2026-12-16", ds: "agent_capability_signals", ver: "2026.12", body: "Spaceship mcp_interface is now true: its MCP tools reference (mcp.spaceship.com/mcp) was read on 2026-12-16, the server is in the official MCP Registry as com.spaceship.mcp/spaceship, and verify-mcp.mjs gets an OAuth sign-in challenge from it. registrar_landscape@2026-Q4 is recomputed before release: native MCP interface 6 of 7." },
   { date: "2026-12-15", ds: "agent_capability_signals", ver: "2026.12", body: "Re-read mcp_interface from each registrar's own documentation on 2026-12-15. Porkbun, Dynadot, Namecheap and Cloudflare now publish an official MCP server (Cloudflare's is its general API server, which reaches the Registrar API); GoDaddy's moved to mcp.godaddy.com. Spaceship's MCP pages could not be retrieved, so its June value is withdrawn and the field is omitted (unknown). Cloudflare and Porkbun now document a sandbox, and Porkbun domain-scoped keys (also corrected in registrar_api_capabilities). verify-mcp.mjs probes all five endpoints: GoDaddy completes the handshake, the other four answer with an OAuth sign-in challenge." },
   { date: "2026-12-15", ds: "registrar_landscape", ver: "2026-Q4", body: "New edition. Recomputed from agent_capability_signals@2026.12: native MCP interface 5 of 7 (one could not be determined), sandbox 5 of 7, scoped API tokens 2 of 7; every other stat is unchanged. A record without a field now counts as could-not-be-determined instead of no. The 2026-Q3 edition stays published unchanged at /landscape/2026-q3." },
   { date: "2026-12-09", ds: "tld_lookup", ver: "2026.12", body: "New dataset. tld_lookup records, for each of the 1,435 delegated top-level domains, whether a lookup of nic.<tld> returned the registry's record by RDAP, by WHOIS, by both or by neither. Queried on 2026-12-08 from one network against delegated list version 2026120800: RDAP at the first base URL of the bootstrap file published 2026-12-02T20:00:03Z, WHOIS on port 43 at the server IANA's record names or, where it names none, at whois.nic.<tld>. An RDAP reply counts when its body is an RDAP object (RFC 9083); a WHOIS reply only when it carries the line Domain Name: nic.<tld>. Result: 635 both, 258 RDAP only, 104 WHOIS only, 134 neither, and 304 undetermined because a service answered with a query limit. RDAP answered for 1,154 of 1,205 listed services; WHOIS returned the record for 780 TLDs, 80 of them at whois.nic.<tld> with no server at IANA. verification_status independently_tested. Rebuilt by scripts/build-tld-lookup.mjs. Schema: tld-lookup.schema.json." },
@@ -473,6 +484,27 @@ export const TLD_NAMESERVERS_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const MCP_REGISTRY_SCHEMA = [
+  { f: "registrar_id", t: "string", r: true, d: "Foreign key to registrars.id." },
+  { f: "namespace", t: "string", r: true, d: "The registrar's domain in reverse-DNS form (porkbun.com -> com.porkbun)." },
+  { f: "server_name", t: "string", r: true, d: "Registry name of the server, under the namespace." },
+  { f: "title", t: "string | null", r: false, d: "Display title as published in the registry." },
+  { f: "description", t: "string | null", r: false, d: "Description as published in the registry, verbatim." },
+  { f: "latest_version", t: "string", r: true, d: "Version the registry marks as latest." },
+  { f: "version_count", t: "integer", r: true, d: "Number of versions published under this name." },
+  { f: "first_published", t: "string · date-time | null", r: false, d: "When the first version was published." },
+  { f: "latest_published", t: "string · date-time | null", r: false, d: "When the latest version was published." },
+  { f: "registry_status", t: "string | null", r: false, d: "Registry status of the latest version." },
+  { f: "remote_urls", t: "array · uri", r: false, d: "Remote endpoints listed by the latest version." },
+  { f: "packages", t: "array · string", r: false, d: "Installable packages, as registryType:identifier." },
+  { f: "repository_url", t: "string · uri | null", r: false, d: "Source repository listed by the latest version." },
+  { f: "website_url", t: "string · uri | null", r: false, d: "Website listed by the latest version." },
+  { f: "source_url", t: "string · uri", r: true, d: "Registry API query the record was read from." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance (mcp_registry)." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const LANDSCAPE_SCHEMA = [
   { f: "id", t: "string", r: true, d: "Stable slug for the stat; last path segment of its canonical URL." },
   { f: "edition", t: "string", r: true, d: "Quarterly edition the stat belongs to (e.g. 2026-Q3)." },
@@ -508,6 +540,7 @@ export const SCHEMAS = [
   { name: "tld-rdap", slug: "tld-rdap.schema.json", fields: TLD_RDAP_SCHEMA.length, ver: "2026.11", used: "tld_rdap" },
   { name: "tld-whois", slug: "tld-whois.schema.json", fields: TLD_WHOIS_SCHEMA.length, ver: "2026.11", used: "tld_whois" },
   { name: "tld-lookup", slug: "tld-lookup.schema.json", fields: TLD_LOOKUP_SCHEMA.length, ver: "2026.12", used: "tld_lookup" },
+  { name: "registrar-mcp-registry", slug: "registrar-mcp-registry.schema.json", fields: MCP_REGISTRY_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_registry" },
 ];
 
 export type FieldProvenance = {
@@ -1037,7 +1070,29 @@ export type CctldEligibilityRecord = {
   last_checked: string;
 };
 
+export type McpRegistryRecord = {
+  registrar_id: string;
+  namespace: string;
+  server_name: string;
+  title: string | null;
+  description: string | null;
+  latest_version: string;
+  version_count: number;
+  first_published: string | null;
+  latest_published: string | null;
+  registry_status: string | null;
+  remote_urls: string[];
+  packages: string[];
+  repository_url: string | null;
+  website_url: string | null;
+  source_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
 export const IANA_REGISTRAR_ID_RECORDS: IanaRegistrarId[] = ianaRegistrarIdsJson.records as IanaRegistrarId[];
+export const MCP_REGISTRY: McpRegistryRecord[] = mcpRegistryJson.records as McpRegistryRecord[];
 
 export type TldRegistryRecord = {
   tld: string;

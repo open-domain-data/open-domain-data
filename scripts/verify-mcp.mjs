@@ -50,6 +50,9 @@ const MCP_ENDPOINTS = {
   // Docs: developers.cloudflare.com/agents/model-context-protocol/. The
   // general Cloudflare API server, which reaches the Registrar API.
   "cloudflare-registrar": "https://mcp.cloudflare.com/mcp",
+  // Docs: spaceship.com/knowledgebase/spaceship-mcp. MCP Registry:
+  // com.spaceship.mcp/spaceship.
+  spaceship: "https://mcp.spaceship.com/mcp",
 };
 
 const asJson = process.argv.includes("--json");

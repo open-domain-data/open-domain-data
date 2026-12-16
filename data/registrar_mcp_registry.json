@@ -1,0 +1,200 @@
+{
+  "dataset": "registrar_mcp_registry",
+  "version": "2026.12",
+  "license": "CC-BY-4.0",
+  "last_checked": "2026-12-16T07:24:37Z",
+  "schema": "https://opendomaindata.org/schemas/registrar-mcp-registry.schema.json",
+  "source": "https://registry.modelcontextprotocol.io/v0/servers",
+  "note": "One record per MCP server published in the official MCP Registry under a registrar's own domain (reverse-DNS namespace). registrars_checked lists every registrar looked up, including those with no server, so an absence is recorded rather than implied.",
+  "registrars_checked": [
+    {
+      "registrar_id": "cloudflare-registrar",
+      "namespace": "com.cloudflare",
+      "server_count": 1
+    },
+    {
+      "registrar_id": "namecheap",
+      "namespace": "com.namecheap",
+      "server_count": 1
+    },
+    {
+      "registrar_id": "porkbun",
+      "namespace": "com.porkbun",
+      "server_count": 1
+    },
+    {
+      "registrar_id": "godaddy",
+      "namespace": "com.godaddy",
+      "server_count": 0
+    },
+    {
+      "registrar_id": "dynadot",
+      "namespace": "com.dynadot",
+      "server_count": 1
+    },
+    {
+      "registrar_id": "spaceship",
+      "namespace": "com.spaceship",
+      "server_count": 1
+    },
+    {
+      "registrar_id": "squarespace-domains",
+      "namespace": "com.squarespace",
+      "server_count": 0
+    }
+  ],
+  "count": 5,
+  "records": [
+    {
+      "registrar_id": "cloudflare-registrar",
+      "namespace": "com.cloudflare",
+      "server_name": "com.cloudflare.mcp/mcp",
+      "title": null,
+      "description": "Cloudflare MCP servers",
+      "latest_version": "1.0.0",
+      "version_count": 1,
+      "first_published": "2025-09-16T22:06:29.987729Z",
+      "latest_published": "2025-09-16T22:06:29.987729Z",
+      "registry_status": "active",
+      "remote_urls": [
+        "https://ai-gateway.mcp.cloudflare.com/mcp",
+        "https://ai-gateway.mcp.cloudflare.com/sse",
+        "https://auditlogs.mcp.cloudflare.com/mcp",
+        "https://auditlogs.mcp.cloudflare.com/sse",
+        "https://autorag.mcp.cloudflare.com/mcp",
+        "https://autorag.mcp.cloudflare.com/sse",
+        "https://bindings.mcp.cloudflare.com/mcp",
+        "https://bindings.mcp.cloudflare.com/sse",
+        "https://browser.mcp.cloudflare.com/mcp",
+        "https://browser.mcp.cloudflare.com/sse",
+        "https://builds.mcp.cloudflare.com/mcp",
+        "https://builds.mcp.cloudflare.com/sse",
+        "https://casb.mcp.cloudflare.com/mcp",
+        "https://casb.mcp.cloudflare.com/sse",
+        "https://containers.mcp.cloudflare.com/mcp",
+        "https://containers.mcp.cloudflare.com/sse",
+        "https://dex.mcp.cloudflare.com/mcp",
+        "https://dex.mcp.cloudflare.com/sse",
+        "https://dns-analytics.mcp.cloudflare.com/mcp",
+        "https://dns-analytics.mcp.cloudflare.com/sse",
+        "https://docs.mcp.cloudflare.com/mcp",
+        "https://docs.mcp.cloudflare.com/sse",
+        "https://graphql.mcp.cloudflare.com/mcp",
+        "https://graphql.mcp.cloudflare.com/sse",
+        "https://logs.mcp.cloudflare.com/mcp",
+        "https://logs.mcp.cloudflare.com/sse",
+        "https://observability.mcp.cloudflare.com/mcp",
+        "https://observability.mcp.cloudflare.com/sse",
+        "https://radar.mcp.cloudflare.com/mcp",
+        "https://radar.mcp.cloudflare.com/sse"
+      ],
+      "packages": [],
+      "repository_url": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "website_url": null,
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.cloudflare.mcp%2Fmcp",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-12-16T07:24:37Z"
+    },
+    {
+      "registrar_id": "namecheap",
+      "namespace": "com.namecheap",
+      "server_name": "com.namecheap.mcp/namecheap",
+      "title": "Namecheap",
+      "description": "Check, register and manage Namecheap domains, DNS records, nameservers and contacts.",
+      "latest_version": "1.0.0",
+      "version_count": 1,
+      "first_published": "2026-12-11T17:48:44.985637Z",
+      "latest_published": "2026-12-11T17:48:44.985637Z",
+      "registry_status": "active",
+      "remote_urls": [
+        "https://mcp.namecheap.com/mcp"
+      ],
+      "packages": [],
+      "repository_url": null,
+      "website_url": "https://www.namecheap.com",
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.namecheap.mcp%2Fnamecheap",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-12-16T07:24:37Z"
+    },
+    {
+      "registrar_id": "porkbun",
+      "namespace": "com.porkbun",
+      "server_name": "com.porkbun/mcp",
+      "title": "Porkbun (official)",
+      "description": "Official Porkbun MCP server: domains, DNS, SSL, hosting and Cloudflare via the Porkbun API.",
+      "latest_version": "0.65.24",
+      "version_count": 58,
+      "first_published": "2026-09-25T22:32:51.82276Z",
+      "latest_published": "2026-11-24T18:32:31.346824Z",
+      "registry_status": "active",
+      "remote_urls": [
+        "https://mcp.porkbun.com/mcp"
+      ],
+      "packages": [
+        "npm:@porkbunllc/mcp-server"
+      ],
+      "repository_url": "https://github.com/oborseth/Porkbun-MCP",
+      "website_url": "https://porkbun.com/mcp",
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.porkbun%2Fmcp",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-12-16T07:24:37Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "namespace": "com.dynadot",
+      "server_name": "com.dynadot/mcp",
+      "title": "Dynadot MCP",
+      "description": "Check availability, register and renew domains, and manage your domains and DNS with Dynadot.",
+      "latest_version": "1.0.1",
+      "version_count": 2,
+      "first_published": "2026-12-02T19:28:23.654733Z",
+      "latest_published": "2026-12-04T16:54:23.731145Z",
+      "registry_status": "active",
+      "remote_urls": [
+        "https://mcp.dynadot.com/mcp"
+      ],
+      "packages": [],
+      "repository_url": "https://github.com/dynadotmarketing/dynadot-mcp",
+      "website_url": "https://www.dynadot.com/domain/mcp",
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.dynadot%2Fmcp",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-12-16T07:24:37Z"
+    },
+    {
+      "registrar_id": "spaceship",
+      "namespace": "com.spaceship",
+      "server_name": "com.spaceship.mcp/spaceship",
+      "title": "Spaceship",
+      "description": "Check, register and manage Spaceship domains, DNS and contacts, and buy and sell on the marketplace.",
+      "latest_version": "1.0.0",
+      "version_count": 1,
+      "first_published": "2026-12-11T17:48:47.058274Z",
+      "latest_published": "2026-12-11T17:48:47.058274Z",
+      "registry_status": "active",
+      "remote_urls": [
+        "https://mcp.spaceship.com/mcp"
+      ],
+      "packages": [],
+      "repository_url": null,
+      "website_url": "https://www.spaceship.com",
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.spaceship.mcp%2Fspaceship",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-12-16T07:24:37Z"
+    }
+  ]
+}
