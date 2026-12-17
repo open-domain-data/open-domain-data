@@ -35,6 +35,7 @@ const SCHEMA_BY_DATASET = {
   "tld_whois.json": "tld-whois.schema.json",
   "tld_lookup.json": "tld-lookup.schema.json",
   "registrar_mcp_registry.json": "registrar-mcp-registry.schema.json",
+  "registrar_mcp_tools.json": "registrar-mcp-tools.schema.json",
 };
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });

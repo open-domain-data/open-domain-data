@@ -32,6 +32,8 @@ import {
   TLD_REGISTRY,
   MCP_REGISTRY,
   MCP_REGISTRY_SCHEMA,
+  MCP_TOOLS,
+  MCP_TOOLS_SCHEMA,
   type Dataset,
 } from "./data";
 import { LANDSCAPE_STATS } from "./landscape";
@@ -44,7 +46,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry" | "mcp_tools";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -243,6 +245,19 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: MCP_REGISTRY,
         recordTableHeader: ["registrar_id", "server_name", "latest_version", "version_count", "first_published", "verification_status"],
         rowRenderer: "mcp_registry",
+      };
+    case "registrar-mcp-tools":
+      return {
+        fields: MCP_TOOLS_SCHEMA,
+        schemaSlug: "registrar-mcp-tools.schema.json",
+        jsonHref: "/api/registrar_mcp_tools.json",
+        sources: [
+          ["mcp_tools_list", "tools/list on the server endpoint, without sign-in", "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"],
+          ["mcp_published_tool_list", "Tool list the registrar serves at a public URL", "https://mcp.dynadot.com/mcp/tools"],
+        ],
+        records: MCP_TOOLS,
+        recordTableHeader: ["registrar_id", "tool_name", "read_only_hint", "destructive_hint", "required_parameters", "verification_status"],
+        rowRenderer: "mcp_tools",
       };
     case "rdap-metadata":
       return {

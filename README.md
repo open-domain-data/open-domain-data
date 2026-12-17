@@ -73,9 +73,10 @@ If you find a product violating these rules, please open an issue.
 | `tld_whois`                   | 1,435   | 2026.11 | 2026-11-29   | JSON, CSV | `public_sources`       |
 | `tld_lookup`                  | 1,435   | 2026.12 | 2026-12-08   | JSON, CSV | `independently_tested` |
 | `registrar_mcp_registry`      | 5       | 2026.12 | 2026-12-16   | JSON      | `public_sources`       |
+| `registrar_mcp_tools`         | 171     | 2026.12 | 2026-12-17   | JSON      | `independently_tested` |
 | `registrar_landscape`         | 13      | 2026-Q4 | 2026-12-15   | JSON, CSV | derived                |
 
-18 datasets, 13,608 records in total. Generated from `/data` by
+19 datasets, 13,779 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
@@ -140,6 +141,7 @@ Stable, machine-readable URLs:
 | `/api/tld_lookup.json`                           | Which lookup, RDAP or WHOIS, returned each TLD's registry record |
 | `/api/tld_lookup.csv`                            | Same, as CSV                             |
 | `/api/registrar_mcp_registry.json`               | Registrar MCP servers in the MCP Registry |
+| `/api/registrar_mcp_tools.json`                  | Tools listed by registrar MCP servers without sign-in |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |
 | `/schemas/api-capabilities.schema.json`          | JSON Schema for API capabilities         |
@@ -149,6 +151,7 @@ Stable, machine-readable URLs:
 | `/schemas/security-contacts.schema.json`         | JSON Schema for security contacts        |
 | `/schemas/registrar-landscape.schema.json`       | JSON Schema for landscape statistics     |
 | `/schemas/registrar-mcp-registry.schema.json`    | JSON Schema for MCP Registry entries     |
+| `/schemas/registrar-mcp-tools.schema.json`       | JSON Schema for MCP tool records         |
 | `/llms.txt`                                      | Plain-text index for LLMs                |
 | `/sitemap.xml`                                   | Sitemap for crawlers                     |
 

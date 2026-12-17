@@ -1,0 +1,3405 @@
+{
+  "dataset": "registrar_mcp_tools",
+  "version": "2026.12",
+  "license": "CC-BY-4.0",
+  "last_checked": "2026-12-17T07:12:21Z",
+  "schema": "https://opendomaindata.org/schemas/registrar-mcp-tools.schema.json",
+  "note": "One record per tool that a registrar's MCP server lists to a client that has not signed in. servers_checked lists every server read, including those that keep their tool list behind sign-in. Annotations are the publisher's own hints, recorded as published; a hint the server does not send is null.",
+  "servers_checked": [
+    {
+      "registrar_id": "cloudflare-registrar",
+      "endpoint": "https://mcp.cloudflare.com/mcp",
+      "method": "handshake",
+      "source_url": "https://mcp.cloudflare.com/mcp",
+      "tools_listed": false,
+      "reason": "sign_in_required",
+      "tool_count": null
+    },
+    {
+      "registrar_id": "namecheap",
+      "endpoint": "https://mcp.namecheap.com/mcp",
+      "method": "handshake",
+      "source_url": "https://mcp.namecheap.com/mcp",
+      "tools_listed": false,
+      "reason": "sign_in_required",
+      "tool_count": null
+    },
+    {
+      "registrar_id": "porkbun",
+      "endpoint": "https://mcp.porkbun.com/mcp",
+      "method": "handshake",
+      "source_url": "https://mcp.porkbun.com/mcp",
+      "tools_listed": false,
+      "reason": "sign_in_required",
+      "tool_count": null
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "method": "handshake",
+      "source_url": "https://mcp.godaddy.com",
+      "tools_listed": true,
+      "server_name": "godaddy-mcp",
+      "server_version": "0.1.0",
+      "tool_count": 57
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "method": "published_list",
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "tools_listed": true,
+      "tool_count": 114
+    },
+    {
+      "registrar_id": "spaceship",
+      "endpoint": "https://mcp.spaceship.com/mcp",
+      "method": "handshake",
+      "source_url": "https://mcp.spaceship.com/mcp",
+      "tools_listed": false,
+      "reason": "sign_in_required",
+      "tool_count": null
+    }
+  ],
+  "count": 171,
+  "records": [
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "add_store_collection_products",
+      "title": "Add store collection products",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "list_id",
+        "sku_group_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "add_store_product_media",
+      "title": "Add store product media",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id",
+        "media_objects"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "add_store_product_to_collections",
+      "title": "Add store product to collections",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id",
+        "list_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "add_store_variant_attribute_values",
+      "title": "Add store variant attribute values",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "attribute_value_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "adjust_store_inventory",
+      "title": "Adjust store inventory",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "location_id",
+        "delta"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "archive_store_collection",
+      "title": "Archive store collection",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "list_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "archive_store_product",
+      "title": "Archive store product",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "archive_store_variant",
+      "title": "Archive store variant",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "archive_store_variants",
+      "title": "Archive store variants",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "check_domain_availability",
+      "title": "Check domain availability",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domains"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "check_mailbox_eligibility",
+      "title": "Check mailbox eligibility",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "email"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "commit_store_inventory",
+      "title": "Commit store inventory",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "location_id",
+        "quantity"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_cart",
+      "title": "Create cart",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "cart"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_mailbox",
+      "title": "Create email mailbox",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "email_address"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_collection",
+      "title": "Create store collection",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "label"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_location",
+      "title": "Create store location",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "label",
+        "address"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_product",
+      "title": "Create store product",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "label",
+        "type"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_products",
+      "title": "Create store products",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "products"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_variant",
+      "title": "Create store variant",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id",
+        "label"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_variant_price",
+      "title": "Create store variant price",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "value"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "create_store_variants",
+      "title": "Create store variants",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "variants"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "enable_store_app",
+      "title": "Enable store app",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "application_name"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_cart",
+      "title": "Get cart",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_domain",
+      "title": "Get owned domain",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_mailbox",
+      "title": "Get email mailbox",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "mailbox_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_product",
+      "title": "Get product",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store",
+      "title": "Get store",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_collection",
+      "title": "Get store collection",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "list_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_inventory_count",
+      "title": "Get store inventory count",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "location_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_location",
+      "title": "Get store location",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "location_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_order",
+      "title": "Get store order",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "order_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_product",
+      "title": "Get store product",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "get_store_variant",
+      "title": "Get store variant",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "list_domains",
+      "title": "List owned domains",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "list_mailboxes",
+      "title": "List email mailboxes",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "list_store_app_enablements",
+      "title": "List store app enablements",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "list_store_channels",
+      "title": "List store channels",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "list_stores",
+      "title": "List stores",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "lookup_catalog",
+      "title": "Look up catalog products",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "release_store_inventory",
+      "title": "Release store inventory",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "location_id",
+        "quantity"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "remove_store_collection_products",
+      "title": "Remove store collection products",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "list_id",
+        "sku_group_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "remove_store_product_from_collections",
+      "title": "Remove store product from collections",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id",
+        "list_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "remove_store_product_media",
+      "title": "Remove store product media",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id",
+        "media_object_ids"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_catalog",
+      "title": "Search catalog",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_collections",
+      "title": "Search store collections",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_inventory_counts",
+      "title": "Search store inventory counts",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_locations",
+      "title": "Search store locations",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_orders",
+      "title": "Search store orders",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_products",
+      "title": "Search store products",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "search_store_variants",
+      "title": "Search store variants",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "stock_store_inventory",
+      "title": "Stock store inventory",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id",
+        "location_id",
+        "quantity"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "suggest_domains",
+      "title": "Suggest domain names",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "query"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "update_cart",
+      "title": "Update cart",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": false,
+      "open_world_hint": false,
+      "required_parameters": [
+        "id",
+        "cart"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "update_store_collection",
+      "title": "Update store collection",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "list_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "update_store_product",
+      "title": "Update store product",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_group_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "update_store_variant",
+      "title": "Update store variant",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "godaddy",
+      "endpoint": "https://mcp.godaddy.com",
+      "tool_name": "update_store_variant_price",
+      "title": "Update store variant price",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": true,
+      "open_world_hint": false,
+      "required_parameters": [
+        "store_id",
+        "sku_price_id"
+      ],
+      "source_url": "https://mcp.godaddy.com",
+      "sources": [
+        "mcp_tools_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "accept_push_domain",
+      "title": "Accept Push Domain",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "add_backorder_request",
+      "title": "Add Backorder Request",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "add_external_nameserver",
+      "title": "Add External Nameserver",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "nameserver"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "authorize_transfer_away",
+      "title": "Authorize Transfer Away",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "order_id",
+        "domain_name",
+        "approve"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "bulk_search_domain",
+      "title": "Bulk Search Domain",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "buy_it_now",
+      "title": "Buy It Now",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "cancel_transfer",
+      "title": "Cancel Transfer",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "order_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "check_domain",
+      "title": "Check Domain",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "clear_default_setting",
+      "title": "Clear Default Setting",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "service_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "clear_domain_dnssec",
+      "title": "Clear Domain Dnssec",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "clear_domain_setting",
+      "title": "Clear Domain Setting",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "clear_folder_setting",
+      "title": "Clear Folder Setting",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "service_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_cn_audit",
+      "title": "Create Cn Audit",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "contact_type",
+        "individual_id_type",
+        "individual_url",
+        "individual_license_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_contact",
+      "title": "Create Contact",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "name",
+        "email",
+        "phone_cc",
+        "phone_number",
+        "address1",
+        "city",
+        "zip",
+        "country"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_email_hosting",
+      "title": "Create Email Hosting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "username",
+        "domain_name",
+        "email_name",
+        "password"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_express_pay_link",
+      "title": "Create Express Pay Link",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "price",
+        "domain_name",
+        "currency",
+        "installment_enabled",
+        "link_expiration"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_folder",
+      "title": "Create Folder",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "create_site_builder",
+      "title": "Create Site Builder",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_backorder_request",
+      "title": "Delete Backorder Request",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_contact",
+      "title": "Delete Contact",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "confirm"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_domain",
+      "title": "Delete Domain",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_email_hosting",
+      "title": "Delete Email Hosting",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_express_pay_link",
+      "title": "Delete Express Pay Link",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_folder",
+      "title": "Delete Folder",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "delete_nameserver",
+      "title": "Delete Nameserver",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "nameserver"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "domain_info",
+      "title": "Domain Info",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "fetch",
+      "title": "Fetch",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_account_info",
+      "title": "Get Account Info",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_auction_bids",
+      "title": "Get Auction Bids",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "currency",
+        "page_size",
+        "page"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_auction_details",
+      "title": "Get Auction Details",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "currency"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_closed_auctions",
+      "title": "Get Closed Auctions",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "currency",
+        "start_time",
+        "end_time"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_cn_audit_status",
+      "title": "Get Cn Audit Status",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "is_gtld"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_contact",
+      "title": "Get Contact",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_domain_appraisal",
+      "title": "Get Domain Appraisal",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_domain_dnssec",
+      "title": "Get Domain Dnssec",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_domain_nameservers",
+      "title": "Get Domain Nameservers",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_domain_records",
+      "title": "Get Domain Records",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_domain_transfer_status",
+      "title": "Get Domain Transfer Status",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "transfer_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_expired_closeout_domains",
+      "title": "Get Expired Closeout Domains",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_express_pay_link",
+      "title": "Get Express Pay Link",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_listing_item",
+      "title": "Get Listing Item",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "currency"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_nameserver",
+      "title": "Get Nameserver",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "nameserver"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_open_auctions",
+      "title": "Get Open Auctions",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "currency",
+        "page_size",
+        "page"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_order",
+      "title": "Get Order",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "order_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_pending_pushes",
+      "title": "Get Pending Pushes",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_site_builder",
+      "title": "Get Site Builder",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_tld_price",
+      "title": "Get Tld Price",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "currency"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "get_whois_stats",
+      "title": "Get Whois Stats",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "date_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_aftermarket_listings",
+      "title": "List Aftermarket Listings",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "currency",
+        "page_size",
+        "page"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_backorder_requests",
+      "title": "List Backorder Requests",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "start_time",
+        "end_time"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_contacts",
+      "title": "List Contacts",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_coupons",
+      "title": "List Coupons",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "coupon_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_domains",
+      "title": "List Domains",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_email_hosting",
+      "title": "List Email Hosting",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_express_pay_links",
+      "title": "List Express Pay Links",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_folders",
+      "title": "List Folders",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_nameservers",
+      "title": "List Nameservers",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_orders",
+      "title": "List Orders",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "search_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "list_site_builders",
+      "title": "List Site Builders",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "place_auction_bid",
+      "title": "Place Auction Bid",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "currency"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "post_grace_delete",
+      "title": "Post Grace Delete",
+      "read_only_hint": false,
+      "destructive_hint": true,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "purchase_expired_closeout",
+      "title": "Purchase Expired Closeout",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "register_domain",
+      "title": "Register Domain",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "register_nameserver",
+      "title": "Register Nameserver",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "renew_domain",
+      "title": "Renew Domain",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "duration",
+        "year"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "restore_domain",
+      "title": "Restore Domain",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "search",
+      "title": "Search",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "query"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_account_lock",
+      "title": "Set Account Lock",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "lock"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_contacts",
+      "title": "Set Default Contacts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_domain_forwarding",
+      "title": "Set Default Domain Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_email_forwarding",
+      "title": "Set Default Email Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "email_forward_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_hosts",
+      "title": "Set Default Hosts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "hosting_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_nameservers",
+      "title": "Set Default Nameservers",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "nameserver_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_parking",
+      "title": "Set Default Parking",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_records",
+      "title": "Set Default Records",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "dns_main_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_renew_option",
+      "title": "Set Default Renew Option",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "renew_option"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_default_stealth_forwarding",
+      "title": "Set Default Stealth Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_contacts",
+      "title": "Set Domain Contacts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_dnssec",
+      "title": "Set Domain Dnssec",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "algorithm"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_email_forwarding",
+      "title": "Set Domain Email Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "email_forward_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_folder",
+      "title": "Set Domain Folder",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "folder_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_forwarding",
+      "title": "Set Domain Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "forward_url"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_hosts",
+      "title": "Set Domain Hosts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "hosting_type",
+        "is_model_view"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_lock",
+      "title": "Set Domain Lock",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "lock"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_nameservers",
+      "title": "Set Domain Nameservers",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "nameserver_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_notes",
+      "title": "Set Domain Notes",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "note"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_parking",
+      "title": "Set Domain Parking",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_privacy",
+      "title": "Set Domain Privacy",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "privacy_level",
+        "whois_privacy_option"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_records",
+      "title": "Set Domain Records",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_renew_option",
+      "title": "Set Domain Renew Option",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "renew_option"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_domain_stealth_forwarding",
+      "title": "Set Domain Stealth Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "stealth_url"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_eu_contact_setting",
+      "title": "Set Eu Contact Setting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "contact_extension"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_contacts",
+      "title": "Set Folder Contacts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "registrant_contact_id",
+        "admin_contact_id",
+        "technical_contact_id",
+        "billing_contact_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_domain_forwarding",
+      "title": "Set Folder Domain Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "forward_url"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_email_forwarding",
+      "title": "Set Folder Email Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "email_forward_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_hosts",
+      "title": "Set Folder Hosts",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "hosting_type"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_name",
+      "title": "Set Folder Name",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "new_folder_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_nameservers",
+      "title": "Set Folder Nameservers",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "nameserver_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_parking",
+      "title": "Set Folder Parking",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_records",
+      "title": "Set Folder Records",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "dns_main_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_renew_option",
+      "title": "Set Folder Renew Option",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "renew_option"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_folder_stealth_forwarding",
+      "title": "Set Folder Stealth Forwarding",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "folder_name",
+        "stealth_url"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_for_sale",
+      "title": "Set For Sale",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "for_sale_type",
+        "listing_type",
+        "description"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_it_contact_setting",
+      "title": "Set It Contact Setting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "contact_extension"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_lt_contact_setting",
+      "title": "Set Lt Contact Setting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "contact_extension"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_lv_contact_setting",
+      "title": "Set Lv Contact Setting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id",
+        "contact_extension"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_nameserver_ip",
+      "title": "Set Nameserver Ip",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "nameserver",
+        "ip_list"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "set_other_platform_confirm_action",
+      "title": "Set Other Platform Confirm Action",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "suggestion_search",
+      "title": "Suggestion Search",
+      "read_only_hint": true,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name",
+        "tlds"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "transfer_in_domain",
+      "title": "Transfer In Domain",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "update_contact",
+      "title": "Update Contact",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "contact_id"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "update_transfer_auth_code",
+      "title": "Update Transfer Auth Code",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "order_id",
+        "domain_name",
+        "auth_code"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "upgrade_email_hosting",
+      "title": "Upgrade Email Hosting",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    },
+    {
+      "registrar_id": "dynadot",
+      "endpoint": "https://mcp.dynadot.com/mcp",
+      "tool_name": "upgrade_site_builder",
+      "title": "Upgrade Site Builder",
+      "read_only_hint": false,
+      "destructive_hint": false,
+      "idempotent_hint": null,
+      "open_world_hint": false,
+      "required_parameters": [
+        "domain_name"
+      ],
+      "source_url": "https://mcp.dynadot.com/mcp/tools",
+      "sources": [
+        "mcp_published_tool_list"
+      ],
+      "verification_status": "independently_tested",
+      "last_checked": "2026-12-17T07:12:21Z"
+    }
+  ]
+}

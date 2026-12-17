@@ -1,0 +1,32 @@
+{
+  "$id": "https://opendomaindata.org/schemas/registrar-mcp-tools.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegistrarMcpTool",
+  "description": "A tool that a registrar's MCP server lists to a client that has not signed in, with the behaviour annotations the server publishes for it. Annotations are the publisher's hints, recorded as published.",
+  "version": "2026.12",
+  "type": "object",
+  "required": ["registrar_id", "endpoint", "tool_name", "read_only_hint", "destructive_hint", "idempotent_hint", "open_world_hint", "required_parameters", "source_url", "sources", "verification_status", "last_checked"],
+  "properties": {
+    "registrar_id": { "type": "string", "description": "Foreign key to registrars.id." },
+    "endpoint": { "type": "string", "format": "uri", "description": "The MCP server endpoint the tool belongs to." },
+    "tool_name": { "type": "string", "description": "Tool name as listed by the server." },
+    "title": { "type": ["string", "null"], "description": "Display title as listed by the server." },
+    "read_only_hint": { "type": ["boolean", "null"], "description": "The readOnlyHint annotation as published; null when the server does not send it." },
+    "destructive_hint": { "type": ["boolean", "null"], "description": "The destructiveHint annotation as published; null when the server does not send it." },
+    "idempotent_hint": { "type": ["boolean", "null"], "description": "The idempotentHint annotation as published; null when the server does not send it." },
+    "open_world_hint": { "type": ["boolean", "null"], "description": "The openWorldHint annotation as published; null when the server does not send it." },
+    "required_parameters": { "type": "array", "items": { "type": "string" }, "description": "Parameters the tool's input schema marks as required." },
+    "source_url": { "type": "string", "format": "uri", "description": "Where the tool list was read: the endpoint itself, or the URL of a published list." },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["mcp_tools_list", "mcp_published_tool_list"] }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

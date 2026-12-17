@@ -16,6 +16,7 @@ import tldRdapJson from "../../data/tld_rdap.json";
 import tldWhoisJson from "../../data/tld_whois.json";
 import tldLookupJson from "../../data/tld_lookup.json";
 import mcpRegistryJson from "../../data/registrar_mcp_registry.json";
+import mcpToolsJson from "../../data/registrar_mcp_tools.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -95,6 +96,7 @@ const FILES: Record<string, DataFile> = {
   tld_whois: tldWhoisJson as unknown as DataFile,
   tld_lookup: tldLookupJson as unknown as DataFile,
   registrar_mcp_registry: mcpRegistryJson as unknown as DataFile,
+  registrar_mcp_tools: mcpToolsJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -219,6 +221,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "registrar_mcp_tools",
+    slug: "registrar-mcp-tools",
+    desc: "Tools that registrar MCP servers list to a client that has not signed in, with the read-only and destructive annotations each server publishes.",
+    fallbackStatus: "independently_tested",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -253,6 +262,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-12-17", ds: "registrar_mcp_tools", ver: "2026.12", body: "New dataset. One record per tool that a registrar's MCP server lists to a client that has not signed in: name, title, the behaviour annotations as published (readOnlyHint, destructiveHint, idempotentHint, openWorldHint; null when the server does not send one) and the required parameters. First read: 171 tools from 2 servers, GoDaddy (57, read with tools/list) and Dynadot (114, from the list it publishes at mcp.dynadot.com/mcp/tools). Cloudflare, Namecheap, Porkbun and Spaceship answer with an OAuth sign-in challenge, so their lists are not read; servers_checked records all six. Built by scripts/read-mcp-tools.mjs; npm run verify:mcp-tools names the tools added or removed since the last read. Schema: registrar-mcp-tools.schema.json." },
   { date: "2026-12-16", ds: "registrar_mcp_registry", ver: "2026.12", body: "New dataset. One record per MCP server published in the official MCP Registry under a registrar's own domain in reverse-DNS form (porkbun.com -> com.porkbun); the registry only lets an account that has verified control of a domain publish there. First read: 5 servers, for Cloudflare, Namecheap, Porkbun, Dynadot and Spaceship; GoDaddy and Squarespace Domains have none under their domains. registrars_checked lists every registrar looked up. Built by scripts/read-mcp-registry.mjs; npm run verify:mcp-registry reports when the registry has changed. Schema: registrar-mcp-registry.schema.json." },
   { date: "2026-12-16", ds: "agent_capability_signals", ver: "2026.12", body: "Spaceship mcp_interface is now true: its MCP tools reference (mcp.spaceship.com/mcp) was read on 2026-12-16, the server is in the official MCP Registry as com.spaceship.mcp/spaceship, and verify-mcp.mjs gets an OAuth sign-in challenge from it. registrar_landscape@2026-Q4 is recomputed before release: native MCP interface 6 of 7." },
   { date: "2026-12-15", ds: "agent_capability_signals", ver: "2026.12", body: "Re-read mcp_interface from each registrar's own documentation on 2026-12-15. Porkbun, Dynadot, Namecheap and Cloudflare now publish an official MCP server (Cloudflare's is its general API server, which reaches the Registrar API); GoDaddy's moved to mcp.godaddy.com. Spaceship's MCP pages could not be retrieved, so its June value is withdrawn and the field is omitted (unknown). Cloudflare and Porkbun now document a sandbox, and Porkbun domain-scoped keys (also corrected in registrar_api_capabilities). verify-mcp.mjs probes all five endpoints: GoDaddy completes the handshake, the other four answer with an OAuth sign-in challenge." },
@@ -505,6 +515,22 @@ export const MCP_REGISTRY_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const MCP_TOOLS_SCHEMA = [
+  { f: "registrar_id", t: "string", r: true, d: "Foreign key to registrars.id." },
+  { f: "endpoint", t: "string · uri", r: true, d: "The MCP server endpoint the tool belongs to." },
+  { f: "tool_name", t: "string", r: true, d: "Tool name as listed by the server." },
+  { f: "title", t: "string | null", r: false, d: "Display title as listed by the server." },
+  { f: "read_only_hint", t: "boolean | null", r: true, d: "readOnlyHint as published; null when not sent." },
+  { f: "destructive_hint", t: "boolean | null", r: true, d: "destructiveHint as published; null when not sent." },
+  { f: "idempotent_hint", t: "boolean | null", r: true, d: "idempotentHint as published; null when not sent." },
+  { f: "open_world_hint", t: "boolean | null", r: true, d: "openWorldHint as published; null when not sent." },
+  { f: "required_parameters", t: "array · string", r: true, d: "Parameters the input schema marks as required." },
+  { f: "source_url", t: "string · uri", r: true, d: "The endpoint, or the URL of a published tool list." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance (mcp_tools_list, mcp_published_tool_list)." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+  { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
+];
+
 export const LANDSCAPE_SCHEMA = [
   { f: "id", t: "string", r: true, d: "Stable slug for the stat; last path segment of its canonical URL." },
   { f: "edition", t: "string", r: true, d: "Quarterly edition the stat belongs to (e.g. 2026-Q3)." },
@@ -541,6 +567,7 @@ export const SCHEMAS = [
   { name: "tld-whois", slug: "tld-whois.schema.json", fields: TLD_WHOIS_SCHEMA.length, ver: "2026.11", used: "tld_whois" },
   { name: "tld-lookup", slug: "tld-lookup.schema.json", fields: TLD_LOOKUP_SCHEMA.length, ver: "2026.12", used: "tld_lookup" },
   { name: "registrar-mcp-registry", slug: "registrar-mcp-registry.schema.json", fields: MCP_REGISTRY_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_registry" },
+  { name: "registrar-mcp-tools", slug: "registrar-mcp-tools.schema.json", fields: MCP_TOOLS_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_tools" },
 ];
 
 export type FieldProvenance = {
@@ -1093,6 +1120,24 @@ export type McpRegistryRecord = {
 
 export const IANA_REGISTRAR_ID_RECORDS: IanaRegistrarId[] = ianaRegistrarIdsJson.records as IanaRegistrarId[];
 export const MCP_REGISTRY: McpRegistryRecord[] = mcpRegistryJson.records as McpRegistryRecord[];
+
+export type McpToolRecord = {
+  registrar_id: string;
+  endpoint: string;
+  tool_name: string;
+  title: string | null;
+  read_only_hint: boolean | null;
+  destructive_hint: boolean | null;
+  idempotent_hint: boolean | null;
+  open_world_hint: boolean | null;
+  required_parameters: string[];
+  source_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+  last_checked: string;
+};
+
+export const MCP_TOOLS: McpToolRecord[] = mcpToolsJson.records as McpToolRecord[];
 
 export type TldRegistryRecord = {
   tld: string;

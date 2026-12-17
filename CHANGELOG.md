@@ -5,6 +5,26 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.12 - 2026-12-17
+
+### `registrar_mcp_tools@2026.12` (new dataset)
+- One record per tool that a registrar's MCP server lists to a client that
+  has not signed in: name, title, the behaviour annotations as published
+  (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) and
+  the parameters the input schema marks as required. A hint the server does
+  not send is `null`. Descriptions are not copied.
+- First read: 171 tools from 2 servers. GoDaddy (`mcp.godaddy.com`, 57 tools)
+  answers `tools/list` without sign-in; Dynadot (114 tools) publishes its
+  list at `mcp.dynadot.com/mcp/tools`.
+- Cloudflare, Namecheap, Porkbun and Spaceship answer `initialize` with an
+  OAuth sign-in challenge, so their tool lists are not read. `servers_checked`
+  records all six servers.
+- `scripts/read-mcp-tools.mjs` builds the file; `npm run verify:mcp-tools`
+  exits non-zero and names the tools added or removed when a list has changed.
+- The endpoint list moved to `scripts/mcp-endpoints.mjs`, shared with
+  `verify-mcp.mjs`.
+- Schema: `registrar-mcp-tools.schema.json`.
+
 ## 2026.12 - 2026-12-16
 
 ### `registrar_mcp_registry@2026.12` (new dataset)
