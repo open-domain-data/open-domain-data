@@ -17,6 +17,7 @@ import tldWhoisJson from "../../data/tld_whois.json";
 import tldLookupJson from "../../data/tld_lookup.json";
 import mcpRegistryJson from "../../data/registrar_mcp_registry.json";
 import mcpToolsJson from "../../data/registrar_mcp_tools.json";
+import mcpChangesJson from "../../data/registrar_mcp_changes.json";
 
 export type VerificationStatus =
   | "unknown"
@@ -97,6 +98,7 @@ const FILES: Record<string, DataFile> = {
   tld_lookup: tldLookupJson as unknown as DataFile,
   registrar_mcp_registry: mcpRegistryJson as unknown as DataFile,
   registrar_mcp_tools: mcpToolsJson as unknown as DataFile,
+  registrar_mcp_changes: mcpChangesJson as unknown as DataFile,
   registrar_landscape: landscapeJson as unknown as DataFile,
 };
 
@@ -228,6 +230,13 @@ const DESCRIBED: { name: string; slug: string; desc: string; fallbackStatus: Ver
     license: "CC-BY-4.0",
   },
   {
+    name: "registrar_mcp_changes",
+    slug: "registrar-mcp-changes",
+    desc: "One dated row for each difference between two reads of registrar_mcp_registry or registrar_mcp_tools: a server or tool added or removed, or a version, annotation or required parameter that changed.",
+    fallbackStatus: "public_sources",
+    license: "CC-BY-4.0",
+  },
+  {
     name: "registrar_landscape",
     slug: "registrar-landscape",
     desc: "Quarterly aggregate statistics computed over the tracked registrar set — API, DNS, RDAP, security and agent-readiness capability shares. Derived from the primary datasets; reports facts, not rankings.",
@@ -262,6 +271,7 @@ export const METHODS = [
 ] as const;
 
 export const CHANGELOG = [
+  { date: "2026-12-20", ds: "registrar_mcp_changes", ver: "2026.12", body: "New dataset. One dated row for each difference between two reads of registrar_mcp_registry or registrar_mcp_tools: a server or tool added or removed, or a tracked field that changed (registry: latest version, version count, status, remote URLs, packages; tools: title, the four annotations, required parameters). Each row carries the time of both reads; the change happened between them. read-mcp-registry.mjs and read-mcp-tools.mjs append the rows before rewriting their file. First rows from the 2026-12-20 registry read: Porkbun's com.porkbun/mcp went from 0.65.24 to 0.65.32 and from 58 to 61 published versions since the 2026-12-16 read. The 2026-12-20 tool lists were unchanged from 2026-12-17. registrar_mcp_registry was read again on 2026-12-20." },
   { date: "2026-12-17", ds: "registrar_mcp_tools", ver: "2026.12", body: "New dataset. One record per tool that a registrar's MCP server lists to a client that has not signed in: name, title, the behaviour annotations as published (readOnlyHint, destructiveHint, idempotentHint, openWorldHint; null when the server does not send one) and the required parameters. First read: 171 tools from 2 servers, GoDaddy (57, read with tools/list) and Dynadot (114, from the list it publishes at mcp.dynadot.com/mcp/tools). Cloudflare, Namecheap, Porkbun and Spaceship answer with an OAuth sign-in challenge, so their lists are not read; servers_checked records all six. Built by scripts/read-mcp-tools.mjs; npm run verify:mcp-tools names the tools added or removed since the last read. Schema: registrar-mcp-tools.schema.json." },
   { date: "2026-12-16", ds: "registrar_mcp_registry", ver: "2026.12", body: "New dataset. One record per MCP server published in the official MCP Registry under a registrar's own domain in reverse-DNS form (porkbun.com -> com.porkbun); the registry only lets an account that has verified control of a domain publish there. First read: 5 servers, for Cloudflare, Namecheap, Porkbun, Dynadot and Spaceship; GoDaddy and Squarespace Domains have none under their domains. registrars_checked lists every registrar looked up. Built by scripts/read-mcp-registry.mjs; npm run verify:mcp-registry reports when the registry has changed. Schema: registrar-mcp-registry.schema.json." },
   { date: "2026-12-16", ds: "agent_capability_signals", ver: "2026.12", body: "Spaceship mcp_interface is now true: its MCP tools reference (mcp.spaceship.com/mcp) was read on 2026-12-16, the server is in the official MCP Registry as com.spaceship.mcp/spaceship, and verify-mcp.mjs gets an OAuth sign-in challenge from it. registrar_landscape@2026-Q4 is recomputed before release: native MCP interface 6 of 7." },
@@ -531,6 +541,21 @@ export const MCP_TOOLS_SCHEMA = [
   { f: "last_checked", t: "string · date-time", r: true, d: "ISO 8601 timestamp." },
 ];
 
+export const MCP_CHANGES_SCHEMA = [
+  { f: "date", t: "string · date-time", r: true, d: "When the later read was taken." },
+  { f: "previous_read", t: "string · date-time", r: true, d: "When the earlier read was taken; the change happened between the two." },
+  { f: "dataset", t: "enum", r: true, d: "registrar_mcp_registry | registrar_mcp_tools." },
+  { f: "registrar_id", t: "string", r: true, d: "Foreign key to registrars.id." },
+  { f: "subject", t: "string", r: true, d: "Server name or tool name." },
+  { f: "change", t: "enum", r: true, d: "added | removed | changed." },
+  { f: "field", t: "string | null", r: true, d: "The field that changed; null for added and removed." },
+  { f: "before", t: "any", r: true, d: "Value in the earlier read; null for added and removed." },
+  { f: "after", t: "any", r: true, d: "Value in the later read; null for added and removed." },
+  { f: "source_url", t: "string · uri", r: true, d: "Where the later read was taken." },
+  { f: "sources", t: "array · enum", r: true, d: "Provenance of the later read." },
+  { f: "verification_status", t: "enum", r: true, d: "See verification statuses." },
+];
+
 export const LANDSCAPE_SCHEMA = [
   { f: "id", t: "string", r: true, d: "Stable slug for the stat; last path segment of its canonical URL." },
   { f: "edition", t: "string", r: true, d: "Quarterly edition the stat belongs to (e.g. 2026-Q3)." },
@@ -568,6 +593,7 @@ export const SCHEMAS = [
   { name: "tld-lookup", slug: "tld-lookup.schema.json", fields: TLD_LOOKUP_SCHEMA.length, ver: "2026.12", used: "tld_lookup" },
   { name: "registrar-mcp-registry", slug: "registrar-mcp-registry.schema.json", fields: MCP_REGISTRY_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_registry" },
   { name: "registrar-mcp-tools", slug: "registrar-mcp-tools.schema.json", fields: MCP_TOOLS_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_tools" },
+  { name: "registrar-mcp-changes", slug: "registrar-mcp-changes.schema.json", fields: MCP_CHANGES_SCHEMA.length, ver: "2026.12", used: "registrar_mcp_changes" },
 ];
 
 export type FieldProvenance = {
@@ -1138,6 +1164,23 @@ export type McpToolRecord = {
 };
 
 export const MCP_TOOLS: McpToolRecord[] = mcpToolsJson.records as McpToolRecord[];
+
+export type McpChangeRecord = {
+  date: string;
+  previous_read: string;
+  dataset: "registrar_mcp_registry" | "registrar_mcp_tools";
+  registrar_id: string;
+  subject: string;
+  change: "added" | "removed" | "changed";
+  field: string | null;
+  before: unknown;
+  after: unknown;
+  source_url: string;
+  sources: string[];
+  verification_status: VerificationStatus;
+};
+
+export const MCP_CHANGES: McpChangeRecord[] = mcpChangesJson.records as McpChangeRecord[];
 
 export type TldRegistryRecord = {
   tld: string;

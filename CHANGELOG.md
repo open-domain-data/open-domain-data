@@ -5,6 +5,29 @@ Newest first. The format follows [Keep a Changelog](https://keepachangelog.com)
 and the project uses [Semantic Versioning](https://semver.org/) for schemas and
 calendar versioning (`YYYY.MM`) for datasets.
 
+## 2026.12 - 2026-12-20
+
+### `registrar_mcp_changes@2026.12` (new dataset)
+- One dated row for each difference between two reads of
+  `registrar_mcp_registry` or `registrar_mcp_tools`: a server or tool added
+  or removed, or a tracked field that changed. Registry fields: latest
+  version, version count, status, remote URLs, packages. Tool fields: title,
+  the four annotations, required parameters.
+- Each row carries the time of both reads (`previous_read`, `date`); the
+  change happened between them. Rows say what was read, never why.
+- `scripts/mcp-change-log.mjs`; `read-mcp-registry.mjs` and
+  `read-mcp-tools.mjs` append rows before they rewrite their file.
+- First rows, from the 2026-12-20 registry read against the 2026-12-16 one:
+  `com.porkbun/mcp` latest version 0.65.24 to 0.65.32, published versions 58
+  to 61. Kept from 2026-12-20; earlier reads were not compared.
+
+### `registrar_mcp_registry@2026.12`
+- Read again on 2026-12-20. Only Porkbun's record changed (above).
+
+### `registrar_mcp_tools@2026.12`
+- `npm run verify:mcp-tools` on 2026-12-20: unchanged since the 2026-12-17
+  read (GoDaddy 57 tools, Dynadot 114).
+
 ## 2026.12 - 2026-12-17
 
 ### `registrar_mcp_tools@2026.12` (new dataset)

@@ -34,6 +34,8 @@ import {
   MCP_REGISTRY_SCHEMA,
   MCP_TOOLS,
   MCP_TOOLS_SCHEMA,
+  MCP_CHANGES,
+  MCP_CHANGES_SCHEMA,
   type Dataset,
 } from "./data";
 import { LANDSCAPE_STATS } from "./landscape";
@@ -46,7 +48,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry" | "mcp_tools";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry" | "mcp_tools" | "mcp_changes";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -258,6 +260,23 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         records: MCP_TOOLS,
         recordTableHeader: ["registrar_id", "tool_name", "read_only_hint", "destructive_hint", "required_parameters", "verification_status"],
         rowRenderer: "mcp_tools",
+      };
+    case "registrar-mcp-changes":
+      return {
+        fields: MCP_CHANGES_SCHEMA,
+        schemaSlug: "registrar-mcp-changes.schema.json",
+        jsonHref: "/api/registrar_mcp_changes.json",
+        sources: [
+          ["mcp_registry", "Official MCP Registry API, compared read to read", "https://registry.modelcontextprotocol.io/v0/servers"],
+          ["mcp_tools_list", "tools/list on the server endpoint, compared read to read", "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"],
+        ],
+        records: MCP_CHANGES.map((r) => ({
+          ...r,
+          before: r.before === null ? null : JSON.stringify(r.before),
+          after: r.after === null ? null : JSON.stringify(r.after),
+        })),
+        recordTableHeader: ["date", "registrar_id", "subject", "field", "before", "after"],
+        rowRenderer: "mcp_changes",
       };
     case "rdap-metadata":
       return {

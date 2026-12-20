@@ -15,6 +15,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recordChanges } from "./mcp-change-log.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)) + "/..";
 const OUT = join(root, "data/registrar_mcp_registry.json");
@@ -110,7 +111,12 @@ if (check) {
   }
   console.log(`registrar_mcp_registry: unchanged since ${prev.last_checked}.`);
 } else {
+  const prev = JSON.parse(await readFile(OUT, "utf8"));
+  const changes = await recordChanges("registrar_mcp_registry", prev, file);
   await writeFile(OUT, JSON.stringify(file, null, 2) + "\n");
+  for (const c of changes) {
+    console.log(`change   ${c.registrar_id} ${c.subject} ${c.change}${c.field ? ` ${c.field}: ${JSON.stringify(c.before)} -> ${JSON.stringify(c.after)}` : ""}`);
+  }
   for (const c of checked) console.log(`${c.registrar_id.padEnd(22)} ${c.namespace.padEnd(16)} ${c.server_count} server(s)`);
   console.log(`wrote ${records.length} record(s) to data/registrar_mcp_registry.json`);
 }

@@ -24,6 +24,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { recordChanges } from "./mcp-change-log.mjs";
 import { MCP_ENDPOINTS } from "./mcp-endpoints.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url)) + "/..";
@@ -198,7 +199,12 @@ if (check) {
   }
   console.log(`registrar_mcp_tools: unchanged since ${prev.last_checked}.`);
 } else {
+  const prev = JSON.parse(await readFile(OUT, "utf8"));
+  const changes = await recordChanges("registrar_mcp_tools", prev, file);
   await writeFile(OUT, JSON.stringify(file, null, 2) + "\n");
+  for (const c of changes) {
+    console.log(`change   ${c.registrar_id} ${c.subject} ${c.change}${c.field ? ` ${c.field}: ${JSON.stringify(c.before)} -> ${JSON.stringify(c.after)}` : ""}`);
+  }
   for (const s of servers) {
     console.log(`${s.registrar_id.padEnd(22)} ${s.method.padEnd(15)} ${s.tools_listed ? `${s.tool_count} tool(s)` : s.reason}`);
   }

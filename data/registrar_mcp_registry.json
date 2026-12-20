@@ -2,7 +2,7 @@
   "dataset": "registrar_mcp_registry",
   "version": "2026.12",
   "license": "CC-BY-4.0",
-  "last_checked": "2026-12-16T07:24:37Z",
+  "last_checked": "2026-12-20T07:22:41Z",
   "schema": "https://opendomaindata.org/schemas/registrar-mcp-registry.schema.json",
   "source": "https://registry.modelcontextprotocol.io/v0/servers",
   "note": "One record per MCP server published in the official MCP Registry under a registrar's own domain (reverse-DNS namespace). registrars_checked lists every registrar looked up, including those with no server, so an absence is recorded rather than implied.",
@@ -96,7 +96,7 @@
         "mcp_registry"
       ],
       "verification_status": "public_sources",
-      "last_checked": "2026-12-16T07:24:37Z"
+      "last_checked": "2026-12-20T07:22:41Z"
     },
     {
       "registrar_id": "namecheap",
@@ -120,7 +120,7 @@
         "mcp_registry"
       ],
       "verification_status": "public_sources",
-      "last_checked": "2026-12-16T07:24:37Z"
+      "last_checked": "2026-12-20T07:22:41Z"
     },
     {
       "registrar_id": "porkbun",
@@ -128,10 +128,10 @@
       "server_name": "com.porkbun/mcp",
       "title": "Porkbun (official)",
       "description": "Official Porkbun MCP server: domains, DNS, SSL, hosting and Cloudflare via the Porkbun API.",
-      "latest_version": "0.65.24",
-      "version_count": 58,
+      "latest_version": "0.65.32",
+      "version_count": 61,
       "first_published": "2026-09-25T22:32:51.82276Z",
-      "latest_published": "2026-11-24T18:32:31.346824Z",
+      "latest_published": "2026-12-19T00:57:14.767158Z",
       "registry_status": "active",
       "remote_urls": [
         "https://mcp.porkbun.com/mcp"
@@ -146,7 +146,7 @@
         "mcp_registry"
       ],
       "verification_status": "public_sources",
-      "last_checked": "2026-12-16T07:24:37Z"
+      "last_checked": "2026-12-20T07:22:41Z"
     },
     {
       "registrar_id": "dynadot",
@@ -170,7 +170,7 @@
         "mcp_registry"
       ],
       "verification_status": "public_sources",
-      "last_checked": "2026-12-16T07:24:37Z"
+      "last_checked": "2026-12-20T07:22:41Z"
     },
     {
       "registrar_id": "spaceship",
@@ -194,7 +194,7 @@
         "mcp_registry"
       ],
       "verification_status": "public_sources",
-      "last_checked": "2026-12-16T07:24:37Z"
+      "last_checked": "2026-12-20T07:22:41Z"
     }
   ]
 }

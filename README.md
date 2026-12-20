@@ -72,11 +72,12 @@ If you find a product violating these rules, please open an issue.
 | `tld_rdap`                    | 1,205   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
 | `tld_whois`                   | 1,435   | 2026.11 | 2026-11-29   | JSON, CSV | `public_sources`       |
 | `tld_lookup`                  | 1,435   | 2026.12 | 2026-12-08   | JSON, CSV | `independently_tested` |
-| `registrar_mcp_registry`      | 5       | 2026.12 | 2026-12-16   | JSON      | `public_sources`       |
+| `registrar_mcp_registry`      | 5       | 2026.12 | 2026-12-20   | JSON      | `public_sources`       |
 | `registrar_mcp_tools`         | 171     | 2026.12 | 2026-12-17   | JSON      | `independently_tested` |
+| `registrar_mcp_changes`       | 2       | 2026.12 | 2026-12-20   | JSON      | `public_sources`       |
 | `registrar_landscape`         | 13      | 2026-Q4 | 2026-12-15   | JSON, CSV | derived                |
 
-19 datasets, 13,779 records in total. Generated from `/data` by
+20 datasets, 13,781 records in total. Generated from `/data` by
 `npm run build:catalog`; CI fails if this table drifts from the files.
 <!-- catalog:end -->
 
