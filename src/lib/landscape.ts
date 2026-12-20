@@ -1,4 +1,5 @@
 import landscapeJson from "../../data/registrar_landscape.json";
+import landscapeQ3Json from "../../data/archive/registrar_landscape-2026-Q3.json";
 
 export type LandscapeStat = {
   id: string;
@@ -34,8 +35,14 @@ export const LANDSCAPE = landscapeJson as unknown as LandscapeEdition;
 export const LANDSCAPE_STATS = LANDSCAPE.records;
 export const HEADLINE_STATS = LANDSCAPE_STATS.filter((s) => s.headline);
 
-/** All editions, newest first. One for now; kept as a list so quarterly additions slot in. */
-export const LANDSCAPE_EDITIONS: LandscapeEdition[] = [LANDSCAPE];
+/**
+ * Earlier editions are kept as they were published, so a URL that cites a stat
+ * in one keeps answering with the figure it cited.
+ */
+const ARCHIVED_EDITIONS: LandscapeEdition[] = [landscapeQ3Json as unknown as LandscapeEdition];
+
+/** All editions, newest first. */
+export const LANDSCAPE_EDITIONS: LandscapeEdition[] = [LANDSCAPE, ...ARCHIVED_EDITIONS];
 
 export function editionBySlug(slug: string): LandscapeEdition | undefined {
   return LANDSCAPE_EDITIONS.find((e) => e.edition.toLowerCase() === slug.toLowerCase());

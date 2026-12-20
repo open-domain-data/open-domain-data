@@ -1,0 +1,58 @@
+{
+  "$id": "https://opendomaindata.org/schemas/tld-lookup.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TldLookup",
+  "description": "For one delegated top-level domain, whether a lookup of nic.<tld> returned the registry's record by RDAP, by WHOIS, by both or by neither, queried from one network on the date in upstream.queried. The registry's services only; a registrar's are not covered.",
+  "version": "2026.12",
+  "type": "object",
+  "required": ["tld", "unicode_tld", "rdap_base_url", "rdap", "rdap_http_status", "whois_server", "whois_server_listed", "whois", "record_returned_by", "verification_status", "last_checked"],
+  "properties": {
+    "tld": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      "description": "TLD label without the leading dot (A-label for an IDN TLD), as the delegated list spells it."
+    },
+    "unicode_tld": {
+      "type": ["string", "null"],
+      "description": "Unicode form of the label when it is an IDN; null otherwise."
+    },
+    "rdap_base_url": {
+      "type": ["string", "null"],
+      "format": "uri",
+      "description": "The first base URL IANA's RDAP bootstrap file lists for the TLD, or null where it lists none."
+    },
+    "rdap": {
+      "type": ["string", "null"],
+      "enum": ["answered", "rate_limited", "http_other", "timeout", "unresolved", "tls_error", "error", null],
+      "description": "Outcome of a GET for domain/nic.<tld> under rdap_base_url. answered: the body was an RDAP object (RFC 9083: rdapConformance, objectClassName or errorCode), whatever the HTTP status. rate_limited: a 403 or 429 without one. http_other: any other HTTP reply. The rest: no HTTP reply. null when no service is listed."
+    },
+    "rdap_http_status": {
+      "type": ["integer", "null"],
+      "description": "HTTP status of the RDAP reply; null when there was no reply or no service."
+    },
+    "whois_server": {
+      "type": "string",
+      "description": "The host asked on TCP port 43: the WHOIS server IANA's record names, or whois.nic.<tld> where it names none."
+    },
+    "whois_server_listed": {
+      "type": "boolean",
+      "description": "True when IANA's record names whois_server; false when whois.nic.<tld> was asked instead."
+    },
+    "whois": {
+      "type": "string",
+      "enum": ["record", "text", "rate_limited", "no_text", "refused", "timeout", "unresolved", "error"],
+      "description": "Outcome of a WHOIS query (RFC 3912) for nic.<tld>. record: the reply had the line Domain Name: nic.<tld>. text: other text, such as a TLD-not-supported or no-match notice. rate_limited: the text said a query limit was exceeded. The rest: no text came back."
+    },
+    "record_returned_by": {
+      "type": "string",
+      "enum": ["both", "rdap_only", "whois_only", "neither", "undetermined"],
+      "description": "Which protocol returned the record. undetermined: a protocol that did not return it answered with a query limit, so whether it serves the record is not known."
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

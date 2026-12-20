@@ -1,0 +1,58 @@
+{
+  "$id": "https://opendomaindata.org/schemas/tld-dnssec.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TldDnssec",
+  "description": "DNSSEC delegation state of a single top-level domain, as held in the DNS root zone.",
+  "version": "2026.11",
+  "type": "object",
+  "required": ["tld", "signed", "ds_records", "algorithms", "digest_types", "sources", "verification_status", "last_checked"],
+  "properties": {
+    "tld": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      "description": "TLD label without the leading dot (A-label for IDN TLDs)."
+    },
+    "signed": {
+      "type": "boolean",
+      "description": "The root zone holds at least one DS record for the TLD."
+    },
+    "ds_records": {
+      "type": "array",
+      "description": "DS records for the TLD exactly as the root zone holds them; empty when there are none.",
+      "items": {
+        "type": "object",
+        "required": ["key_tag", "algorithm", "algorithm_mnemonic", "digest_type", "digest_type_name", "digest"],
+        "properties": {
+          "key_tag": { "type": "integer", "minimum": 0, "maximum": 65535 },
+          "algorithm": { "type": "integer", "minimum": 0, "maximum": 255, "description": "DNSSEC algorithm number." },
+          "algorithm_mnemonic": { "type": "string", "description": "Mnemonic IANA lists for the algorithm number." },
+          "digest_type": { "type": "integer", "minimum": 0, "maximum": 255, "description": "DS digest type number." },
+          "digest_type_name": { "type": "string", "description": "Name IANA lists for the digest type number." },
+          "digest": { "type": "string", "pattern": "^[0-9A-F]+$", "description": "Digest in upper-case hexadecimal." }
+        },
+        "additionalProperties": false
+      }
+    },
+    "algorithms": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "description": "Distinct algorithm numbers across the TLD's DS records, ascending."
+    },
+    "digest_types": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "description": "Distinct digest type numbers across the TLD's DS records, ascending."
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["iana", "rdap", "registrar_docs", "submission", "cross_site_feed"] }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

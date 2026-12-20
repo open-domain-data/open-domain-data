@@ -1,0 +1,56 @@
+{
+  "$id": "https://opendomaindata.org/schemas/tld-nameservers.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TldNameservers",
+  "description": "Name servers a top-level domain is delegated to in the DNS root zone, with the addresses the root zone holds for each.",
+  "version": "2026.11",
+  "type": "object",
+  "required": [
+    "tld",
+    "nameserver_count",
+    "nameservers_with_ipv4",
+    "nameservers_with_ipv6",
+    "in_zone_nameservers",
+    "nameservers",
+    "sources",
+    "verification_status",
+    "last_checked"
+  ],
+  "properties": {
+    "tld": {
+      "type": "string",
+      "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?$",
+      "description": "TLD label without the leading dot (A-label for IDN TLDs)."
+    },
+    "nameserver_count": { "type": "integer", "minimum": 1, "description": "Number of NS records for the TLD in the root zone." },
+    "nameservers_with_ipv4": { "type": "integer", "minimum": 0, "description": "Name servers with at least one A record in the root zone." },
+    "nameservers_with_ipv6": { "type": "integer", "minimum": 0, "description": "Name servers with at least one AAAA record in the root zone." },
+    "in_zone_nameservers": { "type": "integer", "minimum": 0, "description": "Name servers whose host name is under the TLD itself." },
+    "nameservers": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Name servers in host name order, each with the addresses the root zone holds for it.",
+      "items": {
+        "type": "object",
+        "required": ["host", "ipv4", "ipv6"],
+        "properties": {
+          "host": { "type": "string", "description": "Name server host name, lower case, without the trailing dot." },
+          "ipv4": { "type": "array", "items": { "type": "string", "format": "ipv4" } },
+          "ipv6": { "type": "array", "items": { "type": "string", "format": "ipv6" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["iana", "rdap", "registrar_docs", "submission", "cross_site_feed"] }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

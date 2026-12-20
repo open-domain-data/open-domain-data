@@ -14,7 +14,14 @@ import {
   AGENT_SIGNALS_SCHEMA,
   LANDSCAPE_SCHEMA,
   OWNERSHIP_SCHEMA,
+  IANA_REGISTRAR_IDS_SCHEMA,
+  CCTLD_ELIGIBILITY_SCHEMA,
   TLD_REGISTRY_SCHEMA,
+  TLD_DNSSEC_SCHEMA,
+  TLD_NAMESERVERS_SCHEMA,
+  TLD_RDAP_SCHEMA,
+  TLD_WHOIS_SCHEMA,
+  TLD_LOOKUP_SCHEMA,
 } from "@/lib/data";
 import { DocShell, PageHead, H2A, FieldTable } from "@/components/DocShell";
 import { CodeBlock } from "@/components/CodeBlock";
@@ -31,7 +38,14 @@ const FIELDS_BY_SLUG: Record<string, { f: string; t: string; r: boolean; d: stri
   "agent-capability-signals.schema.json": AGENT_SIGNALS_SCHEMA,
   "registrar-landscape.schema.json": LANDSCAPE_SCHEMA,
   "registrar-ownership.schema.json": OWNERSHIP_SCHEMA,
+  "iana-registrar-ids.schema.json": IANA_REGISTRAR_IDS_SCHEMA,
+  "cctld-eligibility.schema.json": CCTLD_ELIGIBILITY_SCHEMA,
   "tld-registry.schema.json": TLD_REGISTRY_SCHEMA,
+  "tld-dnssec.schema.json": TLD_DNSSEC_SCHEMA,
+  "tld-nameservers.schema.json": TLD_NAMESERVERS_SCHEMA,
+  "tld-rdap.schema.json": TLD_RDAP_SCHEMA,
+  "tld-whois.schema.json": TLD_WHOIS_SCHEMA,
+  "tld-lookup.schema.json": TLD_LOOKUP_SCHEMA,
 };
 
 export function generateStaticParams() {

@@ -121,8 +121,10 @@ export default function MethodologyPage() {
 
       <H2A id="cadence">Update cadence</H2A>
       <p className="od-body" style={{ maxWidth: 640 }}>
-        Independent checks run daily. Datasets are cut into versioned releases tagged <InlineCode>YYYY.MM</InlineCode>.
-        Every release is immutable and downloadable; the latest release is served at the unversioned path.
+        Scheduled checks run weekly in CI: an MCP liveness probe and a provenance-freshness check every Monday, and the
+        cross-site import every Wednesday. Every pull request runs schema validation. Datasets carry a calendar version
+        (<InlineCode>YYYY.MM</InlineCode>); the site serves the current version at the unversioned path, and every
+        earlier version is preserved in the repository history.
       </p>
 
       <H2A id="conflicts">Conflicts</H2A>

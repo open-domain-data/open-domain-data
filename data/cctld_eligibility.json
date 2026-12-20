@@ -1,0 +1,572 @@
+{
+  "dataset": "cctld_eligibility",
+  "version": "2026.11",
+  "license": "CC-BY-4.0",
+  "last_checked": "2026-11-24T00:00:00Z",
+  "schema": "https://opendomaindata.org/schemas/cctld-eligibility.schema.json",
+  "coverage": "33 namespaces under 26 country-code TLDs in 25 countries, each read on the registry's own rule page or policy document. Not a complete list of country-code TLDs or of the second levels under them.",
+  "count": 33,
+  "records": [
+    {
+      "id": "ae",
+      "namespace": "ae",
+      "unicode_namespace": null,
+      "tld": "ae",
+      "country_code": "AE",
+      "presence_rule": "none_stated",
+      "rule_summary": "Second-level .ae is an unrestricted zone: any applicant, no documents. co.ae, net.ae and org.ae are restricted zones that require UAE documents.",
+      "registry_sells_direct": null,
+      "policy_version": "AEDA-POL-007 version 1.1",
+      "source_url": "https://tdra.gov.ae/-/media/aeda/Policies/ae-policies/English/Domain_Name_Policy-EN.ashx",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "at",
+      "namespace": "at",
+      "unicode_namespace": null,
+      "tld": "at",
+      "country_code": "AT",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to natural persons of full age and to legal persons, with no Austrian presence condition. A postal address is required; a PO box is not accepted.",
+      "registry_sells_direct": true,
+      "policy_version": "nic.at registration guidelines, version 7.0, 1 October 2026",
+      "source_url": "https://www.nic.at/media/files/nic.at-RegGL-2026_V7.0.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "be",
+      "namespace": "be",
+      "unicode_namespace": null,
+      "tld": "be",
+      "country_code": "BE",
+      "presence_rule": "none_stated",
+      "rule_summary": "The registry's terms state no nationality or residence condition.",
+      "registry_sells_direct": false,
+      "policy_version": "DNS Belgium terms and conditions, version 6.3, applicable 16 September 2025",
+      "source_url": "https://assets.dnsbelgium.be/attachment/DNS%20Belgium-Terms%20and%20conditions%206.3_1.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "com-br",
+      "namespace": "com.br",
+      "unicode_namespace": null,
+      "tld": "br",
+      "country_code": "BR",
+      "presence_rule": "local_identifier",
+      "rule_summary": "Open to individuals with a CPF and companies with a CNPJ that are legally represented or established in Brazil.",
+      "registry_sells_direct": true,
+      "policy_version": null,
+      "source_url": "https://registro.br/dominio/regras/",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ch",
+      "namespace": "ch",
+      "unicode_namespace": null,
+      "tld": "ch",
+      "country_code": "CH",
+      "presence_rule": "on_request",
+      "rule_summary": "No Swiss presence or address is needed to register. If a Swiss authority asks, a holder without a Swiss correspondence address names one within 30 days.",
+      "registry_sells_direct": null,
+      "policy_version": "SWITCH General Terms and Conditions, version 11, 1 January 2021",
+      "source_url": "https://www.nic.ch/export/shared/.content/files/SWITCH_AGB_en.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "cz",
+      "namespace": "cz",
+      "unicode_namespace": null,
+      "tld": "cz",
+      "country_code": "CZ",
+      "presence_rule": "none_stated",
+      "rule_summary": "The registry's rules state no holder residency condition.",
+      "registry_sells_direct": false,
+      "policy_version": "Rules of domain name registration under .cz, effective 1 May 2024",
+      "source_url": "https://www.nic.cz/files/documents/20240501_Pravidla_registrace_CZ_-_EN.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "de",
+      "namespace": "de",
+      "unicode_namespace": null,
+      "tld": "de",
+      "country_code": "DE",
+      "presence_rule": "on_request",
+      "rule_summary": "No nationality or residence condition. A holder not domiciled in Germany names an authorised representative in Germany within two weeks if DENIC asks for one.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.denic.de/en/domain-terms-and-conditions",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "es",
+      "namespace": "es",
+      "unicode_namespace": null,
+      "tld": "es",
+      "country_code": "ES",
+      "presence_rule": "local_connection",
+      "rule_summary": "Assigned without a prior check. The rules ask that a holder have interests in or links with Spain, presumed when the holder is established in Spain, targets the Spanish market or offers content linked to Spain.",
+      "registry_sells_direct": true,
+      "policy_version": "Instruction of the Director General of Red.es of 2 January 2010",
+      "source_url": "https://www.dominios.es/es/sobre-dominios/normativa/instruccion-director-general-red",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "fr",
+      "namespace": "fr",
+      "unicode_namespace": null,
+      "tld": "fr",
+      "country_code": "FR",
+      "presence_rule": "regional",
+      "rule_summary": "The holder must live in, or have its registered office or main establishment in, a European Union member state, Iceland, Liechtenstein, Norway or Switzerland. The administrative contact must meet the same rule.",
+      "registry_sells_direct": null,
+      "policy_version": "Afnic naming policy of 6 July 2026",
+      "source_url": "https://www.afnic.fr/wp-media/uploads/2026/07/afnic-naming-policy-2026-07-06.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "id",
+      "namespace": "id",
+      "unicode_namespace": null,
+      "tld": "id",
+      "country_code": "ID",
+      "presence_rule": "none_stated",
+      "rule_summary": "Direct .id is open to Indonesian citizens, foreign nationals and legal entities. Some second levels require Indonesian documents; .co.id requires a business identification number (NIB).",
+      "registry_sells_direct": null,
+      "policy_version": "PANDI domain name registration policy, version 9.0, in force 30 September 2024",
+      "source_url": "https://pandi.id/public/files/2024/10/kebijakan-pendaftaran-nama-domain-versi-9-0-bilingual-new-1729151599.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ie",
+      "namespace": "ie",
+      "unicode_namespace": null,
+      "tld": "ie",
+      "country_code": "IE",
+      "presence_rule": "local_connection",
+      "rule_summary": "A connection to the island of Ireland and proof of identity are required.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.weare.ie/document-requirements/",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "ac-il",
+      "namespace": "ac.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "restricted_class",
+      "rule_summary": "Not open to the general public: serves registered academic institutions.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "co-il",
+      "namespace": "co.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to the general public, through an ISOC-IL accredited registrar.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "k12-il",
+      "namespace": "k12.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "restricted_class",
+      "rule_summary": "Not open to the general public: serves public schools. Names are registered directly by ISOC-IL.",
+      "registry_sells_direct": true,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "muni-il",
+      "namespace": "muni.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "restricted_class",
+      "rule_summary": "Not open to the general public: serves municipalities.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "net-il",
+      "namespace": "net.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "restricted_class",
+      "rule_summary": "Not open to the general public: serves accredited Internet service providers.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "org-il",
+      "namespace": "org.il",
+      "unicode_namespace": null,
+      "tld": "il",
+      "country_code": "IL",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to the general public, through an ISOC-IL accredited registrar.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/manage-register-domain/registering-a-new-domain",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "xn--4dbrk0ce",
+      "namespace": "xn--4dbrk0ce",
+      "unicode_namespace": "ישראל",
+      "tld": "xn--4dbrk0ce",
+      "country_code": "IL",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to the public since 22 November 2022. A name is made of Hebrew letters, digits and hyphens and includes at least one Hebrew letter.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://en.isoc.org.il/il-cctld/idn-domains-faq",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "co-in",
+      "namespace": "co.in",
+      "unicode_namespace": null,
+      "tld": "in",
+      "country_code": "IN",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to registrants worldwide; the registry states no nexus or other qualification.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.registry.in/policies",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "in",
+      "namespace": "in",
+      "unicode_namespace": null,
+      "tld": "in",
+      "country_code": "IN",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to registrants worldwide; the registry states no nexus or other qualification.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.registry.in/policies",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "it",
+      "namespace": "it",
+      "unicode_namespace": null,
+      "tld": "it",
+      "country_code": "IT",
+      "presence_rule": "regional",
+      "rule_summary": "Open to adults with citizenship, residence or a registered office in the European Economic Area, Vatican City, San Marino, Switzerland or the United Kingdom.",
+      "registry_sells_direct": false,
+      "policy_version": null,
+      "source_url": "https://www.nic.it/en/find-your-it/faq",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "jp",
+      "namespace": "jp",
+      "unicode_namespace": null,
+      "tld": "jp",
+      "country_code": "JP",
+      "presence_rule": "local_address",
+      "rule_summary": "Open to organisations, individuals and groups with an address in Japan.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://jprs.jp/about/jp-dom/spec/",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "kr",
+      "namespace": "kr",
+      "unicode_namespace": null,
+      "tld": "kr",
+      "country_code": "KR",
+      "presence_rule": "local_address",
+      "rule_summary": "The applicant and the registrant must have an address in Korea, for .kr and for every second level under it.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://krnic.or.kr/jsp/resources/domainInfo/krDomainInfo.jsp",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "com-mx",
+      "namespace": "com.mx",
+      "unicode_namespace": null,
+      "tld": "mx",
+      "country_code": "MX",
+      "presence_rule": "none_stated",
+      "rule_summary": "The registry's general policies state no nationality or residence condition for .com.mx or .mx. Some classifications carry additional requirements under Annex A of the policies.",
+      "registry_sells_direct": false,
+      "policy_version": null,
+      "source_url": "https://www.dominios.mx/?p=475",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "nl",
+      "namespace": "nl",
+      "unicode_namespace": null,
+      "tld": "nl",
+      "country_code": "NL",
+      "presence_rule": "none_stated",
+      "rule_summary": "No nationality or residence condition. A registrant whose address is outside the Netherlands automatically uses SIDN's address as its domicile address.",
+      "registry_sells_direct": null,
+      "policy_version": "Domicile address, version 1 January 2023",
+      "source_url": "https://www.sidn.nl/en/nl-domain-name/domicile-address",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "co-nz",
+      "namespace": "co.nz",
+      "unicode_namespace": null,
+      "tld": "nz",
+      "country_code": "NZ",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to any individual aged 18 or over and any lawfully constituted entity, with no New Zealand presence condition.",
+      "registry_sells_direct": null,
+      "policy_version": ".nz Rules, version 3.2, 17 March 2026",
+      "source_url": "https://internetnz.nz/assets/Archives/nz-Rules/Version-3.2-of-.nz-Rules-17-March-2026.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "pl",
+      "namespace": "pl",
+      "unicode_namespace": null,
+      "tld": "pl",
+      "country_code": "PL",
+      "presence_rule": "none_stated",
+      "rule_summary": "The registry's regulations state no nationality or residence condition.",
+      "registry_sells_direct": false,
+      "policy_version": "NASK regulations in force from 1 December 2015",
+      "source_url": "https://dns.pl/en/pl_domain_name_regulations",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "pt",
+      "namespace": "pt",
+      "unicode_namespace": null,
+      "tld": "pt",
+      "country_code": "PT",
+      "presence_rule": "none_stated",
+      "rule_summary": "Open to any natural or legal person.",
+      "registry_sells_direct": true,
+      "policy_version": ".PT registration rules 2026, in force from 1 July 2026",
+      "source_url": "https://www.pt.pt/fotos/editor2/registration_rules_2026.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "se",
+      "namespace": "se",
+      "unicode_namespace": null,
+      "tld": "se",
+      "country_code": "SE",
+      "presence_rule": "none_stated",
+      "rule_summary": "No Swedish presence condition. A holder gives a personal or corporate identity number, or the foreign equivalent.",
+      "registry_sells_direct": null,
+      "policy_version": "Terms and conditions valid from 15 January 2026",
+      "source_url": "https://internetstiftelsen.se/en/domains/how-to-register-a-domain-name/terms-and-conditions-for-se-and-nu-domains/",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "com-sg",
+      "namespace": "com.sg",
+      "unicode_namespace": null,
+      "tld": "sg",
+      "country_code": "SG",
+      "presence_rule": "restricted_class",
+      "rule_summary": "For commercial entities registered, or in the process of registering, with ACRA, Enterprise Singapore or a professional body in Singapore. A foreign company may apply if it appoints and authorises a local agent as its administrative contact.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.sgnic.sg/domain-registration/sg-categories-rules",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "sg",
+      "namespace": "sg",
+      "unicode_namespace": null,
+      "tld": "sg",
+      "country_code": "SG",
+      "presence_rule": "local_agent",
+      "rule_summary": "Open to all persons. A foreign applicant must appoint and authorise a local agent as its administrative contact.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.sgnic.sg/domain-registration/sg-categories-rules",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "com-tr",
+      "namespace": "com.tr",
+      "unicode_namespace": null,
+      "tld": "tr",
+      "country_code": "TR",
+      "presence_rule": "none_stated",
+      "rule_summary": "Allocated without documents, first come first served, since 14 September 2022, except names on the reserved and restricted lists. The TRABIS pages read state no residency condition.",
+      "registry_sells_direct": null,
+      "policy_version": null,
+      "source_url": "https://www.trabis.gov.tr/content/belgesizeGecis",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    },
+    {
+      "id": "co-za",
+      "namespace": "co.za",
+      "unicode_namespace": null,
+      "tld": "za",
+      "country_code": "ZA",
+      "presence_rule": "none_stated",
+      "rule_summary": "No South African presence condition. A registrant is an identifiable natural or legal person able to conclude a registrant agreement.",
+      "registry_sells_direct": false,
+      "policy_version": "ZARC published policies and procedures, 11 August 2025",
+      "source_url": "https://zarc.web.za/wp-content/uploads/2025/08/11-Aug-2025-ZARC_Published_Policies_and_Procedures_2025_01.pdf",
+      "sources": [
+        "registry_policy"
+      ],
+      "verification_status": "public_sources",
+      "last_checked": "2026-11-24T00:00:00Z"
+    }
+  ]
+}

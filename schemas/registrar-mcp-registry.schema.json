@@ -1,0 +1,37 @@
+{
+  "$id": "https://opendomaindata.org/schemas/registrar-mcp-registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegistrarMcpRegistryEntry",
+  "description": "An MCP server published in the official MCP Registry (registry.modelcontextprotocol.io) under a registrar's own domain, in reverse-DNS form. The registry only lets an account that has verified control of a domain publish under its namespace.",
+  "version": "2026.12",
+  "type": "object",
+  "required": ["registrar_id", "namespace", "server_name", "latest_version", "version_count", "source_url", "sources", "verification_status", "last_checked"],
+  "properties": {
+    "registrar_id": { "type": "string", "description": "Foreign key to registrars.id." },
+    "namespace": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+      "description": "The registrar's domain in reverse-DNS form (porkbun.com -> com.porkbun)."
+    },
+    "server_name": { "type": "string", "description": "Registry name of the server; starts with the namespace followed by / or ." },
+    "title": { "type": ["string", "null"], "description": "Display title as published in the registry." },
+    "description": { "type": ["string", "null"], "description": "Description as published in the registry, verbatim." },
+    "latest_version": { "type": "string", "description": "Version the registry marks as latest." },
+    "version_count": { "type": "integer", "minimum": 1, "description": "Number of versions published under this name." },
+    "first_published": { "type": ["string", "null"], "format": "date-time", "description": "When the first version was published." },
+    "latest_published": { "type": ["string", "null"], "format": "date-time", "description": "When the latest version was published." },
+    "registry_status": { "type": ["string", "null"], "description": "Registry status of the latest version (for example active)." },
+    "remote_urls": { "type": "array", "items": { "type": "string", "format": "uri" }, "description": "Remote endpoints listed by the latest version." },
+    "packages": { "type": "array", "items": { "type": "string" }, "description": "Installable packages listed by the latest version, as registryType:identifier." },
+    "repository_url": { "type": ["string", "null"], "format": "uri", "description": "Source repository listed by the latest version." },
+    "website_url": { "type": ["string", "null"], "format": "uri", "description": "Website listed by the latest version." },
+    "source_url": { "type": "string", "format": "uri", "description": "Registry API query the record was read from." },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["mcp_registry"] } },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    },
+    "last_checked": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

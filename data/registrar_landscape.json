@@ -1,7 +1,7 @@
 {
   "dataset": "registrar_landscape",
-  "version": "2026-Q3",
-  "edition": "2026-Q3",
+  "version": "2026-Q4",
+  "edition": "2026-Q4",
   "cadence": "quarterly",
   "license": "CC-BY-4.0",
   "schema": "https://opendomaindata.org/schemas/registrar-landscape.schema.json",
@@ -18,12 +18,12 @@
     ],
     "note": "Every statistic is computed over the registrars Open Domain Data currently tracks. It describes this tracked sample, not the whole registrar industry. As coverage grows each quarter, the sample becomes more representative."
   },
-  "last_checked": "2026-07-04T00:00:00Z",
+  "last_checked": "2026-12-15T23:00:00Z",
   "count": 13,
   "records": [
     {
       "id": "public-api-coverage",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": true,
       "metric": "Public domain-management API",
       "statement": "6 of the 7 registrars tracked by Open Domain Data expose a public domain-management API.",
@@ -53,11 +53,11 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/public-api-coverage"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/public-api-coverage"
     },
     {
       "id": "oauth-support",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": true,
       "metric": "OAuth 2.0 API authentication",
       "statement": "0 of the 7 registrars tracked by Open Domain Data authenticate their API with OAuth 2.0 (the rest use a static API key).",
@@ -86,18 +86,18 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/oauth-support"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/oauth-support"
     },
     {
       "id": "scoped-api-tokens",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": true,
       "metric": "Scoped API tokens",
-      "statement": "1 of the 7 registrars tracked by Open Domain Data support scoped API tokens (a delegated agent can be granted less than full account access).",
-      "value": "1 of 7",
-      "numerator": 1,
+      "statement": "2 of the 7 registrars tracked by Open Domain Data support scoped API tokens (a delegated agent can be granted less than full account access).",
+      "value": "2 of 7",
+      "numerator": 2,
       "denominator": 7,
-      "percent": 14.3,
+      "percent": 28.6,
       "unit": "registrars",
       "methodology": "Count where scoped_tokens = true in registrar_api_capabilities.",
       "computed_from": [
@@ -109,22 +109,22 @@
       ],
       "breakdown": {
         "yes": [
-          "cloudflare-registrar"
+          "cloudflare-registrar",
+          "porkbun"
         ],
         "no": [
           "namecheap",
-          "porkbun",
           "godaddy",
           "dynadot",
           "spaceship",
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/scoped-api-tokens"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/scoped-api-tokens"
     },
     {
       "id": "openapi-spec",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": true,
       "metric": "Machine-readable OpenAPI spec",
       "statement": "1 of the 7 registrars tracked by Open Domain Data publish a machine-readable OpenAPI specification for their API.",
@@ -154,79 +154,79 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/openapi-spec"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/openapi-spec"
     },
     {
       "id": "mcp-interface",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": true,
       "metric": "Native agent (MCP) interface",
-      "statement": "1 of the 7 registrars tracked by Open Domain Data expose a native agent interface over the Model Context Protocol (MCP).",
-      "value": "1 of 7",
-      "numerator": 1,
+      "statement": "6 of the 7 registrars tracked by Open Domain Data expose a native agent interface over the Model Context Protocol (MCP).",
+      "value": "6 of 7",
+      "numerator": 6,
       "denominator": 7,
-      "percent": 14.3,
+      "percent": 85.7,
       "unit": "registrars",
       "methodology": "Count where mcp_interface = true in agent_capability_signals.",
       "computed_from": [
         {
           "dataset": "agent_capability_signals",
-          "version": "2026.05",
+          "version": "2026.12",
           "field": "mcp_interface"
         }
       ],
       "breakdown": {
         "yes": [
-          "godaddy"
-        ],
-        "no": [
           "cloudflare-registrar",
           "namecheap",
           "porkbun",
+          "godaddy",
           "dynadot",
-          "spaceship",
+          "spaceship"
+        ],
+        "no": [
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/mcp-interface"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/mcp-interface"
     },
     {
       "id": "sandbox-environment",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "API sandbox / test environment",
-      "statement": "3 of the 7 registrars tracked by Open Domain Data publish an API sandbox or test environment.",
-      "value": "3 of 7",
-      "numerator": 3,
+      "statement": "5 of the 7 registrars tracked by Open Domain Data publish an API sandbox or test environment.",
+      "value": "5 of 7",
+      "numerator": 5,
       "denominator": 7,
-      "percent": 42.9,
+      "percent": 71.4,
       "unit": "registrars",
       "methodology": "Count where sandbox = true in agent_capability_signals.",
       "computed_from": [
         {
           "dataset": "agent_capability_signals",
-          "version": "2026.05",
+          "version": "2026.12",
           "field": "sandbox"
         }
       ],
       "breakdown": {
         "yes": [
+          "cloudflare-registrar",
           "namecheap",
+          "porkbun",
           "godaddy",
           "dynadot"
         ],
         "no": [
-          "cloudflare-registrar",
-          "porkbun",
           "spaceship",
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/sandbox-environment"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/sandbox-environment"
     },
     {
       "id": "account-audit-logs",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "Account audit logs",
       "statement": "1 of the 7 registrars tracked by Open Domain Data expose account-level audit logs (so automated actions leave a reviewable trail).",
@@ -239,7 +239,7 @@
       "computed_from": [
         {
           "dataset": "agent_capability_signals",
-          "version": "2026.05",
+          "version": "2026.12",
           "field": "audit_logs"
         }
       ],
@@ -256,11 +256,11 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/account-audit-logs"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/account-audit-logs"
     },
     {
       "id": "human-approval-flow",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "Built-in human-approval flow",
       "statement": "0 of the 7 registrars tracked by Open Domain Data offer a built-in human-approval or spend-limit flow for API-initiated actions.",
@@ -273,7 +273,7 @@
       "computed_from": [
         {
           "dataset": "agent_capability_signals",
-          "version": "2026.05",
+          "version": "2026.12",
           "field": "human_approval_flow"
         }
       ],
@@ -289,11 +289,11 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/human-approval-flow"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/human-approval-flow"
     },
     {
       "id": "dns-api-management",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "DNS records editable via API",
       "statement": "6 of the 7 registrars tracked by Open Domain Data let you manage DNS records programmatically via API.",
@@ -306,7 +306,7 @@
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "api_record_management"
         }
       ],
@@ -323,11 +323,11 @@
           "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/dns-api-management"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/dns-api-management"
     },
     {
       "id": "dnssec-support",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "DNSSEC support",
       "statement": "7 of the 7 registrars tracked by Open Domain Data support DNSSEC (6 fully, 1 partially).",
@@ -340,7 +340,7 @@
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "dnssec"
         }
       ],
@@ -358,11 +358,11 @@
         ],
         "none": []
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/dnssec-support"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/dnssec-support"
     },
     {
       "id": "rdap-conformance",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "IANA-bootstrapped RDAP endpoint",
       "statement": "7 of the 7 registrars tracked by Open Domain Data expose an IANA-bootstrapped, RFC 7483-conformant RDAP endpoint.",
@@ -391,11 +391,11 @@
         ],
         "no": []
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/rdap-conformance"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/rdap-conformance"
     },
     {
       "id": "security-txt",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "RFC 9116 security.txt",
       "statement": "3 of the 7 registrars tracked by Open Domain Data publish an RFC 9116 security.txt (2 do not; 2 could not be determined).",
@@ -427,43 +427,43 @@
           "spaceship"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/security-txt"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/security-txt"
     },
     {
       "id": "min-dns-ttl-median",
-      "edition": "2026-Q3",
+      "edition": "2026-Q4",
       "headline": false,
       "metric": "Minimum DNS TTL (median)",
-      "statement": "The median minimum DNS TTL across the 7 registrars tracked by Open Domain Data is 300 seconds (range 60–600).",
-      "value": "300 s (median)",
-      "numerator": 300,
+      "statement": "The median minimum DNS TTL across the 3 of the 7 registrars tracked by Open Domain Data whose documentation states one is 600 seconds (range 60–600; 4 do not state a minimum).",
+      "value": "600 s (median)",
+      "numerator": 600,
       "denominator": null,
       "percent": null,
       "unit": "seconds",
-      "methodology": "Median of ttl_min_seconds across the tracked registrar set in dns_capabilities.",
+      "methodology": "Median of ttl_min_seconds over the registrars in dns_capabilities that record one; registrars with no stated minimum are listed under not_stated and left out of the median.",
       "computed_from": [
         {
           "dataset": "dns_capabilities",
-          "version": "2026.06",
+          "version": "2026.11",
           "field": "ttl_min_seconds"
         }
       ],
       "breakdown": {
         "60": [
-          "cloudflare-registrar",
-          "namecheap",
-          "spaceship"
-        ],
-        "300": [
-          "dynadot",
-          "squarespace-domains"
+          "cloudflare-registrar"
         ],
         "600": [
           "porkbun",
           "godaddy"
+        ],
+        "not_stated": [
+          "namecheap",
+          "dynadot",
+          "spaceship",
+          "squarespace-domains"
         ]
       },
-      "canonical_url": "https://opendomaindata.org/landscape/2026-q3/min-dns-ttl-median"
+      "canonical_url": "https://opendomaindata.org/landscape/2026-q4/min-dns-ttl-median"
     }
   ]
 }

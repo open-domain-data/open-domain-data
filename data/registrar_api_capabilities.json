@@ -86,7 +86,7 @@
       "registrar_id": "porkbun",
       "api_available": true,
       "auth_model": "api_key",
-      "scoped_tokens": false,
+      "scoped_tokens": true,
       "oauth_support": false,
       "webhooks": false,
       "sandbox_url": null,
@@ -97,6 +97,12 @@
       "verification_status": "registrar_submitted",
       "last_checked": "2026-06-28T00:00:00Z",
       "field_provenance": {
+        "scoped_tokens": {
+          "source_url": "https://porkbun.com/ai-agents",
+          "verification_status": "public_sources",
+          "last_checked": "2026-12-15T23:00:00Z",
+          "note": "Porkbun documents domain-scoped API keys that can also be limited to source IPs; out-of-policy calls are refused. Supersedes the 2026-06 registrar-submitted value (false)."
+        },
         "api_available": {
           "source_url": "https://api.porkbun.com/api/json/v3/pricing/get",
           "verification_status": "independently_tested",

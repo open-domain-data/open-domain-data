@@ -1,0 +1,43 @@
+{
+  "dataset": "registrar_mcp_changes",
+  "version": "2026.12",
+  "license": "CC-BY-4.0",
+  "last_checked": "2026-12-20T07:22:41Z",
+  "schema": "https://opendomaindata.org/schemas/registrar-mcp-changes.schema.json",
+  "note": "One row per difference between two reads of registrar_mcp_registry or registrar_mcp_tools: a server or tool added or removed, or a tracked field that changed. date is when the later read was taken and previous_read when the earlier one was; the change happened at some point between them. Rows record what was read, never why. Kept from 2026-12-20; earlier reads were not compared.",
+  "count": 2,
+  "records": [
+    {
+      "date": "2026-12-20T07:22:41Z",
+      "previous_read": "2026-12-16T07:24:37Z",
+      "dataset": "registrar_mcp_registry",
+      "registrar_id": "porkbun",
+      "subject": "com.porkbun/mcp",
+      "change": "changed",
+      "field": "latest_version",
+      "before": "0.65.24",
+      "after": "0.65.32",
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.porkbun%2Fmcp",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources"
+    },
+    {
+      "date": "2026-12-20T07:22:41Z",
+      "previous_read": "2026-12-16T07:24:37Z",
+      "dataset": "registrar_mcp_registry",
+      "registrar_id": "porkbun",
+      "subject": "com.porkbun/mcp",
+      "change": "changed",
+      "field": "version_count",
+      "before": 58,
+      "after": 61,
+      "source_url": "https://registry.modelcontextprotocol.io/v0/servers?search=com.porkbun%2Fmcp",
+      "sources": [
+        "mcp_registry"
+      ],
+      "verification_status": "public_sources"
+    }
+  ]
+}

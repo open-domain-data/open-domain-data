@@ -53,18 +53,33 @@ If you find a product violating these rules, please open an issue.
 
 ## Datasets
 
-| Dataset                       | Records | Version | Status                |
-|-------------------------------|---------|---------|------------------------|
-| `registrars`                  | 2,841   | 2026.06 | `independently_tested` |
-| `registrar_api_capabilities`  | 612     | 2026.06 | `public_sources`       |
-| `dns_capabilities`            | 612     | 2026.05 | `independently_tested` |
-| `tld_pricing`                 | 48,260  | 2026.06 | `public_sources`       |
-| `rdap_metadata`               | 1,517   | 2026.06 | `independently_tested` |
-| `registrar_security_contacts` | 2,610   | 2026.06 | `public_sources`       |
-| `agent_capability_signals`    | 612     | 2026.05 | `registrar_submitted`  |
-| `registrar_landscape`         | 13      | 2026-Q3 | `public_sources`       |
-| `registrar_ownership`         | 20      | 2026.08 | `public_sources`       |
-| `tld_registry`                | 562     | 2026.08 | `public_sources`       |
+<!-- catalog:start -->
+| Dataset                       | Records | Version | Last checked | Formats   | Most records are       |
+|-------------------------------|---------|---------|--------------|-----------|------------------------|
+| `registrars`                  | 7       | 2026.06 | 2026-06-22   | JSON, CSV | `independently_tested` |
+| `registrar_api_capabilities`  | 7       | 2026.06 | 2026-06-28   | JSON      | `public_sources`       |
+| `dns_capabilities`            | 7       | 2026.11 | 2026-11-24   | JSON      | `public_sources`       |
+| `tld_pricing`                 | 605     | 2026.06 | 2026-08-19   | JSON      | `public_sources`       |
+| `rdap_metadata`               | 7       | 2026.06 | 2026-06-25   | JSON      | `independently_tested` |
+| `registrar_security_contacts` | 7       | 2026.06 | 2026-06-25   | JSON      | `public_sources`       |
+| `agent_capability_signals`    | 7       | 2026.12 | 2026-12-16   | JSON      | `public_sources`       |
+| `iana_registrar_ids`          | 4,510   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
+| `registrar_ownership`         | 20      | 2026.08 | 2026-08-24   | JSON      | `public_sources`       |
+| `tld_registry`                | 1,435   | 2026.11 | 2026-12-08   | JSON      | `public_sources`       |
+| `tld_dnssec`                  | 1,435   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
+| `tld_nameservers`             | 1,435   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
+| `cctld_eligibility`           | 33      | 2026.11 | 2026-11-24   | JSON, CSV | `public_sources`       |
+| `tld_rdap`                    | 1,205   | 2026.11 | 2026-12-08   | JSON, CSV | `public_sources`       |
+| `tld_whois`                   | 1,435   | 2026.11 | 2026-11-29   | JSON, CSV | `public_sources`       |
+| `tld_lookup`                  | 1,435   | 2026.12 | 2026-12-08   | JSON, CSV | `independently_tested` |
+| `registrar_mcp_registry`      | 5       | 2026.12 | 2026-12-20   | JSON      | `public_sources`       |
+| `registrar_mcp_tools`         | 171     | 2026.12 | 2026-12-17   | JSON      | `independently_tested` |
+| `registrar_mcp_changes`       | 2       | 2026.12 | 2026-12-20   | JSON      | `public_sources`       |
+| `registrar_landscape`         | 13      | 2026-Q4 | 2026-12-15   | JSON, CSV | derived                |
+
+20 datasets, 13,781 records in total. Generated from `/data` by
+`npm run build:catalog`; CI fails if this table drifts from the files.
+<!-- catalog:end -->
 
 Browse at [`/datasets`](https://opendomaindata.org/datasets).
 
@@ -90,8 +105,9 @@ URL — see [`/landscape`](https://opendomaindata.org/landscape) and the
 
 - **JSON** — `/api/<dataset>.json`. Each file has `dataset`, `version`,
   `license`, `last_checked`, `schema`, `count` and a `records` array.
-- **CSV** — `/api/<dataset>.csv`. UTF-8, comma-separated, RFC 4180 quoting.
-  Array-valued fields use the `|` separator inside the cell.
+- **CSV** - `/api/<dataset>.csv`, for the datasets the table above lists
+  with CSV. UTF-8, comma-separated, RFC 4180 quoting. Array-valued fields use the
+  `|` separator inside the cell.
 - **JSON Schema (Draft 2020-12)** — `/schemas/<name>.schema.json`.
 
 Stable, machine-readable URLs:
@@ -100,6 +116,7 @@ Stable, machine-readable URLs:
 |--------------------------------------------------|------------------------------------------|
 | `/api/index.json`                                | Index of every dataset (versions, formats, schemas) |
 | `/api/registrars.json`                           | Canonical registrar records              |
+| `/api/registrars.csv`                            | Same, as CSV                             |
 | `/api/registrar_api_capabilities.json`           | Registrar API surface                    |
 | `/api/dns_capabilities.json`                     | DNS feature support                      |
 | `/api/tld_pricing.json`                          | Per-registrar TLD pricing (USD)          |
@@ -109,7 +126,23 @@ Stable, machine-readable URLs:
 | `/api/registrar_landscape.json`                  | Quarterly aggregate registrar statistics |
 | `/api/registrar_landscape.csv`                   | Same, as CSV                             |
 | `/api/registrar_ownership.json`                  | Corporate ownership of registrar brands  |
+| `/api/iana_registrar_ids.json`                   | Every IANA registrar ID: name, status, RDAP base |
+| `/api/iana_registrar_ids.csv`                    | Same, as CSV                             |
 | `/api/tld_registry.json`                         | IANA registry facts per TLD              |
+| `/api/tld_dnssec.json`                           | DS records per TLD from the DNS root zone |
+| `/api/tld_dnssec.csv`                            | Same, one row per TLD, as CSV            |
+| `/api/tld_nameservers.json`                      | Name servers per TLD from the DNS root zone |
+| `/api/tld_nameservers.csv`                       | Same, one row per TLD, as CSV            |
+| `/api/cctld_eligibility.json`                    | Registration eligibility rules per country-code namespace |
+| `/api/cctld_eligibility.csv`                     | Same, as CSV                             |
+| `/api/tld_rdap.json`                             | Registry RDAP base URLs per TLD (IANA bootstrap) |
+| `/api/tld_rdap.csv`                              | Same, as CSV                             |
+| `/api/tld_whois.json`                            | Registry WHOIS server per TLD and a port 43 query |
+| `/api/tld_whois.csv`                             | Same, as CSV                             |
+| `/api/tld_lookup.json`                           | Which lookup, RDAP or WHOIS, returned each TLD's registry record |
+| `/api/tld_lookup.csv`                            | Same, as CSV                             |
+| `/api/registrar_mcp_registry.json`               | Registrar MCP servers in the MCP Registry |
+| `/api/registrar_mcp_tools.json`                  | Tools listed by registrar MCP servers without sign-in |
 | `/api/sync-manifest.json`                        | Versions, counts and hashes of every dataset file |
 | `/schemas/registrar.schema.json`                 | JSON Schema for `registrars`             |
 | `/schemas/api-capabilities.schema.json`          | JSON Schema for API capabilities         |
@@ -118,6 +151,8 @@ Stable, machine-readable URLs:
 | `/schemas/rdap-metadata.schema.json`             | JSON Schema for RDAP metadata            |
 | `/schemas/security-contacts.schema.json`         | JSON Schema for security contacts        |
 | `/schemas/registrar-landscape.schema.json`       | JSON Schema for landscape statistics     |
+| `/schemas/registrar-mcp-registry.schema.json`    | JSON Schema for MCP Registry entries     |
+| `/schemas/registrar-mcp-tools.schema.json`       | JSON Schema for MCP tool records         |
 | `/llms.txt`                                      | Plain-text index for LLMs                |
 | `/sitemap.xml`                                   | Sitemap for crawlers                     |
 
@@ -226,7 +261,7 @@ listed in `scripts/validate.mjs`. CI runs the same script on every PR.
 To run the full pre-PR check:
 
 ```sh
-npm run check        # typecheck + lint + validate
+npm run check        # typecheck + lint + catalog + landscape + validate + provenance + neutrality
 ```
 
 ## Contributing

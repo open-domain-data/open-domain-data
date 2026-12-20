@@ -13,9 +13,29 @@ import {
   AGENT_SIGNALS,
   LANDSCAPE_SCHEMA,
   OWNERSHIP_SCHEMA,
+  IANA_REGISTRAR_IDS_SCHEMA,
+  IANA_REGISTRAR_ID_RECORDS,
+  CCTLD_ELIGIBILITY_SCHEMA,
+  CCTLD_ELIGIBILITY,
   TLD_REGISTRY_SCHEMA,
+  TLD_DNSSEC_SCHEMA,
+  TLD_DNSSEC,
+  TLD_NAMESERVERS_SCHEMA,
+  TLD_NAMESERVERS,
+  TLD_RDAP_SCHEMA,
+  TLD_RDAP,
+  TLD_WHOIS_SCHEMA,
+  TLD_WHOIS,
+  TLD_LOOKUP_SCHEMA,
+  TLD_LOOKUP,
   REGISTRAR_OWNERSHIP,
   TLD_REGISTRY,
+  MCP_REGISTRY,
+  MCP_REGISTRY_SCHEMA,
+  MCP_TOOLS,
+  MCP_TOOLS_SCHEMA,
+  MCP_CHANGES,
+  MCP_CHANGES_SCHEMA,
   type Dataset,
 } from "./data";
 import { LANDSCAPE_STATS } from "./landscape";
@@ -28,7 +48,7 @@ export type DatasetDetail = {
   sources: [string, string, string][];
   records: unknown[];
   recordTableHeader: string[];
-  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry";
+  rowRenderer: "registrar" | "api_caps" | "dns_caps" | "pricing" | "rdap" | "security" | "agent" | "landscape" | "ownership" | "tld_registry" | "iana_registrar_ids" | "tld_dnssec" | "tld_nameservers" | "cctld_eligibility" | "tld_rdap" | "tld_whois" | "tld_lookup" | "mcp_registry" | "mcp_tools" | "mcp_changes";
 };
 
 export function getDatasetDetail(slug: string): DatasetDetail | null {
@@ -98,18 +118,165 @@ export function getDatasetDetail(slug: string): DatasetDetail | null {
         recordTableHeader: ["brand_name", "relationship", "parent_group_name", "parent_type", "verification_status"],
         rowRenderer: "ownership",
       };
+    case "iana-registrar-ids":
+      return {
+        fields: IANA_REGISTRAR_IDS_SCHEMA,
+        schemaSlug: "iana-registrar-ids.schema.json",
+        jsonHref: "/api/iana_registrar_ids.json",
+        csvHref: "/api/iana_registrar_ids.csv",
+        sources: [
+          ["iana", "IANA Registrar IDs registry", "https://www.iana.org/assignments/registrar-ids"],
+        ],
+        records: IANA_REGISTRAR_ID_RECORDS.filter((r) => r.status === "accredited").slice(0, 24),
+        recordTableHeader: ["iana_id", "name", "status", "rdap_base", "verification_status"],
+        rowRenderer: "iana_registrar_ids",
+      };
+    case "cctld-eligibility":
+      return {
+        fields: CCTLD_ELIGIBILITY_SCHEMA,
+        schemaSlug: "cctld-eligibility.schema.json",
+        jsonHref: "/api/cctld_eligibility.json",
+        csvHref: "/api/cctld_eligibility.csv",
+        sources: [
+          ["registry_policy", "Each registry's own rule page or policy document", "various (source_url per record)"],
+        ],
+        records: CCTLD_ELIGIBILITY,
+        recordTableHeader: ["namespace", "country_code", "presence_rule", "rule_summary", "registry_sells_direct", "last_checked"],
+        rowRenderer: "cctld_eligibility",
+      };
+    case "tld-rdap":
+      return {
+        fields: TLD_RDAP_SCHEMA,
+        schemaSlug: "tld-rdap.schema.json",
+        jsonHref: "/api/tld_rdap.json",
+        csvHref: "/api/tld_rdap.csv",
+        sources: [["iana", "IANA RDAP bootstrap file for the DNS (RFC 9224)", "data.iana.org/rdap/dns.json"]],
+        records: TLD_RDAP.slice(0, 24),
+        recordTableHeader: ["tld", "unicode_tld", "rdap_base_urls", "https", "last_checked"],
+        rowRenderer: "tld_rdap",
+      };
+    case "tld-whois":
+      return {
+        fields: TLD_WHOIS_SCHEMA,
+        schemaSlug: "tld-whois.schema.json",
+        jsonHref: "/api/tld_whois.json",
+        csvHref: "/api/tld_whois.csv",
+        sources: [
+          ["iana", "IANA Root Zone Database, WHOIS Server row per TLD", "iana.org/domains/root/db"],
+          ["iana", "IANA delegated TLD list", "data.iana.org/TLD/tlds-alpha-by-domain.txt"],
+        ],
+        records: TLD_WHOIS.slice(0, 24),
+        recordTableHeader: ["tld", "unicode_tld", "whois_server", "port43", "last_checked"],
+        rowRenderer: "tld_whois",
+      };
+    case "tld-lookup":
+      return {
+        fields: TLD_LOOKUP_SCHEMA,
+        schemaSlug: "tld-lookup.schema.json",
+        jsonHref: "/api/tld_lookup.json",
+        csvHref: "/api/tld_lookup.csv",
+        sources: [
+          ["iana", "IANA RDAP bootstrap file for the DNS (RFC 9224)", "data.iana.org/rdap/dns.json"],
+          ["iana", "IANA Root Zone Database, WHOIS Server row per TLD", "iana.org/domains/root/db"],
+          ["query", "RDAP and WHOIS (port 43) queries for nic.<tld>, one network", "scripts/build-tld-lookup.mjs"],
+        ],
+        records: TLD_LOOKUP.slice(0, 24),
+        recordTableHeader: ["tld", "rdap", "whois", "record_returned_by", "last_checked"],
+        rowRenderer: "tld_lookup",
+      };
     case "tld-registry":
       return {
         fields: TLD_REGISTRY_SCHEMA,
         schemaSlug: "tld-registry.schema.json",
         jsonHref: "/api/tld_registry.json",
         sources: [
-          ["iana", "IANA Root Zone Database", "iana.org/domains/root/db"],
-          ["cross_site_feed", "Machine-readable compilation of the IANA records", "various"],
+          ["iana", "IANA list of delegated TLDs and Root Zone Database", "data.iana.org/TLD/tlds-alpha-by-domain.txt, iana.org/domains/root/db"],
+          ["rdap", "IANA RDAP bootstrap registry (RFC 9224)", "data.iana.org/rdap/dns.json"],
+          ["cross_site_feed", "Territory names for country-code TLDs, from the earlier feed import", "best-domain-registrars.com"],
         ],
         records: TLD_REGISTRY.slice(0, 24),
-        recordTableHeader: ["tld", "type", "operator", "country", "verification_status"],
+        recordTableHeader: ["tld", "type", "operator", "rdap_base", "verification_status"],
         rowRenderer: "tld_registry",
+      };
+    case "tld-dnssec":
+      return {
+        fields: TLD_DNSSEC_SCHEMA,
+        schemaSlug: "tld-dnssec.schema.json",
+        jsonHref: "/api/tld_dnssec.json",
+        csvHref: "/api/tld_dnssec.csv",
+        sources: [
+          ["iana", "DNS root zone file; algorithm and digest type names from IANA's DNSSEC registries", "https://www.internic.net/domain/root.zone"],
+        ],
+        records: TLD_DNSSEC.slice(0, 24).map((r) => ({
+          tld: r.tld,
+          signed: r.signed,
+          ds_count: r.ds_records.length,
+          algorithms: [...new Set(r.ds_records.map((d) => d.algorithm_mnemonic))].join(", "),
+          verification_status: r.verification_status,
+        })),
+        recordTableHeader: ["tld", "signed", "ds_count", "algorithms", "verification_status"],
+        rowRenderer: "tld_dnssec",
+      };
+    case "tld-nameservers":
+      return {
+        fields: TLD_NAMESERVERS_SCHEMA,
+        schemaSlug: "tld-nameservers.schema.json",
+        jsonHref: "/api/tld_nameservers.json",
+        csvHref: "/api/tld_nameservers.csv",
+        sources: [
+          ["iana", "DNS root zone file: NS records and the A and AAAA records of each name server", "https://www.internic.net/domain/root.zone"],
+        ],
+        records: TLD_NAMESERVERS.slice(0, 24).map((r) => ({
+          tld: r.tld,
+          nameserver_count: r.nameserver_count,
+          nameservers_with_ipv4: r.nameservers_with_ipv4,
+          nameservers_with_ipv6: r.nameservers_with_ipv6,
+          verification_status: r.verification_status,
+        })),
+        recordTableHeader: ["tld", "nameserver_count", "nameservers_with_ipv4", "nameservers_with_ipv6", "verification_status"],
+        rowRenderer: "tld_nameservers",
+      };
+    case "registrar-mcp-registry":
+      return {
+        fields: MCP_REGISTRY_SCHEMA,
+        schemaSlug: "registrar-mcp-registry.schema.json",
+        jsonHref: "/api/registrar_mcp_registry.json",
+        sources: [
+          ["mcp_registry", "Official MCP Registry API", "https://registry.modelcontextprotocol.io/v0/servers"],
+        ],
+        records: MCP_REGISTRY,
+        recordTableHeader: ["registrar_id", "server_name", "latest_version", "version_count", "first_published", "verification_status"],
+        rowRenderer: "mcp_registry",
+      };
+    case "registrar-mcp-tools":
+      return {
+        fields: MCP_TOOLS_SCHEMA,
+        schemaSlug: "registrar-mcp-tools.schema.json",
+        jsonHref: "/api/registrar_mcp_tools.json",
+        sources: [
+          ["mcp_tools_list", "tools/list on the server endpoint, without sign-in", "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"],
+          ["mcp_published_tool_list", "Tool list the registrar serves at a public URL", "https://mcp.dynadot.com/mcp/tools"],
+        ],
+        records: MCP_TOOLS,
+        recordTableHeader: ["registrar_id", "tool_name", "read_only_hint", "destructive_hint", "required_parameters", "verification_status"],
+        rowRenderer: "mcp_tools",
+      };
+    case "registrar-mcp-changes":
+      return {
+        fields: MCP_CHANGES_SCHEMA,
+        schemaSlug: "registrar-mcp-changes.schema.json",
+        jsonHref: "/api/registrar_mcp_changes.json",
+        sources: [
+          ["mcp_registry", "Official MCP Registry API, compared read to read", "https://registry.modelcontextprotocol.io/v0/servers"],
+          ["mcp_tools_list", "tools/list on the server endpoint, compared read to read", "https://modelcontextprotocol.io/specification/2025-06-18/server/tools"],
+        ],
+        records: MCP_CHANGES.map((r) => ({
+          ...r,
+          before: r.before === null ? null : JSON.stringify(r.before),
+          after: r.after === null ? null : JSON.stringify(r.after),
+        })),
+        recordTableHeader: ["date", "registrar_id", "subject", "field", "before", "after"],
+        rowRenderer: "mcp_changes",
       };
     case "rdap-metadata":
       return {

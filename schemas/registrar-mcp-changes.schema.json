@@ -1,0 +1,27 @@
+{
+  "$id": "https://opendomaindata.org/schemas/registrar-mcp-changes.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RegistrarMcpChange",
+  "description": "One difference between two reads of registrar_mcp_registry or registrar_mcp_tools: a server or tool added or removed, or a tracked field that changed between the two reads.",
+  "version": "2026.12",
+  "type": "object",
+  "required": ["date", "previous_read", "dataset", "registrar_id", "subject", "change", "field", "before", "after", "source_url", "sources", "verification_status"],
+  "properties": {
+    "date": { "type": "string", "format": "date-time", "description": "When the later read was taken." },
+    "previous_read": { "type": "string", "format": "date-time", "description": "When the earlier read was taken. The change happened between the two." },
+    "dataset": { "type": "string", "enum": ["registrar_mcp_registry", "registrar_mcp_tools"] },
+    "registrar_id": { "type": "string", "description": "Foreign key to registrars.id." },
+    "subject": { "type": "string", "description": "The server name (registrar_mcp_registry) or tool name (registrar_mcp_tools)." },
+    "change": { "type": "string", "enum": ["added", "removed", "changed"] },
+    "field": { "type": ["string", "null"], "description": "The field that changed; null for added and removed." },
+    "before": { "description": "The field's value in the earlier read; null for added and removed." },
+    "after": { "description": "The field's value in the later read; null for added and removed." },
+    "source_url": { "type": "string", "format": "uri", "description": "Where the later read was taken." },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["mcp_registry", "mcp_tools_list", "mcp_published_tool_list"] } },
+    "verification_status": {
+      "type": "string",
+      "enum": ["unknown", "public_sources", "independently_tested", "registrar_submitted", "registrar_verified", "deprecated"]
+    }
+  },
+  "additionalProperties": false
+}
